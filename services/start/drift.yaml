@@ -51,7 +51,11 @@ rules:
   - { path: frontends/web/Dockerfile, mode: same }
   - { path: frontends/web/instrumentation.ts, mode: same }
   - { path: frontends/web/next.config.ts, mode: same }
-  - { path: frontends/web/public/robots.txt, mode: same }
+  - path: frontends/web/public/robots.txt
+    mode: adapted
+    why: >-
+      Adds the Content-Signal line of the Pyahu sites, a choice about pyahu.io content that a generated project does
+      not make for its own.
   - { path: frontends/web/src/api/client.ts, mode: same }
   - { path: frontends/web/src/app/livez/route.ts, mode: same }
   - { path: frontends/web/tsconfig.json, mode: same }

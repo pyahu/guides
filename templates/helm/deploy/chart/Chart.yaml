@@ -1,0 +1,8 @@
+# The objects of [[name]] for every environment, with a values file per environment (Kubernetes manifests guide,
+# step 1). deploy/render.sh renders it for review and CI; deploy/apply.sh installs it.
+apiVersion: v2
+name: [[name]]
+description: "[[description]]"
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

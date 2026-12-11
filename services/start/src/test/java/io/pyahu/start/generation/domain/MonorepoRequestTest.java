@@ -83,6 +83,21 @@ class MonorepoRequestTest {
                 .hasSize(48);
     }
 
+    /** The delivery options wait for a monorepo team that needs them (ADR 0010); the default is accepted. */
+    @Test
+    void theDeliveryOptionsAreForOneService() {
+        assertThatThrownBy(
+                        () -> MonorepoRequest.of(Map.of("layout", "monorepo", "verticals", "orders", "deploy", "helm")))
+                .isInstanceOfSatisfying(
+                        InvalidProjectRequest.class,
+                        e -> assertThat(e.errors())
+                                .extracting(FieldError::message)
+                                .containsExactly("only for a project of one service (layout=single)"));
+        assertThat(MonorepoRequest.of(Map.of("layout", "monorepo", "verticals", "orders", "deploy", " "))
+                        .options())
+                .containsEntry("deploy", "kustomize");
+    }
+
     @Test
     void theApiOfOneServiceIsSetPerVertical() {
         assertThatThrownBy(() -> MonorepoRequest.of(Map.of("layout", "monorepo", "verticals", "orders", "api", "rest")))

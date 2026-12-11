@@ -1,0 +1,36 @@
+# Dev: its values. A tag is fine here while you rebuild the same image often.
+image:
+  repository: ghcr.io/your-org/[[name]]
+  tag: dev
+config:
+  DEPLOYMENT_ENVIRONMENT: dev
+  TRACING_SAMPLING_PROBABILITY: "1.0"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4318
+[[#postgres]]
+  # Credentials come from the Secrets [[name]]-db-app and [[name]]-db-migrator, created out of band.
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres.example.internal:5432/[[dbName]]
+[[/postgres]]
+[[#oidc]]
+  OIDC_ISSUER_URI: https://login.example.com/your-tenant
+  OIDC_AUDIENCE: [[audience]]
+[[/oidc]]
+minReplicas: 1
+# One zone is common in dev: a strict zone rule would leave pods pending.
+zoneSpread: ScheduleAnyway
+[[#nextjs]]
+web:
+  image:
+    repository: ghcr.io/your-org/[[name]]-web
+    tag: dev
+  config:
+    DEPLOYMENT_ENVIRONMENT: dev
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4318
+[[#oidc]]
+    # BETTER_AUTH_SECRET and OIDC_CLIENT_SECRET come from the Secret [[name]]-web-auth, created out of band.
+    BETTER_AUTH_URL: https://[[name]].dev.example.com
+    OIDC_ISSUER_URI: https://login.example.com/your-tenant
+    OIDC_CLIENT_ID: [[name]]-web
+[[/oidc]]
+  minReplicas: 1
+  zoneSpread: ScheduleAnyway
+[[/nextjs]]

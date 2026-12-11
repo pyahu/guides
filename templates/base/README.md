@@ -146,7 +146,12 @@ docker build -t [[name]] .       # image with layers and an AOT cache, running a
 [[#nextjs]]
 docker build --build-arg DEPLOYMENT_ID=0.1.0 -t [[name]]-web frontends/web
 [[/nextjs]]
+[[^helm]]
 kustomize build deploy/overlays/dev
+[[/helm]]
+[[#helm]]
+bash deploy/render.sh dev        # helm lint, then what dev gets, hooks included
+[[/helm]]
 ```
 
 Every build writes a quality report, also when a task fails: `build/reports/pyahu/quality.html` shows each gate, why
@@ -190,7 +195,12 @@ actions, give both the same key as described in the
 [[#nextjs]]
 | `frontends/web/` | The Next.js frontend, with its own image. |
 [[/nextjs]]
+[[^helm]]
 | `deploy/` | Kustomize: a base, a `dev` and a `prod` overlay. |
+[[/helm]]
+[[#helm]]
+| `deploy/` | A Helm chart in `chart/` with a values file per environment, the namespaces, `render.sh` and `apply.sh`. |
+[[/helm]]
 [[#pyahu]]
 | `pyahu.yaml` | The local stack for `pyahu up`: [[#postgres]]PostgreSQL, [[/postgres]][[#oidc]]ZITADEL, [[/oidc]]Grafana LGTM. |
 [[/pyahu]]
@@ -204,6 +214,7 @@ The architecture is [[architectureTitle]]: [guide]([[architectureGuide]]).
 
 ## Deploy it
 
+[[^helm]]
 Set the real image references, database and identity provider addresses in the overlay first. Production requires
 published image digests. Select the target context explicitly; this helper never changes your current context.
 
@@ -233,3 +244,38 @@ The helper renders the overlay once, so the migration and application use the sa
 of the entire overlay does not wait for a successful migration. When using GitOps, configure the same prerequisite,
 migration and application ordering in the controller instead of also running this helper. Retire unused generated
 ConfigMaps only after no running workload references them.
+[[/helm]]
+[[#helm]]
+Set the real image references, database and identity provider addresses in the values files first
+(`deploy/chart/values-dev.yaml`, `values-prod.yaml`). Production requires published image digests: pass the one CI
+pushed with `--set image.digest=sha256:...` or write it into `values-prod.yaml`. Select the target context
+explicitly; this helper never changes your current context.
+
+```sh
+bash deploy/apply.sh --context YOUR_CONTEXT dev prepare
+# Provision the Secrets below in the namespace just created, using your secret store.
+bash deploy/apply.sh --context YOUR_CONTEXT dev release
+```
+
+Use `prod` for production. `prepare` applies the Namespace with its Pod Security labels; the chart does not own it,
+so removing the release never removes the namespace. `release` checks required Secret keys, then runs
+`helm upgrade --install --wait --rollback-on-failure`[[#postgres]]: Helm runs the migration Job as a hook before it
+changes anything else and waits for it[[/postgres]], then waits for every rollout. A failed release rolls back to
+the last good one[[#postgres]], and a failed migration stops it before a new Deployment is applied[[/postgres]].
+Arguments after the phase go to `helm`.
+[[#postgres]]
+
+Provision `[[name]]-db-app` and `[[name]]-db-migrator` with `username` and `password` in each namespace.
+Create the database and its roles first (`db/roles.sql`); the Job does not provision them. Helm deletes the last
+migration Job before it runs the next, so the Job keeps its name across releases. The release's image and changelog
+must match.
+[[/postgres]]
+[[#webAuth]]
+
+Provision `[[name]]-web-auth` with `better-auth-secret` and `oidc-client-secret` in each namespace.
+[[/webAuth]]
+
+`bash deploy/render.sh dev` prints what a release applies, for review. A GitOps controller that renders the chart,
+such as Argo CD, runs the migration hook as its own hook; one that installs a Helm release, such as Flux, runs it as
+Helm does (Kubernetes manifests guide, step 7).
+[[/helm]]

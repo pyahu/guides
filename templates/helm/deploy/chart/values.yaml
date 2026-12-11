@@ -1,0 +1,41 @@
+# Free of any environment: no image to pull, no addresses, no secrets (Kubernetes manifests guide, step 2). Each
+# values-<environment>.yaml adds those; values.schema.json refuses a key that is not here (step 8).
+image:
+  repository: [[name]]
+  # A tag in dev; in production the digest CI writes after it pushes the image (step 5).
+  tag: ""
+  digest: ""
+# The settings the pods read from [[name]]-config. Each environment adds its own; a change rolls the pods (step 4).
+config:
+  DEPLOYMENT_ENVIRONMENT: base
+  TRACING_SAMPLING_PROBABILITY: "0.1"
+# The autoscaler's floor: at least 3 in production (Kubernetes deployment guide, steps 5 and 6).
+minReplicas: 2
+# The zone rule: DoNotSchedule needs nodes in several zones, ScheduleAnyway where there is one.
+zoneSpread: DoNotSchedule
+cpuRequest: "1"
+[[#oidc]]
+[[#pyahu]]
+# The local CA of pyahu up, in the cluster of pyahu.yaml only (local development guide, step 11).
+localCa: false
+[[/pyahu]]
+[[/oidc]]
+[[#nextjs]]
+web:
+  # Off in the cluster of pyahu.yaml, where the frontend stays on the laptop.
+  enabled: true
+  image:
+    repository: [[name]]-web
+    tag: ""
+    digest: ""
+  config:
+    # The service by its cluster name, from the server only (Next.js guide, step 2).
+[[^grpc]]
+    API_BASE_URL: http://[[name]]
+[[/grpc]]
+[[#grpc]]
+    API_GRPC_URL: http://[[name]]:9090
+[[/grpc]]
+  minReplicas: 2
+  zoneSpread: DoNotSchedule
+[[/nextjs]]

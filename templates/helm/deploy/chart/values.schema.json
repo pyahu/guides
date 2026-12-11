@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "description": "The values of [[name]]: a key that is not here fails helm lint, template and install (Kubernetes manifests guide, step 8).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["image", "config", "minReplicas", "zoneSpread", "cpuRequest"],
+  "definitions": {
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "tag": {"type": "string"},
+        "digest": {"type": "string", "pattern": "^(sha256:[0-9a-f]{64})?$"}
+      }
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": {"type": "string"},
+      "propertyNames": {"pattern": "^[A-Z][A-Z0-9_]*$"}
+    },
+    "zoneSpread": {"type": "string", "enum": ["DoNotSchedule", "ScheduleAnyway"]}
+  },
+  "properties": {
+    "image": {"$ref": "#/definitions/image"},
+    "config": {"$ref": "#/definitions/config"},
+    "minReplicas": {"type": "integer", "minimum": 1},
+    "zoneSpread": {"$ref": "#/definitions/zoneSpread"},
+[[#oidc]]
+[[#pyahu]]
+    "localCa": {"type": "boolean"},
+[[/pyahu]]
+[[/oidc]]
+[[#nextjs]]
+    "web": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "image", "config", "minReplicas", "zoneSpread"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "image": {"$ref": "#/definitions/image"},
+        "config": {"$ref": "#/definitions/config"},
+        "minReplicas": {"type": "integer", "minimum": 1},
+        "zoneSpread": {"$ref": "#/definitions/zoneSpread"}
+      }
+    },
+[[/nextjs]]
+    "cpuRequest": {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?m?$"}
+  }
+}

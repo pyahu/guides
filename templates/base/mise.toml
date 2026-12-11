@@ -20,7 +20,12 @@ run = "pyahu status"
 [tasks."cluster:deploy"]
 description = "Run the service in the local cluster with its own manifests, as every environment runs it"
 depends = ["deps:up"]
+[[^helm]]
 run = "bash deploy/overlays/local/deploy.sh"
+[[/helm]]
+[[#helm]]
+run = "bash deploy/local/deploy.sh"
+[[/helm]]
 [[/pyahu]]
 
 [tasks.compile]

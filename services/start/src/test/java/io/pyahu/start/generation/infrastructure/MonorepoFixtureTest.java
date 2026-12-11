@@ -100,7 +100,7 @@ class MonorepoFixtureTest {
 
     /** The options of fixture.yaml as the fields of a request. */
     @SuppressWarnings("unchecked")
-    private static Map<String, String> options() throws IOException {
+    static Map<String, String> options() throws IOException {
         Map<String, Object> manifest;
         try (InputStream in = Files.newInputStream(FIXTURE.resolve("fixture.yaml"))) {
             manifest = new Yaml(new SafeConstructor(new LoaderOptions())).load(in);

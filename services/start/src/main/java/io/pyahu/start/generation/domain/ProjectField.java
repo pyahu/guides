@@ -92,6 +92,14 @@ public record ProjectField(
             LocalStack.DEFAULT,
             LocalStack.values());
 
+    public static final ProjectField DEPLOY = choice(
+            "deploy",
+            "What renders the manifests of each environment: Kustomize overlays, or a Helm chart with a values file per"
+                    + " environment, for a platform that installs with Helm (Kubernetes manifests guide, step 1). One"
+                    + " service only. Default kustomize.",
+            Deploy.DEFAULT,
+            Deploy.values());
+
     public static final ProjectField LAYOUT = choice(
             "layout",
             "One service, or a monorepo of verticals in one Gradle build (monorepo guide).",
@@ -108,7 +116,19 @@ public record ProjectField(
             500);
 
     public static final List<ProjectField> ALL = List.of(
-            NAME, GROUP, PACKAGE, DESCRIPTION, ARCHITECTURE, DATABASE, AUTH, FRONTEND, API, LOCAL, LAYOUT, VERTICALS);
+            NAME,
+            GROUP,
+            PACKAGE,
+            DESCRIPTION,
+            ARCHITECTURE,
+            DATABASE,
+            AUTH,
+            FRONTEND,
+            API,
+            LOCAL,
+            DEPLOY,
+            LAYOUT,
+            VERTICALS);
 
     private static ProjectField text(
             String id, String description, @Nullable String defaultValue, String pattern, int maxLength) {

@@ -1,0 +1,19 @@
+{{- if .Values.web.enabled }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: [[name]]-web
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: application
+    app.kubernetes.io/component: web
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  unhealthyPodEvictionPolicy: AlwaysAllow
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+{{- end }}

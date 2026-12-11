@@ -1,0 +1,49 @@
+# How a project's Helm chart may differ from its Kustomize overlays (ADR 0010). The Start workflow renders both for
+# every combination that changes the manifests and runs cmd/manifestdiff with this file: a difference not listed
+# here fails, and so does an entry no combination needs any more. Before comparing, the hash Kustomize appends to a
+# generated ConfigMap's name is dropped and envFrom becomes the env entries it gives, as Kubernetes reads them.
+#
+# kind and name match an object (name is a glob), path a field and everything under it, side where it exists.
+differences:
+  - kind: "*"
+    name: "*"
+    path: metadata.labels["app.kubernetes.io/managed-by"]
+    why: The label names the tool that applied the object, kustomize or Helm (Kubernetes manifests guide, step 3).
+  - kind: "*"
+    name: "*"
+    path: spec.template.metadata.labels["app.kubernetes.io/managed-by"]
+    why: The same label on the pod template, where Kustomize also puts its labels.
+  - kind: "*"
+    name: "*"
+    path: metadata.labels["helm.sh/chart"]
+    side: helm
+    why: The chart and its version, the label Helm's documentation recommends on every object.
+  - kind: "*"
+    name: "*"
+    path: spec.template.metadata.labels["helm.sh/chart"]
+    side: helm
+    why: The same label on the pod template.
+  - kind: Deployment
+    name: "*"
+    path: spec.template.metadata.annotations
+    side: helm
+    why: >-
+      A checksum/config annotation rolls the pods when the ConfigMap changes, where Kustomize gives the ConfigMap a
+      new name (Kubernetes manifests guide, step 4).
+  - kind: Job
+    name: "*-migrate-*"
+    path: metadata.annotations
+    side: helm
+    why: >-
+      The migration is a pre-install and pre-upgrade hook, so it runs before Helm changes any other object and a
+      failure stops the release, the order deploy/apply.sh keeps with Kustomize (database guide, step 6).
+  - kind: Job
+    name: "*-migrate-*"
+    path: spec.template.spec.serviceAccountName
+    why: >-
+      A hook runs before the release's own ServiceAccount exists on the first install, so the migration brings its
+      own; it mounts no token either way.
+  - kind: ServiceAccount
+    name: "*-migration"
+    side: helm
+    why: The migration hook's own ServiceAccount, created just before it as a hook too.

@@ -1,0 +1,10 @@
+# Pod Security Standards restricted, pinned to the cluster's minor version (security guide, step 8). The chart does
+# not own its namespace, so removing the release never removes it: deploy/apply.sh applies this file first.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: [[name]]
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: [[podSecurityVersion]]

@@ -1,0 +1,113 @@
+# Deny everything for every pod of the application, then allow each path on purpose (security guide, step 8).
+# Port 8081 (Actuator) has no rule.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: [[name]]-default-deny
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: [[name]]-api
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    app.kubernetes.io/component: api
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: api
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - port: 8080
+          protocol: TCP
+[[#grpc]]
+        - port: 9090
+          protocol: TCP
+[[/grpc]]
+  egress:
+    # DNS.
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # The OpenTelemetry collector, over OTLP/HTTP. Narrow the peer to where your collector runs.
+    - ports:
+        - port: 4318
+          protocol: TCP
+[[#postgres]]
+    # PostgreSQL. Narrow the peer to your database's address.
+    - ports:
+        - port: 5432
+          protocol: TCP
+[[/postgres]]
+[[#oidc]]
+    # The identity provider's signing keys, over HTTPS (security guide, step 1).
+    - ports:
+        - port: 443
+          protocol: TCP
+[[#pyahu]]
+    {{- if .Values.localCa }}
+    # The cluster's ingress answers https://zitadel.localhost on its pods' port 8443, the port a NetworkPolicy sees.
+    - ports:
+        - port: 8443
+          protocol: TCP
+    {{- end }}
+[[/pyahu]]
+[[/oidc]]
+[[#postgres]]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: [[name]]-migration
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    app.kubernetes.io/component: migration
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: migration
+  policyTypes: [Ingress, Egress]
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    - ports:
+        - port: 4318
+          protocol: TCP
+    - ports:
+        - port: 5432
+          protocol: TCP
+[[/postgres]]

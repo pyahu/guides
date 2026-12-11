@@ -59,6 +59,13 @@ public record MonorepoRequest(String name, String group, String description, Aut
                 errors.add(new FieldError(single.id(), "set per vertical in verticals when layout=monorepo"));
             }
         }
+        // The delivery options are for a project of one service until a monorepo team needs them (ADR 0010).
+        for (ProjectField delivery : List.of(ProjectField.DEPLOY)) {
+            String value = fields.get(delivery.id());
+            if (value != null && !value.isBlank()) {
+                errors.add(new FieldError(delivery.id(), "only for a project of one service (layout=single)"));
+            }
+        }
         // One pyahu.yaml starts every vertical's dependencies; a Compose file per vertical is what it replaced
         // (local development guide, step 3; ADR 0007).
         String local = ProjectRequest.check(ProjectField.LOCAL, fields, errors);
@@ -148,7 +155,8 @@ public record MonorepoRequest(String name, String group, String description, Aut
                 auth,
                 Frontend.NONE,
                 vertical.api(),
-                LocalStack.PYAHU);
+                LocalStack.PYAHU,
+                Deploy.DEFAULT);
     }
 
     /** Whether any vertical keeps a database: the platform's CI then needs PostgreSQL for its smoke tests. */
@@ -180,6 +188,7 @@ public record MonorepoRequest(String name, String group, String description, Aut
         options.put("auth", auth == Auth.OIDC);
         options.put("frontend", Frontend.NONE.id());
         options.put("pyahuCli", true);
+        options.put("deploy", Deploy.DEFAULT.id());
         options.put("sample", true);
         return options;
     }

@@ -33,6 +33,11 @@ env:
   BUF_IMAGE: bufbuild/buf:1.75.0@sha256:adf82c7170be6629ec81dc907921ac1699407cd11c4f7fd7521b13c74152f849
   GRPCURL_IMAGE: fullstorydev/grpcurl:v1.9.3@sha256:085e183ca334eb4e81ca81ee12cbb2b2737505d1d77f5e33dabc5d066593d998
 [[/grpc]]
+[[#helm]]
+  # The Helm release of the chart's checks, verified against its checksum (Kubernetes manifests guide, step 8).
+  HELM_VERSION: [[helmVersion]]
+  HELM_SHA256: [[helmSha256]]
+[[/helm]]
 [[#oidc]]
   # A mock identity provider, for the smoke test only.
   OIDC_IMAGE: ghcr.io/navikt/mock-oauth2-server:6.0.5@sha256:5ed2f078c6503147860a5114f06414257bb7eeccc68b0e806bdf0869f2602509
@@ -161,6 +166,7 @@ jobs:
           name: reports
           path: build/reports/
           if-no-files-found: ignore
+[[^helm]]
       - name: Render the dev overlay
         uses: docker://registry.k8s.io/kustomize/kustomize:v5.8.3@sha256:429eda4a1c76a7de458d0c4ca3ded9b5d764899ff6bdaeccc1d98b1b6ee873e4
         with:
@@ -169,6 +175,20 @@ jobs:
         uses: docker://registry.k8s.io/kustomize/kustomize:v5.8.3@sha256:429eda4a1c76a7de458d0c4ca3ded9b5d764899ff6bdaeccc1d98b1b6ee873e4
         with:
           args: build deploy/overlays/prod --output build/manifests/prod.yaml
+[[/helm]]
+[[#helm]]
+      - name: Helm
+        run: |
+          mkdir -p build/helm
+          curl -fsSL "https://get.helm.sh/helm-v$HELM_VERSION-linux-amd64.tar.gz" -o build/helm/helm.tar.gz
+          echo "$HELM_SHA256  build/helm/helm.tar.gz" | sha256sum -c -
+          tar -xzf build/helm/helm.tar.gz -C build/helm --strip-components=1 linux-amd64/helm
+      # helm lint --strict with each environment's values, then the rendered namespace and objects, hooks included.
+      - name: Render the chart for dev
+        run: PATH="$PWD/build/helm:$PATH" bash deploy/render.sh dev > build/manifests/dev.yaml
+      - name: Render the chart for prod
+        run: PATH="$PWD/build/helm:$PATH" bash deploy/render.sh prod > build/manifests/prod.yaml
+[[/helm]]
       - name: Strict schemas for Kubernetes 1.36
         uses: docker://ghcr.io/yannh/kubeconform:v0.8.0@sha256:faffaf43f95aa6425306e1ab8d6fcad72acb9049158f38e574c085ea1ec0f64e
         with:

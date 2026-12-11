@@ -111,6 +111,19 @@ tasks.register<Test>("regenerateFixture") {
     outputs.upToDateWhen { false }
 }
 
+// Writes the hash of every default zip, for a change meant to reach every project (ADR 0010).
+tasks.register<Test>("regenerateDefaults") {
+    description = "Rewrites services/start/defaults.sha256 with the hash of every default project."
+    group = "build"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform()
+    filter { includeTestsMatching("*.DefaultsTest") }
+    systemProperty("repository.root", rootDir.absolutePath)
+    systemProperty("defaults.write", "true")
+    outputs.upToDateWhen { false }
+}
+
 tasks.register<Test>("regenerate") {
     description = "Rewrites the app's files that its own engine generates."
     group = "build"

@@ -23,6 +23,14 @@ import org.jspecify.annotations.Nullable;
  */
 public final class ProjectRecipe {
 
+    /**
+     * The Helm release the chart's checks run, downloaded and verified against the checksum of its linux-amd64
+     * archive; it joins data/versions.yaml at the next baseline (ADR 0010).
+     */
+    static final String HELM_VERSION = "4.3.3";
+
+    static final String HELM_SHA256 = "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656";
+
     /** The template set every project gets. */
     public static final String BASE = "base";
     /** The Agent Skill with the guides, copied as it is from skills/ by the build. */
@@ -40,11 +48,18 @@ public final class ProjectRecipe {
         ProjectDescription d = new ProjectDescription(request, baseline);
         String architecture = request.architecture().id();
         boolean rest = request.rest();
+        // A Helm chart in place of the Kustomize base and overlays (ADR 0010).
+        Function<String, @Nullable String> manifests = file -> request.helm() && kustomizeOnly(file) ? null : file;
         // Without REST the service has no OpenAPI contract and the sample no controller.
-        files(d, BASE, "", file -> rest || !file.equals("src/main/openapi/api.yaml") ? file : null);
+        files(d, BASE, "", file -> rest || !file.equals("src/main/openapi/api.yaml") ? manifests.apply(file) : null);
         files(d, architecture, "", file -> rest || !restOnly(file) ? file : null);
         // pyahu.yaml for the Pyahu CLI, or compose.yml for Docker Compose (local development guide, steps 2 and 3).
-        files(d, request.pyahu() ? "pyahu" : "compose");
+        files(d, request.pyahu() ? "pyahu" : "compose", "", manifests);
+        if (request.helm()) {
+            files(d, "helm", "", file -> inChart(file, request));
+            // The chart's checks download Helm and verify it (Kubernetes manifests guide, step 8).
+            d.add(new Value("helmVersion", HELM_VERSION)).add(new Value("helmSha256", HELM_SHA256));
+        }
         // The guides of this baseline, for the coding tools AGENTS.md sends to them (ADR 0009).
         files(d, AGENTS);
         base(d);
@@ -56,7 +71,7 @@ public final class ProjectRecipe {
             case DDD_LAYERED -> dddLayered(d);
         }
         if (request.database() == Database.POSTGRES) {
-            files(d, "postgres");
+            files(d, "postgres", "", manifests);
             files(d, architecture + "-postgres");
             postgres(d);
         }
@@ -78,7 +93,7 @@ public final class ProjectRecipe {
             protobuf(d);
         }
         if (request.frontend() == Frontend.NEXTJS) {
-            files(d, "nextjs");
+            files(d, "nextjs", "", manifests);
             // The frontend calls the service over gRPC when it serves gRPC (gRPC behind a Next.js frontend guide,
             // step 1), otherwise over REST with types from the OpenAPI contract (Next.js guide, step 2).
             files(d, request.grpc() ? "nextjs-grpc" : "nextjs-rest");
@@ -177,6 +192,19 @@ public final class ProjectRecipe {
         return file.startsWith("src/") || file.startsWith("deploy/") || file.equals("Dockerfile")
                 ? inService(file)
                 : null;
+    }
+
+    /** The Kustomize base, overlays and the script that applies them, which a project with a Helm chart leaves out. */
+    private static boolean kustomizeOnly(String file) {
+        return file.startsWith("deploy/base/") || file.startsWith("deploy/overlays/") || file.equals("deploy/apply.sh");
+    }
+
+    /** The chart's files a project uses: the frontend's, the migration and the local cluster's only when it has them. */
+    private static @Nullable String inChart(String file, ProjectRequest r) {
+        boolean used = (r.frontend() == Frontend.NEXTJS || !file.startsWith("deploy/chart/templates/web/"))
+                && (r.database() == Database.POSTGRES || !file.endsWith("/migration-job.yaml"))
+                && (r.pyahu() || !(file.endsWith("/values-local.yaml") || file.startsWith("deploy/local/")));
+        return used ? file : null;
     }
 
     /** The sample's REST controller and its test, which a vertical without REST leaves out. */

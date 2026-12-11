@@ -1,0 +1,33 @@
+# Prod: its values and the image by digest, which CI passes after it pushes the image
+# (`--set image.digest=sha256:...`) or writes here (Kubernetes manifests guide, step 5).
+image:
+  repository: ghcr.io/your-org/[[name]]
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+config:
+  DEPLOYMENT_ENVIRONMENT: prod
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4318
+[[#postgres]]
+  # Credentials come from the Secrets [[name]]-db-app and [[name]]-db-migrator, created out of band.
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres.example.internal:5432/[[dbName]]
+[[/postgres]]
+[[#oidc]]
+  OIDC_ISSUER_URI: https://login.example.com/your-tenant
+  OIDC_AUDIENCE: [[audience]]
+[[/oidc]]
+# At least 3 replicas in production (Kubernetes deployment guide, steps 5 and 6).
+minReplicas: 3
+[[#nextjs]]
+web:
+  image:
+    repository: ghcr.io/your-org/[[name]]-web
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  config:
+    DEPLOYMENT_ENVIRONMENT: prod
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector.observability:4318
+[[#oidc]]
+    # BETTER_AUTH_SECRET and OIDC_CLIENT_SECRET come from the Secret [[name]]-web-auth, created out of band.
+    BETTER_AUTH_URL: https://[[name]].example.com
+    OIDC_ISSUER_URI: https://login.example.com/your-tenant
+    OIDC_CLIENT_ID: [[name]]-web
+[[/oidc]]
+[[/nextjs]]

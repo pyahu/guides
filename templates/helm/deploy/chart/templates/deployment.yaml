@@ -1,0 +1,154 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: [[name]]
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: application
+    app.kubernetes.io/component: api
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  # No replicas: the HorizontalPodAutoscaler owns the count (Kubernetes deployment guide, step 4).
+  revisionHistoryLimit: 5
+  minReadySeconds: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: api
+        {{- include "app.labels" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: [[name]]
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 45
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: {{ .Values.zoneSpread }}
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: [[name]]
+              app.kubernetes.io/instance: {{ .Release.Name }}
+              app.kubernetes.io/component: api
+          matchLabelKeys: [pod-template-hash]
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: [[name]]
+              app.kubernetes.io/instance: {{ .Release.Name }}
+              app.kubernetes.io/component: api
+          matchLabelKeys: [pod-template-hash]
+      containers:
+        - name: app
+          image: {{ include "app.image" .Values.image }}
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 8081
+[[#grpc]]
+            - name: grpc
+              containerPort: 9090
+[[/grpc]]
+          envFrom:
+            - configMapRef:
+                name: [[name]]-config
+          env:
+            # Replaces the image's value, so it repeats the memory flags (JVM in containers guide, steps 1, 3 and 5).
+            # ActiveProcessorCount is the CPU request rounded up, at least 2.
+            - name: JAVA_TOOL_OPTIONS
+              value: >-
+                -XX:MaxRAMPercentage=75.0 -XX:InitialRAMPercentage=75.0 -XX:ActiveProcessorCount=2
+                -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp
+[[#postgres]]
+            # The runtime role only: the migration role belongs to the Job (database guide, step 4).
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: [[name]]-db-app
+                  key: username
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: [[name]]-db-app
+                  key: password
+[[/postgres]]
+          resources:
+            requests:
+              cpu: {{ .Values.cpuRequest | quote }}
+              memory: 1Gi
+            limits:
+              memory: 1Gi
+          startupProbe:
+            httpGet:
+              path: /livez
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+[[#oidc]]
+[[#pyahu]]
+            {{- if .Values.localCa }}
+            - name: local-ca
+              mountPath: /etc/pyahu
+              readOnly: true
+            {{- end }}
+[[/pyahu]]
+[[/oidc]]
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi
+[[#oidc]]
+[[#pyahu]]
+        {{- if .Values.localCa }}
+        - name: local-ca
+          configMap:
+            name: pyahu-local-ca
+        {{- end }}
+[[/pyahu]]
+[[/oidc]]

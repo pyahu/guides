@@ -1,0 +1,59 @@
+# The frontend's paths: the browser in, the service and the collector out (security guide, step 8).
+{{- if .Values.web.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: [[name]]-web
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    app.kubernetes.io/component: web
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: [[name]]
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: web
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - port: 3000
+          protocol: TCP
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP
+    # The service, by its pods.
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: [[name]]
+              app.kubernetes.io/instance: {{ .Release.Name }}
+              app.kubernetes.io/component: api
+      ports:
+[[^grpc]]
+        - port: 8080
+          protocol: TCP
+[[/grpc]]
+[[#grpc]]
+        - port: 9090
+          protocol: TCP
+[[/grpc]]
+    - ports:
+        - port: 4318
+          protocol: TCP
+[[#oidc]]
+    # The identity provider, over HTTPS: discovery, the token exchange and its signing keys.
+    - ports:
+        - port: 443
+          protocol: TCP
+[[/oidc]]
+{{- end }}

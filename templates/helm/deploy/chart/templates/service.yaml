@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: [[name]]
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: application
+    app.kubernetes.io/component: api
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  selector:
+    app.kubernetes.io/name: [[name]]
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+[[#grpc]]
+    # For a mesh that balances each call (gRPC services guide, step 9).
+    - name: grpc
+      port: 9090
+      targetPort: grpc
+      appProtocol: grpc
+---
+# Headless: DNS returns every pod, so a gRPC client with round_robin spreads its calls over them (gRPC services
+# guide, step 9). Clients use dns:///[[name]]-grpc.<namespace>.svc.cluster.local:9090.
+apiVersion: v1
+kind: Service
+metadata:
+  name: [[name]]-grpc
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: application
+    app.kubernetes.io/component: api
+    {{- include "app.labels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    app.kubernetes.io/name: [[name]]
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: grpc
+      port: 9090
+      targetPort: grpc
+      appProtocol: grpc
+[[/grpc]]

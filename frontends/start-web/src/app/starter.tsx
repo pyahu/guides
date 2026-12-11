@@ -22,6 +22,7 @@ const LABELS: Record<string, string> = {
   frontend: 'Frontend',
   api: 'APIs',
   local: 'Local stack',
+  deploy: 'Manifests',
   layout: 'Layout',
   verticals: 'Verticals',
 };

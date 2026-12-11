@@ -40,6 +40,7 @@ paths:
         - $ref: "#/components/parameters/Frontend"
         - $ref: "#/components/parameters/Api"
         - $ref: "#/components/parameters/Local"
+        - $ref: "#/components/parameters/Deploy"
         - $ref: "#/components/parameters/Layout"
         - $ref: "#/components/parameters/Verticals"
       responses:
@@ -173,6 +174,16 @@ components:
       schema:
         type: string
         maxLength: 20
+    Deploy:
+      name: deploy
+      in: query
+      required: false
+      description: >-
+        What renders the manifests of each environment: `kustomize` (default), a base and an overlay per environment,
+        or `helm`, a chart with a values file per environment. For one service only.
+      schema:
+        type: string
+        maxLength: 20
     Layout:
       name: layout
       in: query
@@ -243,6 +254,9 @@ components:
           type: string
           maxLength: 9
         local:
+          type: string
+          maxLength: 20
+        deploy:
           type: string
           maxLength: 20
         layout:

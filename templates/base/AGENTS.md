@@ -53,7 +53,12 @@ fits the task better than its advice.
 [[#nextjs]]
 | `frontends/web/` | The Next.js frontend. It renders on its server and calls the service from there. |
 [[/nextjs]]
+[[^helm]]
 | `deploy/` | Kustomize: a base, a `dev` and a `prod` overlay. |
+[[/helm]]
+[[#helm]]
+| `deploy/` | A Helm chart in `chart/` with a values file per environment, `render.sh` and `apply.sh`. |
+[[/helm]]
 | `mise.toml` | The tasks of the inner loop, such as `mise run dev`; the tools come from the Pyahu Toolchain. |
 | `config/pmd/ruleset.xml` | The complexity rules. |
 

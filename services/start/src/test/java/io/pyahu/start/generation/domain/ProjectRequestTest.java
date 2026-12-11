@@ -30,6 +30,22 @@ class ProjectRequestTest {
     }
 
     @Test
+    void deploysWithKustomizeByDefaultAndHelmWhenAsked() {
+        ProjectRequest byDefault = ProjectRequest.of(Map.of());
+        assertThat(byDefault.deploy()).isEqualTo(Deploy.KUSTOMIZE);
+        assertThat(byDefault.helm()).isFalse();
+        assertThat(byDefault.options()).containsEntry("deploy", "kustomize");
+        assertThat(ProjectRequest.of(Map.of("deploy", "")).deploy()).isEqualTo(Deploy.KUSTOMIZE);
+        ProjectRequest helm = ProjectRequest.of(Map.of("deploy", "helm"));
+        assertThat(helm.helm()).isTrue();
+        assertThat(helm.options()).containsEntry("deploy", "helm");
+        // One tool per project: a list is not a choice.
+        InvalidProjectRequest e = catchThrowableOfType(
+                InvalidProjectRequest.class, () -> ProjectRequest.of(Map.of("deploy", "kustomize+helm")));
+        assertThat(e.errors()).extracting(FieldError::field).containsExactly("deploy");
+    }
+
+    @Test
     void theGrpcContractStaysOutsideTheServicePackage() {
         assertThat(catchThrowableOfType(InvalidProjectRequest.class, () -> ProjectRequest.of(Map.of("name", "api")))
                         .errors())

@@ -1,0 +1,15 @@
+# The settings of the frontend's pods. Its checksum on the pod template rolls the pods when a value changes
+# (Kubernetes manifests guide, step 4).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: [[name]]-web-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    initializer.pyahu.io/deploy-phase: prerequisites
+    app.kubernetes.io/component: web
+    {{- include "app.labels" . | nindent 4 }}
+data:
+  {{- range $key, $value := .Values.web.config }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}

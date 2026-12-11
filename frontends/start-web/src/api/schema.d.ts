@@ -71,6 +71,7 @@ export interface components {
             frontend?: string;
             api?: string;
             local?: string;
+            deploy?: string;
             layout?: string;
             verticals?: string;
         };
@@ -181,6 +182,8 @@ export interface components {
         Api: string;
         /** @description What starts the local dependencies: `pyahu` (default), the Pyahu CLI from `pyahu.yaml`, or `compose`, Docker Compose, for one service only. */
         Local: string;
+        /** @description What renders the manifests of each environment: `kustomize` (default), a base and an overlay per environment, or `helm`, a chart with a values file per environment. For one service only. */
+        Deploy: string;
         /** @description `single` (default), one service, or `monorepo`, a platform of verticals in one Gradle build. */
         Layout: string;
         /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */
@@ -235,6 +238,8 @@ export interface operations {
                 api?: components["parameters"]["Api"];
                 /** @description What starts the local dependencies: `pyahu` (default), the Pyahu CLI from `pyahu.yaml`, or `compose`, Docker Compose, for one service only. */
                 local?: components["parameters"]["Local"];
+                /** @description What renders the manifests of each environment: `kustomize` (default), a base and an overlay per environment, or `helm`, a chart with a values file per environment. For one service only. */
+                deploy?: components["parameters"]["Deploy"];
                 /** @description `single` (default), one service, or `monorepo`, a platform of verticals in one Gradle build. */
                 layout?: components["parameters"]["Layout"];
                 /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */

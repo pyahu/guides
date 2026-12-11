@@ -39,10 +39,23 @@ class GenerationTest {
     private static final MustacheProjectWriter writer = new MustacheProjectWriter(templates);
 
     /**
-     * Every supported combination: the 16 the matrix workflow builds, each with every choice of API and of what starts
-     * the local dependencies.
+     * Every supported combination: the 16 the matrix workflow builds, each with every choice of API, of what starts the
+     * local dependencies and of the delivery options (ADR 0010). A delivery option at its default is left out, as a
+     * request without it leaves it out.
      */
     static List<Map<String, String>> combinations() {
+        List<Map<String, String>> all = new ArrayList<>();
+        for (Map<String, String> options : defaults()) {
+            all.add(options);
+            Map<String, String> helm = new HashMap<>(options);
+            helm.put("deploy", "helm");
+            all.add(Map.copyOf(helm));
+        }
+        return all;
+    }
+
+    /** The combinations without the delivery options, as every project was before ADR 0010. */
+    static List<Map<String, String>> defaults() {
         List<Map<String, String>> all = new ArrayList<>();
         for (String architecture : List.of("hexagonal", "ddd-layered")) {
             for (String database : List.of("none", "postgres")) {
@@ -91,9 +104,8 @@ class GenerationTest {
                         "Dockerfile",
                         "renovate.json",
                         ".github/workflows/ci.yml",
-                        "deploy/base/deployment.yaml",
-                        "deploy/overlays/prod/kustomization.yaml",
                         "src/main/resources/application.yaml",
+                        "deploy/apply.sh",
                         "src/main/java/io/acme/orders/Application.java",
                         "src/test/java/io/acme/orders/ArchitectureTest.java",
                         "CHECKLIST.md",
@@ -121,7 +133,27 @@ class GenerationTest {
         assertThat(files.get("build.gradle.kts").contains("spring.boot.docker.compose"))
                 .isEqualTo(!pyahu);
         assertThat(files.containsKey("db/roles.sql")).isEqualTo(postgres);
-        assertThat(files.containsKey("deploy/base/migration-job.yaml")).isEqualTo(postgres);
+        boolean helm = "helm".equals(options.get("deploy"));
+        // One tool renders the manifests: the Kustomize base and overlays, or the chart (ADR 0010).
+        assertThat(files.containsKey("deploy/base/deployment.yaml")).isEqualTo(!helm);
+        assertThat(files.containsKey("deploy/overlays/prod/kustomization.yaml")).isEqualTo(!helm);
+        assertThat(files.keySet().stream()
+                        .anyMatch(f -> f.startsWith("deploy/overlays/") || f.startsWith("deploy/base/")))
+                .isEqualTo(!helm);
+        assertThat(files.containsKey("deploy/chart/Chart.yaml")).isEqualTo(helm);
+        assertThat(files.containsKey("deploy/render.sh")).isEqualTo(helm);
+        assertThat(files.containsKey("deploy/base/migration-job.yaml")).isEqualTo(postgres && !helm);
+        assertThat(files.containsKey("deploy/chart/templates/migration-job.yaml"))
+                .isEqualTo(postgres && helm);
+        assertThat(files.containsKey("deploy/chart/templates/web/deployment.yaml"))
+                .isEqualTo(nextjs && helm);
+        assertThat(files.containsKey("deploy/chart/values-local.yaml")).isEqualTo(pyahu && helm);
+        assertThat(files.containsKey("deploy/local/deploy.sh")).isEqualTo(pyahu && helm);
+        assertThat(files.containsKey("deploy/overlays/local/deploy.sh")).isEqualTo(pyahu && !helm);
+        assertThat(files.get("mise.toml").contains("deploy/local/deploy.sh")).isEqualTo(pyahu && helm);
+        assertThat(files.get(".github/workflows/ci.yml").contains("bash deploy/render.sh prod"))
+                .isEqualTo(helm);
+        assertThat(files.get(".github/workflows/ci.yml").contains("kustomize")).isEqualTo(!helm);
         assertThat(files.containsKey("frontends/web/package-lock.json")).isEqualTo(nextjs);
         assertThat(files.containsKey("frontends/web/.gitignore")).isEqualTo(nextjs);
         // next dev writes its block for coding agents into this file; carrying it keeps the working tree clean.
@@ -439,6 +471,21 @@ class GenerationTest {
             for (String path : expected) {
                 assertThat(carried.get(path)).as(path).isEqualTo(Files.readAllBytes(skill.resolve(path)));
             }
+        }
+    }
+
+    /** The Start workflow compares the charts with the Helm the projects download (ADR 0010). */
+    @Test
+    void helmIsTheSameInTheProjectsAndInTheStartWorkflow() throws IOException {
+        String ci = render(ProjectRequest.of(Map.of("deploy", "helm"))).get(".github/workflows/ci.yml");
+        String start = Files.readString(
+                Path.of(System.getProperty("repository.root", "../..")).resolve(".github/workflows/start.yml"));
+        for (String pin : List.of("HELM_VERSION", "HELM_SHA256")) {
+            Matcher project = Pattern.compile(pin + ": (\\S+)").matcher(ci);
+            Matcher workflow = Pattern.compile(pin + ": (\\S+)").matcher(start);
+            assertThat(project.find()).as(pin).isTrue();
+            assertThat(workflow.find()).as(pin).isTrue();
+            assertThat(workflow.group(1)).as(pin).isEqualTo(project.group(1));
         }
     }
 

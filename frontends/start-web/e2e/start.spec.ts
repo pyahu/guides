@@ -39,6 +39,20 @@ test('the Pyahu CLI starts the local dependencies by default, Docker Compose whe
   await expect(page.getByRole('treeitem', { name: 'pyahu.yaml' })).toBeVisible();
 });
 
+test('Kustomize renders the manifests by default, a Helm chart when asked', async ({ page }) => {
+  await page.goto('/');
+  const manifests = page.getByRole('radiogroup', { name: 'Manifests' });
+  await expect(manifests.getByRole('radio', { name: 'Kustomize' })).toBeChecked();
+  await expect(page.getByRole('treeitem', { name: 'overlays' })).toBeVisible();
+  await manifests.getByRole('radio', { name: 'Helm' }).check();
+  await expect(page).toHaveURL(/\?deploy=helm$/);
+  await expect(page.getByRole('treeitem', { name: 'values.schema.json' })).toBeVisible();
+  await expect(page.getByRole('treeitem', { name: 'overlays' })).toHaveCount(0);
+  // A monorepo keeps Kustomize until a monorepo team needs otherwise (ADR 0010).
+  await page.getByRole('radio', { name: 'Monorepo of verticals' }).check();
+  await expect(page.getByRole('radiogroup', { name: 'Manifests' })).toHaveCount(0);
+});
+
 test('the files of the options show before any click, in a tree', async ({ page }) => {
   await page.goto('/');
   const files = page.getByRole('tree', { name: 'Files' });

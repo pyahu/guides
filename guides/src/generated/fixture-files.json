@@ -103,7 +103,7 @@
       "fixture": "single-hexagonal",
       "baseline": "v0.1-b10",
       "lang": "dockerfile",
-      "sha256": "31fd5c2030a209ac28c86ec547b9095bce3c5b10f5e1905ab8efaa17894e583e"
+      "sha256": "ecabf302f1533e997625ea45f47dec88d98f6bbc61d0e0c8f0a3f403bdc8f1a4"
     },
     {
       "path": "fixtures/single-hexagonal/build.gradle.kts",

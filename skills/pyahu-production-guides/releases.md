@@ -32,6 +32,25 @@ Take `frontends/web/AGENTS.md` from a project generated again on start.pyahu.io 
 `next dev` already wrote one, replace it: the new file keeps the same block between the
 `nextjs-agent-rules` markers, so `next dev` leaves it as it is.
 
+<a id="v0-1-b11-glibc"></a>
+
+**2. Take the fixed glibc in the runtime image** (required)
+
+- Files: `Dockerfile`, `verticals/*/service/Dockerfile`
+- Needed when: `for f in Dockerfile verticals/*/service/Dockerfile; do test -f "$f" && ! grep -q 'libc6=2.39-0ubuntu8.13' "$f" && exit 0; done; exit 1`
+- Check: `for f in Dockerfile verticals/*/service/Dockerfile; do test -f "$f" || continue; grep -q 'libc6=2.39-0ubuntu8.13' "$f" || exit 1; done`
+- Why: [The container image and supply chain](https://initializer.pyahu.io/guides/container-image/)
+
+The JRE image of the baseline carries glibc 2.39-0ubuntu8.12, which has a fixed high vulnerability
+(CVE-2026-136270), so the image scan fails. In each Dockerfile, right after `FROM ... AS runtime`, add:
+
+```dockerfile
+# The glibc of Ubuntu's security update, until the baseline's JRE image carries it (CVE-2026-136270).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade libc6=2.39-0ubuntu8.13 libc-bin=2.39-0ubuntu8.13 \
+ && rm -rf /var/lib/apt/lists/*
+```
+
 ### Other changes
 
 - A project with the Next.js frontend gets `frontends/web/AGENTS.md`, which points to the root `AGENTS.md` and the Next.js guides of its baseline and carries the `nextjs-agent-rules` block of Next.js 16.4, the one `next dev` writes when it detects an AI coding agent.

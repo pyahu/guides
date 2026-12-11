@@ -52,6 +52,10 @@ COPY --from=build /workspace/application.jar application.jar
 RUN java -Djarmode=tools -jar application.jar extract --layers --destination extracted
 
 FROM [[jreImage]] AS runtime
+# The glibc of Ubuntu's security update, until the baseline's JRE image carries it (CVE-2026-136270).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends --only-upgrade libc6=2.39-0ubuntu8.13 libc-bin=2.39-0ubuntu8.13 \
+ && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /nonexistent --shell /usr/sbin/nologin app
 WORKDIR /app

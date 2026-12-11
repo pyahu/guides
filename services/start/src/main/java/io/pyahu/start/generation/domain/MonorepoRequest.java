@@ -60,7 +60,7 @@ public record MonorepoRequest(String name, String group, String description, Aut
             }
         }
         // The delivery options are for a project of one service until a monorepo team needs them (ADR 0010).
-        for (ProjectField delivery : List.of(ProjectField.DEPLOY)) {
+        for (ProjectField delivery : List.of(ProjectField.DEPLOY, ProjectField.CI)) {
             String value = fields.get(delivery.id());
             if (value != null && !value.isBlank()) {
                 errors.add(new FieldError(delivery.id(), "only for a project of one service (layout=single)"));
@@ -156,7 +156,8 @@ public record MonorepoRequest(String name, String group, String description, Aut
                 Frontend.NONE,
                 vertical.api(),
                 LocalStack.PYAHU,
-                Deploy.DEFAULT);
+                Deploy.DEFAULT,
+                Ci.DEFAULT);
     }
 
     /** Whether any vertical keeps a database: the platform's CI then needs PostgreSQL for its smoke tests. */
@@ -189,6 +190,7 @@ public record MonorepoRequest(String name, String group, String description, Aut
         options.put("frontend", Frontend.NONE.id());
         options.put("pyahuCli", true);
         options.put("deploy", Deploy.DEFAULT.id());
+        options.put("ci", Ci.DEFAULT.id());
         options.put("sample", true);
         return options;
     }

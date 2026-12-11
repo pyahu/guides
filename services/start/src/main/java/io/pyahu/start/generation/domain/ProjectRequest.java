@@ -25,7 +25,8 @@ public record ProjectRequest(
         Frontend frontend,
         Set<Api> api,
         LocalStack local,
-        Deploy deploy)
+        Deploy deploy,
+        Ci ci)
         implements GenerationRequest {
 
     private static final Set<String> JAVA_KEYWORDS = Set.of(
@@ -96,6 +97,7 @@ public record ProjectRequest(
         requireNonNull(api, "api");
         requireNonNull(local, "local");
         requireNonNull(deploy, "deploy");
+        requireNonNull(ci, "ci");
         if (api.isEmpty()) {
             throw new IllegalArgumentException("a service exposes at least one API");
         }
@@ -126,7 +128,8 @@ public record ProjectRequest(
                 frontend,
                 Set.of(Api.REST),
                 LocalStack.PYAHU,
-                Deploy.DEFAULT);
+                Deploy.DEFAULT,
+                Ci.DEFAULT);
     }
 
     /** Whether the Pyahu CLI starts the local dependencies, from pyahu.yaml. */
@@ -137,6 +140,11 @@ public record ProjectRequest(
     /** Whether a Helm chart renders the manifests, in place of the Kustomize overlays (ADR 0010). */
     public boolean helm() {
         return deploy == Deploy.HELM;
+    }
+
+    /** Whether Azure Pipelines builds the project, in place of GitHub Actions (ADR 0010). */
+    public boolean azure() {
+        return ci == Ci.AZURE_DEVOPS;
     }
 
     /** Whether the service serves gRPC. */
@@ -175,6 +183,7 @@ public record ProjectRequest(
         String api = check(ProjectField.API, fields, errors);
         String local = check(ProjectField.LOCAL, fields, errors);
         String deploy = check(ProjectField.DEPLOY, fields, errors);
+        String ci = check(ProjectField.CI, fields, errors);
         if (local.equals(LocalStack.PYAHU.id())
                 && n.length() > LocalStack.MAX_STACK_NAME
                 && n.length() <= ProjectField.NAME.maxLength()) {
@@ -213,7 +222,8 @@ public record ProjectRequest(
                 Choice.of(Frontend.class, f).orElseThrow(),
                 Api.parse(api).orElseThrow(),
                 Choice.of(LocalStack.class, local).orElseThrow(),
-                Choice.of(Deploy.class, deploy).orElseThrow());
+                Choice.of(Deploy.class, deploy).orElseThrow(),
+                Choice.of(Ci.class, ci).orElseThrow());
     }
 
     /** The package as a directory, such as {@code com/example/demo}. */
@@ -243,6 +253,7 @@ public record ProjectRequest(
         options.put("frontend", frontend.id());
         options.put("pyahuCli", pyahu());
         options.put("deploy", deploy.id());
+        options.put("ci", ci.id());
         options.put("sample", true);
         return options;
     }

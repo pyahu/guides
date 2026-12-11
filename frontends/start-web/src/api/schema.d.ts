@@ -72,6 +72,7 @@ export interface components {
             api?: string;
             local?: string;
             deploy?: string;
+            ci?: string;
             layout?: string;
             verticals?: string;
         };
@@ -184,6 +185,8 @@ export interface components {
         Local: string;
         /** @description What renders the manifests of each environment: `kustomize` (default), a base and an overlay per environment, or `helm`, a chart with a values file per environment. For one service only. */
         Deploy: string;
+        /** @description Where the project builds, tests and publishes its image: `github` (default), GitHub Actions, or `azure-devops`, Azure Pipelines with the same steps. For one service only. */
+        Ci: string;
         /** @description `single` (default), one service, or `monorepo`, a platform of verticals in one Gradle build. */
         Layout: string;
         /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */
@@ -240,6 +243,8 @@ export interface operations {
                 local?: components["parameters"]["Local"];
                 /** @description What renders the manifests of each environment: `kustomize` (default), a base and an overlay per environment, or `helm`, a chart with a values file per environment. For one service only. */
                 deploy?: components["parameters"]["Deploy"];
+                /** @description Where the project builds, tests and publishes its image: `github` (default), GitHub Actions, or `azure-devops`, Azure Pipelines with the same steps. For one service only. */
+                ci?: components["parameters"]["Ci"];
                 /** @description `single` (default), one service, or `monorepo`, a platform of verticals in one Gradle build. */
                 layout?: components["parameters"]["Layout"];
                 /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */

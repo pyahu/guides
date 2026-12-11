@@ -169,7 +169,12 @@ Open the guide for what you are about to change and read the step that answers y
 | `Dockerfile` | [The container image](https://initializer.pyahu.io/guides/container-image/) |
 | `deploy/` | [Deploying to Kubernetes](https://initializer.pyahu.io/guides/kubernetes-deployment/) |
 | `build.gradle.kts`, dependencies, PMD | [Build and code quality](https://initializer.pyahu.io/guides/build-quality/) |
+[[^azure]]
 | `.github/workflows/` | [CI pipelines](https://initializer.pyahu.io/guides/ci-pipelines/) |
+[[/azure]]
+[[#azure]]
+| `azure-pipelines.yml`, `ci/` | [CI pipelines](https://initializer.pyahu.io/guides/ci-pipelines/) |
+[[/azure]]
 
 Each guide is also in `.agents/skills/pyahu-production-guides/guides/` under the name of its address, such as
 `database.md`, written for this project's baseline. A guide marked Draft has no tested step yet: say so when you
@@ -185,6 +190,6 @@ A step that changes a file listed below goes in its own pull request. Replace
 
 ## Leave these to a person
 
-`gradle/wrapper/`, `gradle/quality-report/`, `gradlew`, `renovate.json`, `config/pmd/`, `.github/`,
+`gradle/wrapper/`, `gradle/quality-report/`, `gradlew`, `renovate.json`, `config/pmd/`, [[^azure]]`.github/`[[/azure]][[#azure]]`azure-pipelines.yml`, `ci/`[[/azure]],
 `.agents/skills/`, `CHECKLIST.md` and this file hold the rules a change is judged by. A change to one of them is its own pull request,
 with its reason.

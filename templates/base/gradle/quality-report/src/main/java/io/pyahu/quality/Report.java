@@ -1,6 +1,12 @@
 package io.pyahu.quality;
 
+[[#azure]]
+import java.net.URLEncoder;
+[[/azure]]
 import java.nio.charset.Charset;
+[[#azure]]
+import java.nio.charset.StandardCharsets;
+[[/azure]]
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -128,6 +134,7 @@ record Report(
                 : gates.stream().allMatch(g -> PASSED.equals(g.status())) ? PASSED : INCOMPLETE;
         String where = "Local";
         String runUrl = null;
+[[^azure]]
         if ("true".equals(System.getenv("GITHUB_ACTIONS"))) {
             where = "GitHub Actions";
             String server = System.getenv("GITHUB_SERVER_URL");
@@ -139,6 +146,21 @@ record Report(
         } else if (System.getenv("CI") != null) {
             where = "CI";
         }
+[[/azure]]
+[[#azure]]
+        if ("true".equalsIgnoreCase(System.getenv("TF_BUILD"))) {
+            where = "Azure Pipelines";
+            String collection = System.getenv("SYSTEM_COLLECTIONURI");
+            String teamProject = System.getenv("SYSTEM_TEAMPROJECT");
+            String id = System.getenv("BUILD_BUILDID");
+            if (collection != null && teamProject != null && id != null) {
+                String encoded = URLEncoder.encode(teamProject, StandardCharsets.UTF_8).replace("+", "%20");
+                runUrl = collection + encoded + "/_build/results?buildId=" + id;
+            }
+        } else if (System.getenv("CI") != null) {
+            where = "CI";
+        }
+[[/azure]]
         return new Report(
                 project,
                 Instant.now(),
@@ -427,7 +449,7 @@ record Report(
         env.put("Time zone", ZoneId.systemDefault().getId());
         env.put("Locale", Locale.getDefault().toLanguageTag());
         env.put("Encoding", Charset.defaultCharset().name());
-        String sha = System.getenv("GITHUB_SHA");
+        String sha = System.getenv("[[^azure]]GITHUB_SHA[[/azure]][[#azure]]BUILD_SOURCEVERSION[[/azure]]");
         if (sha != null && sha.length() >= 7) {
             env.put("Commit", sha.substring(0, 7));
         }

@@ -41,6 +41,7 @@ paths:
         - $ref: "#/components/parameters/Api"
         - $ref: "#/components/parameters/Local"
         - $ref: "#/components/parameters/Deploy"
+        - $ref: "#/components/parameters/Ci"
         - $ref: "#/components/parameters/Layout"
         - $ref: "#/components/parameters/Verticals"
       responses:
@@ -184,6 +185,16 @@ components:
       schema:
         type: string
         maxLength: 20
+    Ci:
+      name: ci
+      in: query
+      required: false
+      description: >-
+        Where the project builds, tests and publishes its image: `github` (default), GitHub Actions, or `azure-devops`,
+        Azure Pipelines with the same steps. For one service only.
+      schema:
+        type: string
+        maxLength: 20
     Layout:
       name: layout
       in: query
@@ -257,6 +268,9 @@ components:
           type: string
           maxLength: 20
         deploy:
+          type: string
+          maxLength: 20
+        ci:
           type: string
           maxLength: 20
         layout:

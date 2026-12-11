@@ -31,6 +31,11 @@ public final class ProjectRecipe {
 
     static final String HELM_SHA256 = "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656";
 
+    /** The script that retries Gradle's downloads in CI, where each CI keeps its scripts. */
+    private static final String GITHUB_GRADLE_CI = ".github/scripts/gradle-ci.sh";
+
+    private static final String AZURE_GRADLE_CI = "ci/gradle-ci.sh";
+
     /** The template set every project gets. */
     public static final String BASE = "base";
     /** The Agent Skill with the guides, copied as it is from skills/ by the build. */
@@ -50,8 +55,18 @@ public final class ProjectRecipe {
         boolean rest = request.rest();
         // A Helm chart in place of the Kustomize base and overlays (ADR 0010).
         Function<String, @Nullable String> manifests = file -> request.helm() && kustomizeOnly(file) ? null : file;
+        // Azure Pipelines in place of GitHub Actions, with the same Gradle wrapper script in ci/ (ADR 0010).
+        Function<String, @Nullable String> delivery = file -> {
+            if (!request.azure() || !file.startsWith(".github/")) {
+                return manifests.apply(file);
+            }
+            return file.equals(GITHUB_GRADLE_CI) ? AZURE_GRADLE_CI : null;
+        };
         // Without REST the service has no OpenAPI contract and the sample no controller.
-        files(d, BASE, "", file -> rest || !file.equals("src/main/openapi/api.yaml") ? manifests.apply(file) : null);
+        files(d, BASE, "", file -> rest || !file.equals("src/main/openapi/api.yaml") ? delivery.apply(file) : null);
+        if (request.azure()) {
+            files(d, "azure");
+        }
         files(d, architecture, "", file -> rest || !restOnly(file) ? file : null);
         // pyahu.yaml for the Pyahu CLI, or compose.yml for Docker Compose (local development guide, steps 2 and 3).
         files(d, request.pyahu() ? "pyahu" : "compose", "", manifests);
@@ -407,6 +422,9 @@ public final class ProjectRecipe {
                 .add(new Value("zitadelVersion", "v" + b.version("zitadel")))
                 // The oldest mise that runs the tasks of mise.toml as the Start workflow tested them (step 9).
                 .add(new Value("miseVersion", b.version("mise")))
+                // The folder of gradle-ci.sh, which the Dockerfile's build stage also runs.
+                .add(new Value(
+                        "gradleCiDir", (r.azure() ? AZURE_GRADLE_CI : GITHUB_GRADLE_CI).replace("/gradle-ci.sh", "")))
                 .add(new Value("architectureTitle", r.architecture().title()))
                 .add(new Value("architectureGuide", r.architecture().guide()));
 

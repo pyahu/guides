@@ -1,0 +1,483 @@
+# Build, render the manifests, build the image[[#nextjs]]s[[/nextjs]] and start [[^nextjs]]it[[/nextjs]][[#nextjs]]them[[/nextjs]] (CI pipelines guide), then publish the
+# tested image[[#nextjs]]s[[/nextjs]] once the variables below name a registry (steps 5 and 6). The steps are the ones a project on GitHub
+# Actions runs; the CI pipelines guide says what Azure Pipelines does differently.
+trigger:
+  batch: true
+  branches:
+    include: [main]
+
+# For a repository on GitHub or Bitbucket. On Azure Repos, a build validation policy on main runs it for pull requests.
+pr:
+  autoCancel: true
+  branches:
+    include: ["*"]
+[[#grpc]]
+
+parameters:
+  # A breaking change of the gRPC contract that is meant: tick it when you run the pipeline, or end the commit message
+  # with a "Breaking-Change: <reason>" trailer (Protobuf contracts guide, step 7).
+  - name: allowBreakingChange
+    displayName: Approve a breaking change of the gRPC contract
+    type: boolean
+    default: false
+[[/grpc]]
+
+variables:
+  # The JDK image of baseline [[baseline]], pinned by digest.
+  JDK_IMAGE: eclipse-temurin@[[jdkDigest]]
+[[#nextjs]]
+  # The Node of frontends/web/.node-version, pinned by digest.
+  NODE_IMAGE: node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0
+[[/nextjs]]
+[[#postgres]]
+  POSTGRES_IMAGE: [[postgresImage]]
+[[/postgres]]
+[[#grpc]]
+  BUF_IMAGE: bufbuild/buf:1.75.0@sha256:adf82c7170be6629ec81dc907921ac1699407cd11c4f7fd7521b13c74152f849
+  GRPCURL_IMAGE: fullstorydev/grpcurl:v1.9.3@sha256:085e183ca334eb4e81ca81ee12cbb2b2737505d1d77f5e33dabc5d066593d998
+[[/grpc]]
+[[#helm]]
+  # The Helm release of the chart's checks, verified against its checksum (Kubernetes manifests guide, step 8).
+  HELM_VERSION: [[helmVersion]]
+  HELM_SHA256: [[helmSha256]]
+[[/helm]]
+[[#oidc]]
+  # A mock identity provider, for the smoke test only.
+  OIDC_IMAGE: ghcr.io/navikt/mock-oauth2-server:6.0.5@sha256:5ed2f078c6503147860a5114f06414257bb7eeccc68b0e806bdf0869f2602509
+[[/oidc]]
+  # The quality report reads it, as on every CI.
+  CI: "true"
+  # Where the publish stage pushes the image[[#nextjs]]s[[/nextjs]] from main. Name a Docker Registry service connection (Project
+  # settings, Service connections) and the registry's login server, such as myregistry.azurecr.io; without them the
+  # pipeline builds and tests only.
+  REGISTRY_CONNECTION: ""
+  REGISTRY: ""
+  IMAGE_REPOSITORY: [[name]]
+
+stages:
+  - stage: ci
+    displayName: Build, test and start
+    jobs:
+      - job: build
+        timeoutInMinutes: 30
+        pool:
+          vmImage: ubuntu-24.04
+        steps:
+          - checkout: self
+[[#grpc]]
+            # buf breaking compares the contract with the commit a change starts from.
+            fetchDepth: 0
+[[/grpc]]
+          - task: Cache@2
+            displayName: Gradle dependencies
+            inputs:
+              key: 'gradle-modules | "$(Agent.OS)" | gradle/libs.versions.toml | gradle/wrapper/gradle-wrapper.properties'
+              restoreKeys: 'gradle-modules | "$(Agent.OS)"'
+              path: $(Pipeline.Workspace)/pyahu-gradle/caches/modules-2
+          - task: Cache@2
+            displayName: Gradle distribution
+            inputs:
+              key: 'gradle-dists | "$(Agent.OS)" | gradle/wrapper/gradle-wrapper.properties'
+              path: $(Pipeline.Workspace)/pyahu-gradle/wrapper/dists
+          # Keep the output parent owned by the agent before the container writes Gradle output as root.
+          - bash: mkdir -p build/manifests
+            displayName: Manifest output directory
+          # The Gradle steps run in the pinned JDK, cheapest first, so a failure names what is wrong (testing guide,
+          # step 9). Each step reuses what the one before built.
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+              "$JDK_IMAGE" ./gradlew --no-daemon spotlessCheck
+            displayName: Format
+[[#grpc]]
+          # buf lint and buf format always, buf breaking against the commit the change starts from (Protobuf contracts
+          # guide, steps 2 and 7): the target branch of a pull request, else the commit before.
+          - bash: |
+              set -eo pipefail
+              if [ -n "${SYSTEM_PULLREQUEST_TARGETBRANCH:-}" ]; then
+                BASE=$(git merge-base HEAD "origin/${SYSTEM_PULLREQUEST_TARGETBRANCH#refs/heads/}")
+              else
+                BASE=$(git rev-parse -q --verify HEAD~1 || true)
+              fi
+              base=$(mktemp -d)
+              buf() { docker run --rm -v "$PWD:/w:ro" -v "$base:/base:ro" -w /w "$BUF_IMAGE" "$@"; }
+              buf lint
+              buf format -d --exit-code
+              if [ -z "$BASE" ]; then
+                echo "No base commit, such as the first push: nothing to compare with."
+                exit 0
+              fi
+              if ! git cat-file -e "$BASE:buf.yaml" 2> /dev/null; then
+                echo "No contract at $BASE: nothing to break."
+                exit 0
+              fi
+              git archive "$BASE" buf.yaml src/main/proto | tar -x -C "$base"
+              if ! buf breaking --against /base; then
+                if [ "$ALLOW_BREAKING" = True ] || [ "$ALLOW_BREAKING" = true ] || git log -1 --format=%B | grep -q '^Breaking-Change:'; then
+                  echo "A breaking change, approved on purpose."
+                else
+                  exit 1
+                fi
+              fi
+            displayName: Contract
+            env:
+              ALLOW_BREAKING: ${{ parameters.allowBreakingChange }}
+[[/grpc]]
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+              "$JDK_IMAGE" ./gradlew --no-daemon compileJava compileTestJava
+            displayName: Compile with Error Prone and NullAway
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+              "$JDK_IMAGE" ./gradlew --no-daemon test
+            displayName: Unit and architecture tests
+[[#postgres]]
+          # Testcontainers starts PostgreSQL next to this container, through the agent's Docker.
+[[/postgres]]
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+[[#postgres]]
+              -v /var/run/docker.sock:/var/run/docker.sock
+[[/postgres]]
+              "$JDK_IMAGE" ./gradlew --no-daemon integrationTest
+            displayName: Integration tests
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+              "$JDK_IMAGE" ./gradlew --no-daemon pmdMain jacocoTestCoverageVerification pitest
+            displayName: Static analysis, coverage and mutation
+          - bash: >-
+              bash ci/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w
+              -v "$PIPELINE_WORKSPACE/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache
+              -e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID
+              -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION
+[[#postgres]]
+              -v /var/run/docker.sock:/var/run/docker.sock
+[[/postgres]]
+              "$JDK_IMAGE" ./gradlew --no-daemon build
+            displayName: Package and SBOM
+          # The build writes build/reports/pyahu even when it fails; its summary goes on this run's Extensions tab. A
+          # gate switched off or left out of check does not fail, it does not run: the job fails unless every gate
+          # passed (CI pipelines guide, step 9).
+          - bash: |
+              set -eo pipefail
+              report=build/reports/pyahu
+              if [ -f "$report/job-summary.md" ]; then
+                echo "##vso[task.uploadsummary]$PWD/$report/job-summary.md"
+              fi
+              if ! jq -e '.status == "passed"' "$report/quality.json" > /dev/null 2>&1; then
+                echo "The quality report does not say passed: open $report/quality.html in the reports artifact."
+                jq -r '.gates[] | select(.status != "passed") | "  \(.title): \(.summary)"' "$report/quality.json" 2>/dev/null || true
+                exit 1
+              fi
+            displayName: Quality report
+            condition: succeededOrFailed()
+          - task: PublishTestResults@2
+            displayName: Test results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: build/test-results/**/TEST-*.xml
+              failTaskOnMissingResultsFile: false
+          - task: PublishPipelineArtifact@1
+            displayName: Keep the test and analysis reports
+            condition: succeededOrFailed()
+            continueOnError: true
+            inputs:
+              targetPath: build/reports
+              artifact: reports
+[[^helm]]
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              registry.k8s.io/kustomize/kustomize:v5.8.3@sha256:429eda4a1c76a7de458d0c4ca3ded9b5d764899ff6bdaeccc1d98b1b6ee873e4
+              build deploy/overlays/dev --output build/manifests/dev.yaml
+            displayName: Render the dev overlay
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              registry.k8s.io/kustomize/kustomize:v5.8.3@sha256:429eda4a1c76a7de458d0c4ca3ded9b5d764899ff6bdaeccc1d98b1b6ee873e4
+              build deploy/overlays/prod --output build/manifests/prod.yaml
+            displayName: Render the prod overlay
+[[/helm]]
+[[#helm]]
+          - bash: |
+              set -eo pipefail
+              mkdir -p build/helm
+              curl -fsSL "https://get.helm.sh/helm-v$HELM_VERSION-linux-amd64.tar.gz" -o build/helm/helm.tar.gz
+              echo "$HELM_SHA256  build/helm/helm.tar.gz" | sha256sum -c -
+              tar -xzf build/helm/helm.tar.gz -C build/helm --strip-components=1 linux-amd64/helm
+            displayName: Helm
+          # helm lint --strict with each environment's values, then the rendered namespace and objects, hooks included.
+          - bash: PATH="$PWD/build/helm:$PATH" bash deploy/render.sh dev > build/manifests/dev.yaml
+            displayName: Render the chart for dev
+          - bash: PATH="$PWD/build/helm:$PATH" bash deploy/render.sh prod > build/manifests/prod.yaml
+            displayName: Render the chart for prod
+[[/helm]]
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              ghcr.io/yannh/kubeconform:v0.8.0@sha256:faffaf43f95aa6425306e1ab8d6fcad72acb9049158f38e574c085ea1ec0f64e
+              -strict -summary -kubernetes-version 1.36.0 build/manifests
+            displayName: Strict schemas for Kubernetes 1.36
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              ghcr.io/yannh/kubeconform:v0.8.0@sha256:faffaf43f95aa6425306e1ab8d6fcad72acb9049158f38e574c085ea1ec0f64e
+              -strict -summary -kubernetes-version 1.37.0 build/manifests
+            displayName: Strict schemas for Kubernetes 1.37
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              ghcr.io/stackrox/kube-linter:v0.8.3@sha256:f2bfce7879206d32f69ab6572c376f916643f54ca291ac38cf7d01ef591ff3f9
+              lint build/manifests
+            displayName: Manifest lint
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+              config --exit-code 1 --severity HIGH,CRITICAL build/manifests
+            displayName: Manifest security
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              us-docker.pkg.dev/fairwinds-ops/oss/pluto:v5.24.5@sha256:2569f881ad57999772755a3e56eef5d35f5b4b9498f7cfb89e68ac19eba0532f
+              detect-files -d build/manifests --target-versions k8s=v1.37.0
+            displayName: Deprecated or removed APIs
+[[#nextjs]]
+[[^grpc]]
+          # The types of src/api/schema.d.ts come from the service's contract; a change to one without the other fails
+          # here (Next.js guide, step 2). The image build below type checks the rest.
+[[/grpc]]
+[[#grpc]]
+          # src/gen is generated from the service's .proto files; a change to one without the other, or a file left
+          # out, fails here (gRPC behind a Next.js frontend guide, step 2). The image build below type checks the rest.
+[[/grpc]]
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w/frontends/web "$NODE_IMAGE"
+              sh -c 'npm ci --no-audit --no-fund && npm audit --audit-level=high && npm run [[^grpc]]api:check[[/grpc]][[#grpc]]proto:check[[/grpc]]'
+            displayName: Frontend types match the contract
+[[/nextjs]]
+          - bash: |
+              set -eo pipefail
+              artifact_context=$(mktemp -d)
+              mkdir -p "$artifact_context/workspace"
+              cp build/libs/[[name]]-0.1.0.jar "$artifact_context/workspace/application.jar"
+              docker buildx build --load --build-context "build=$artifact_context" -t [[name]]:ci .
+            displayName: Image
+[[#nextjs]]
+          - bash: |
+              set -eo pipefail
+              deployment_id=$(git rev-parse HEAD)
+              docker buildx build --load --build-arg DEPLOYMENT_ID="$deployment_id" -t [[name]]-web:ci frontends/web
+              docker run --rm --entrypoint node [[name]]-web:ci -e \
+                'if (require("./.next/required-server-files.json").config.deploymentId !== process.argv[1]) process.exit(1)' "$deployment_id"
+            displayName: Frontend image
+[[/nextjs]]
+          - bash: |
+              set -eo pipefail
+              docker save [[name]]:ci -o build/app-image.tar
+[[#nextjs]]
+              docker save [[name]]-web:ci -o build/web-image.tar
+[[/nextjs]]
+            displayName: Export the built images for scanning
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+              image --input build/app-image.tar --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 --cache-dir build/trivy-cache
+            displayName: Backend image vulnerabilities
+[[#nextjs]]
+          - bash: >-
+              docker run --rm -v "$PWD:/w" -w /w
+              aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+              image --input build/web-image.tar --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 --cache-dir build/trivy-cache
+            displayName: Frontend image vulnerabilities
+[[/nextjs]]
+          # The containers run the way the pods do: read-only root, a writable /tmp and a user that is not root.
+          - bash: |
+              set -eo pipefail
+              trap 'code=$?; set +e; if [ $code -ne 0 ]; then for c in app[[#nextjs]] web[[/nextjs]][[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]]; do docker logs $c 2>&1 | tail -40; done; fi
+                docker rm -f app[[#nextjs]] web[[/nextjs]][[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]] > /dev/null 2>&1; docker network rm smoke > /dev/null 2>&1; exit $code' EXIT
+              ready() { for _ in $(seq 1 90); do curl -sf "$1" > /dev/null && return 0; sleep 1; done; return 1; }
+              status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+              docker network create smoke > /dev/null
+[[#postgres]]
+
+              # PostgreSQL with the two roles of db/roles.sql, created the way an admin would (database guide, step 4).
+              docker run -d --name db --network smoke -e POSTGRES_PASSWORD=admin -e POSTGRES_DB=[[dbName]] "$POSTGRES_IMAGE"
+              for _ in $(seq 1 60); do
+                docker exec db psql -h 127.0.0.1 -U postgres -d [[dbName]] -c 'SELECT 1' > /dev/null 2>&1 && break
+                sleep 1
+              done
+              docker exec -i db psql -h 127.0.0.1 -U postgres -d [[dbName]] -v ON_ERROR_STOP=1 \
+                -v migrator_password=migrator -v app_password=app < db/roles.sql
+[[/postgres]]
+[[#oidc]]
+
+              # A mock identity provider whose tokens carry the audiences of production: the API[[#nextjs]] and the frontend[[/nextjs]].
+              docker run -d --name oidc --network smoke -p 8090:8080 -e JSON_CONFIG='{"tokenCallbacks": [{"issuerId":
+                "default", "tokenExpiry": 3600, "requestMappings": [{"requestParam": "client_id", "match": "*", "claims":
+                {"sub": "ci-user", "email": "ci@localhost", "aud": ["[[name]]"[[#nextjs]], "[[name]]-web"[[/nextjs]]]}}]}]}' "$OIDC_IMAGE"
+              ready localhost:8090/default/.well-known/openid-configuration
+[[/oidc]]
+
+              docker run -d --name app --network smoke -p 8080:8080 --read-only --tmpfs /tmp --user 10001:10001 \
+                -e MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=false \
+[[#postgres]]
+                -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/[[dbName]] \
+                -e SPRING_DATASOURCE_USERNAME=[[dbName]]_app -e SPRING_DATASOURCE_PASSWORD=app \
+[[/postgres]]
+[[#oidc]]
+                -e OIDC_ISSUER_URI=http://oidc:8080/default \
+[[/oidc]]
+                [[name]]:ci
+              ready localhost:8080/livez
+[[#postgres]]
+
+              # Not ready while a changeset is missing. The migration, run the way the Job runs it, makes it ready
+              # (database guide, steps 5 and 6).
+              test "$(status localhost:8080/readyz)" = 503
+              docker run --rm --network smoke --read-only --tmpfs /tmp --user 10001:10001 \
+                -e MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=false \
+                -e SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/[[dbName]] \
+                -e SPRING_DATASOURCE_USERNAME=[[dbName]]_migrator -e SPRING_DATASOURCE_PASSWORD=migrator \
+                [[name]]:ci --spring.liquibase.enabled=true --spring.main.web-application-type=none[[#grpc]] --spring.grpc.server.enabled=false[[/grpc]]
+[[/postgres]]
+              ready localhost:8080/readyz
+[[#oidc]]
+
+              # Only a token issued for this API gets in (security guide, steps 1 and 3). The Host header gives the
+              # token the issuer the service knows.
+[[#rest]]
+              test "$(status localhost:8080/ping)" = 401
+[[/rest]]
+              token=$(curl -sf -H 'Host: oidc:8080' localhost:8090/default/token \
+                -d grant_type=client_credentials -d client_id=ci -d client_secret=ci -d scope=[[name]] \
+                | tr -d '\n' | sed -E 's/.*"access_token" *: *"([^"]+)".*/\1/')
+              auth=(-H "Authorization: Bearer $token")
+[[/oidc]]
+[[^oidc]]
+              auth=()
+[[/oidc]]
+[[#rest]]
+              curl -sf "${auth[@]}" localhost:8080/ping | grep -q '"message":"pong"'
+[[#postgres]]
+
+              # Each ping is counted by the runtime role, in the schema the migration created.
+              first=$(curl -sf "${auth[@]}" localhost:8080/ping | sed -E 's/.*"count":([0-9]+).*/\1/')
+              second=$(curl -sf "${auth[@]}" localhost:8080/ping | sed -E 's/.*"count":([0-9]+).*/\1/')
+              test "$second" -eq $((first + 1))
+[[/postgres]]
+[[/rest]]
+[[#grpc]]
+
+              # The gRPC API on port 9090, called with the contract's .proto files: reflection is off, as in production
+              # (gRPC services guide, steps 4 and 8).
+              grpc() {
+                docker run --rm --network smoke -v "$PWD/src/main/proto:/proto:ro" "$GRPCURL_IMAGE" -plaintext \
+                  -import-path /proto -proto [[protoFile]] "$@" app:9090 [[packageName]].v1.PingService/Ping
+              }
+[[#oidc]]
+              { grpc 2>&1 || true; } | grep -q 'Code: Unauthenticated'
+[[/oidc]]
+              grpc "${auth[@]}" | grep -q '"message": "pong"'
+[[^rest]]
+[[#postgres]]
+
+              # Each ping is counted by the runtime role, in the schema the migration created.
+              first=$(grpc "${auth[@]}" | sed -nE 's/.*"count": "([0-9]+)".*/\1/p')
+              second=$(grpc "${auth[@]}" | sed -nE 's/.*"count": "([0-9]+)".*/\1/p')
+              test "$second" -eq $((first + 1))
+[[/postgres]]
+[[/rest]]
+[[/grpc]]
+[[#nextjs]]
+
+              docker run -d --name web --network smoke -p 3000:3000 --read-only --tmpfs /tmp --tmpfs /web/.next/cache \
+                --user 1000:1000[[^grpc]] -e API_BASE_URL=http://app:8080[[/grpc]][[#grpc]] -e API_GRPC_URL=http://app:9090[[/grpc]] \
+[[#oidc]]
+                -e BETTER_AUTH_URL=http://localhost:3000 -e BETTER_AUTH_SECRET=a-secret-for-this-smoke-test-only \
+                -e OIDC_ISSUER_URI=http://oidc:8080/default -e OIDC_CLIENT_ID=[[name]]-web -e OIDC_CLIENT_SECRET=ci \
+[[/oidc]]
+                [[name]]-web:ci
+              ready localhost:3000/livez
+[[^oidc]]
+              # The page, rendered on the server with the service's answer (Next.js guide, step 1).
+              curl -sf localhost:3000/ | grep -q pong
+[[/oidc]]
+[[#oidc]]
+              # Log in through the frontend as a browser would. The frontend runs the code flow on its server, keeps the
+              # tokens there and calls the service with the user's token (Next.js guide, step 3).
+              curl -sf localhost:3000/ | grep -q 'Sign in'
+              jar=$(mktemp)
+              login=$(curl -sf -c "$jar" -b "$jar" -H 'Content-Type: application/json' -H 'Origin: http://localhost:3000' \
+                -d '{"provider": "oidc", "callbackURL": "/"}' localhost:3000/api/auth/sign-in/social \
+                | tr -d '\n' | sed -E 's/.*"url" *: *"([^"]+)".*/\1/')
+              # The browser reaches the identity provider on its published port, under the name the frontend knows.
+              callback=$(curl -s -o /dev/null -w '%{redirect_url}' -H 'Host: oidc:8080' \
+                "${login/http:\/\/oidc:8080/http://localhost:8090}")
+              curl -sf -o /dev/null -c "$jar" -b "$jar" "$callback"
+              page=$(curl -sf -b "$jar" localhost:3000/)
+              echo "$page" | grep -q 'ci@localhost'
+              echo "$page" | grep -q pong
+[[/oidc]]
+[[/nextjs]]
+            displayName: Smoke
+          # The image[[#nextjs]]s[[/nextjs]] just tested, for the publish stage: the same bytes, never a rebuild (CI pipelines guide,
+          # step 5).
+          - ${{ if ne(variables.REGISTRY_CONNECTION, '') }}:
+              - bash: mkdir -p build/images && ln -f build/*-image.tar build/images/
+                displayName: Gather the tested images
+                condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+              - task: PublishPipelineArtifact@1
+                displayName: Keep the tested images
+                condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+                inputs:
+                  targetPath: build/images
+                  artifact: images
+
+  # Push the image[[#nextjs]]s[[/nextjs]] CI tested, from main, once REGISTRY_CONNECTION names a service connection (CI pipelines guide,
+  # step 6). Each push is tagged with the commit; the digests it prints are what the prod [[#helm]]values[[/helm]][[^helm]]overlay[[/helm]] pins
+  # (Kubernetes manifests guide, step 5).
+  - ${{ if ne(variables.REGISTRY_CONNECTION, '') }}:
+      - stage: publish
+        displayName: Publish the image[[#nextjs]]s[[/nextjs]]
+        dependsOn: ci
+        condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+        jobs:
+          - job: push
+            timeoutInMinutes: 15
+            pool:
+              vmImage: ubuntu-24.04
+            steps:
+              - checkout: none
+              - download: current
+                artifact: images
+              - task: Docker@2
+                displayName: Log in to the registry
+                inputs:
+                  command: login
+                  containerRegistry: ${{ variables.REGISTRY_CONNECTION }}
+              - bash: |
+                  set -eo pipefail
+                  images=$PIPELINE_WORKSPACE/images
+                  # Each image by the digest the registry gave its push.
+                  push() {
+                    docker load -i "$images/$1" > /dev/null
+                    docker tag "$2" "$REGISTRY/$3:$BUILD_SOURCEVERSION"
+                    digest=$(docker push "$REGISTRY/$3:$BUILD_SOURCEVERSION" | sed -nE 's/.*digest: (sha256:[0-9a-f]{64}).*/\1/p' | tail -1)
+                    test -n "$digest"
+                    echo "$REGISTRY/$3@$digest"
+                  }
+                  push app-image.tar [[name]]:ci "$IMAGE_REPOSITORY" | tee digests.txt
+[[#nextjs]]
+                  push web-image.tar [[name]]-web:ci "$IMAGE_REPOSITORY-web" | tee -a digests.txt
+[[/nextjs]]
+                  echo "##vso[task.uploadsummary]$PWD/digests.txt"
+                displayName: Push

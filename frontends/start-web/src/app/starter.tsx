@@ -23,6 +23,7 @@ const LABELS: Record<string, string> = {
   api: 'APIs',
   local: 'Local stack',
   deploy: 'Manifests',
+  ci: 'CI',
   layout: 'Layout',
   verticals: 'Verticals',
 };

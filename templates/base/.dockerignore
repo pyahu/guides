@@ -5,4 +5,4 @@
 !build.gradle.kts
 !gradle/
 !src/
-!.github/scripts/gradle-ci.sh
+![[gradleCiDir]]/gradle-ci.sh

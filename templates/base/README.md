@@ -159,10 +159,15 @@ one failed and the guide step that explains the fix, and `quality.json` has the 
 puts its summary on the run's page and keeps the report with the other reports.
 
 `./gradlew spotlessApply` formats the code. CI does all of the above on every push
-(`.github/workflows/ci.yml`), then checks the rendered dev and prod manifests with strict Kubernetes 1.36 and 1.37
+([[^azure]]`.github/workflows/ci.yml`[[/azure]][[#azure]]`azure-pipelines.yml`, on Azure Pipelines[[/azure]]), then checks the rendered dev and prod manifests with strict Kubernetes 1.36 and 1.37
 schemas, kube-linter, Trivy (HIGH/CRITICAL misconfigurations) and Pluto for deprecated or removed APIs.
 It scans the exact built backend[[#nextjs]] and frontend[[/nextjs]] images for fixable HIGH/CRITICAL vulnerabilities
 before smoke tests[[#nextjs]] and runs `npm audit --audit-level=high` on the frontend lockfile[[/nextjs]].
+[[#azure]]
+On main, once the variables `REGISTRY_CONNECTION` (a Docker Registry service connection) and `REGISTRY` (its login
+server) are set in `azure-pipelines.yml`, a second stage pushes the image[[#nextjs]]s[[/nextjs]] it tested, tagged with the commit, and prints
+[[#nextjs]]their[[/nextjs]][[^nextjs]]its[[/nextjs]] digest[[#nextjs]]s[[/nextjs]] for the prod [[#helm]]values[[/helm]][[^helm]]overlay[[/helm]].
+[[/azure]]
 Renovate keeps the versions current (`renovate.json`). A new baseline also changes generated files: its
 [release notes]([[releaseNotes]]) list, from this project's baseline on, each step to apply and how to tell whether
 the project still needs it.

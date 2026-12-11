@@ -46,10 +46,15 @@ class GenerationTest {
     static List<Map<String, String>> combinations() {
         List<Map<String, String>> all = new ArrayList<>();
         for (Map<String, String> options : defaults()) {
-            all.add(options);
-            Map<String, String> helm = new HashMap<>(options);
-            helm.put("deploy", "helm");
-            all.add(Map.copyOf(helm));
+            for (Map<String, String> delivery : List.of(
+                    Map.<String, String>of(),
+                    Map.of("deploy", "helm"),
+                    Map.of("ci", "azure-devops"),
+                    Map.of("deploy", "helm", "ci", "azure-devops"))) {
+                Map<String, String> combination = new HashMap<>(options);
+                combination.putAll(delivery);
+                all.add(Map.copyOf(combination));
+            }
         }
         return all;
     }
@@ -103,7 +108,6 @@ class GenerationTest {
                         "gradle/libs.versions.toml",
                         "Dockerfile",
                         "renovate.json",
-                        ".github/workflows/ci.yml",
                         "src/main/resources/application.yaml",
                         "deploy/apply.sh",
                         "src/main/java/io/acme/orders/Application.java",
@@ -134,6 +138,20 @@ class GenerationTest {
                 .isEqualTo(!pyahu);
         assertThat(files.containsKey("db/roles.sql")).isEqualTo(postgres);
         boolean helm = "helm".equals(options.get("deploy"));
+        boolean azure = "azure-devops".equals(options.get("ci"));
+        // One CI: GitHub Actions, or Azure Pipelines with the Gradle script in ci/ (ADR 0010).
+        String ci = azure ? "azure-pipelines.yml" : ".github/workflows/ci.yml";
+        assertThat(files).containsKey(ci);
+        assertThat(files.keySet().stream().anyMatch(f -> f.startsWith(".github/")))
+                .isEqualTo(!azure);
+        assertThat(files.containsKey("azure-pipelines.yml")).isEqualTo(azure);
+        String gradleCi = azure ? "ci/gradle-ci.sh" : ".github/scripts/gradle-ci.sh";
+        assertThat(files).containsKey(gradleCi);
+        assertThat(files.get("Dockerfile")).contains("COPY " + gradleCi + " ");
+        assertThat(files.get(".dockerignore")).contains("!" + gradleCi);
+        assertThat(files.get("gradle/quality-report/src/main/java/io/pyahu/quality/Report.java")
+                        .contains("TF_BUILD"))
+                .isEqualTo(azure);
         // One tool renders the manifests: the Kustomize base and overlays, or the chart (ADR 0010).
         assertThat(files.containsKey("deploy/base/deployment.yaml")).isEqualTo(!helm);
         assertThat(files.containsKey("deploy/overlays/prod/kustomization.yaml")).isEqualTo(!helm);
@@ -151,9 +169,8 @@ class GenerationTest {
         assertThat(files.containsKey("deploy/local/deploy.sh")).isEqualTo(pyahu && helm);
         assertThat(files.containsKey("deploy/overlays/local/deploy.sh")).isEqualTo(pyahu && !helm);
         assertThat(files.get("mise.toml").contains("deploy/local/deploy.sh")).isEqualTo(pyahu && helm);
-        assertThat(files.get(".github/workflows/ci.yml").contains("bash deploy/render.sh prod"))
-                .isEqualTo(helm);
-        assertThat(files.get(".github/workflows/ci.yml").contains("kustomize")).isEqualTo(!helm);
+        assertThat(files.get(ci).contains("bash deploy/render.sh prod")).isEqualTo(helm);
+        assertThat(files.get(ci).contains("kustomize")).isEqualTo(!helm);
         assertThat(files.containsKey("frontends/web/package-lock.json")).isEqualTo(nextjs);
         assertThat(files.containsKey("frontends/web/.gitignore")).isEqualTo(nextjs);
         // next dev writes its block for coding agents into this file; carrying it keeps the working tree clean.

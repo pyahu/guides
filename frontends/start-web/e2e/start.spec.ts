@@ -53,6 +53,20 @@ test('Kustomize renders the manifests by default, a Helm chart when asked', asyn
   await expect(page.getByRole('radiogroup', { name: 'Manifests' })).toHaveCount(0);
 });
 
+test('GitHub Actions builds the project by default, Azure Pipelines when asked', async ({ page }) => {
+  await page.goto('/');
+  const ci = page.getByRole('radiogroup', { name: 'CI' });
+  await expect(ci.getByRole('radio', { name: 'GitHub Actions' })).toBeChecked();
+  await expect(page.getByRole('treeitem', { name: '.github' })).toBeVisible();
+  await ci.getByRole('radio', { name: 'Azure Pipelines' }).check();
+  await expect(page).toHaveURL(/\?ci=azure-devops$/);
+  await expect(page.getByRole('treeitem', { name: 'azure-pipelines.yml' })).toBeVisible();
+  await expect(page.getByRole('treeitem', { name: '.github' })).toHaveCount(0);
+  // A monorepo keeps GitHub Actions until a monorepo team needs otherwise (ADR 0010).
+  await page.getByRole('radio', { name: 'Monorepo of verticals' }).check();
+  await expect(page.getByRole('radiogroup', { name: 'CI' })).toHaveCount(0);
+});
+
 test('the files of the options show before any click, in a tree', async ({ page }) => {
   await page.goto('/');
   const files = page.getByRole('tree', { name: 'Files' });

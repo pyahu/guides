@@ -2,6 +2,7 @@
 // the workflow a user gets instead of a copy of it.
 //
 //	go run ./cmd/runworkflow -dir orders [-workflow .github/workflows/ci.yml] [-job build]
+//	go run ./cmd/runworkflow -format azure -dir orders [-schema service-schema.json]
 //
 // It runs what the project templates use and refuses anything else, so a new kind of step cannot pass untested:
 // run steps with bash, docker:// actions, checkout (already on disk), and optional GitHub dependency caches
@@ -42,10 +43,22 @@ type step struct {
 
 func main() {
 	dir := flag.String("dir", ".", "the generated project")
-	file := flag.String("workflow", ".github/workflows/ci.yml", "the workflow, relative to -dir")
+	format := flag.String("format", "github", "github for GitHub Actions, azure for Azure Pipelines (azure.go)")
+	file := flag.String("workflow", "", "the workflow, relative to -dir: .github/workflows/ci.yml or azure-pipelines.yml")
 	jobName := flag.String("job", "build", "the job to run")
+	stage := flag.String("stage", "ci", "azure: the stage of the job")
+	schema := flag.String("schema", "", "azure: validate the pipeline against this JSON schema first")
 	flag.Parse()
-	if err := run(*dir, *file, *jobName); err != nil {
+	var err error
+	switch *format {
+	case "github":
+		err = run(*dir, or(*file, ".github/workflows/ci.yml"), *jobName)
+	case "azure":
+		err = runAzure(*dir, or(*file, "azure-pipelines.yml"), *stage, *jobName, *schema)
+	default:
+		err = fmt.Errorf("unknown format %q", *format)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, "runworkflow:", err)
 		os.Exit(1)
 	}
@@ -162,6 +175,13 @@ func execute(cmd *exec.Cmd, dir string, env map[string]string) error {
 		cmd.Env = append(cmd.Env, k+"="+env[k])
 	}
 	return cmd.Run()
+}
+
+func or(value, fallback string) string {
+	if value == "" {
+		return fallback
+	}
+	return value
 }
 
 func merge(maps ...map[string]string) map[string]string {

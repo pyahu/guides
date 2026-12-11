@@ -100,6 +100,14 @@ public record ProjectField(
             Deploy.DEFAULT,
             Deploy.values());
 
+    public static final ProjectField CI = choice(
+            "ci",
+            "Where the project builds, tests and publishes its image: GitHub Actions, or Azure Pipelines with the same"
+                    + " steps and a stage that pushes the tested image (CI pipelines guide). One service only. Default"
+                    + " github.",
+            Ci.DEFAULT,
+            Ci.values());
+
     public static final ProjectField LAYOUT = choice(
             "layout",
             "One service, or a monorepo of verticals in one Gradle build (monorepo guide).",
@@ -127,6 +135,7 @@ public record ProjectField(
             API,
             LOCAL,
             DEPLOY,
+            CI,
             LAYOUT,
             VERTICALS);
 

@@ -104,6 +104,7 @@ class StarterController implements StarterApi {
             @Nullable String api,
             @Nullable String local,
             @Nullable String deploy,
+            @Nullable String ci,
             @Nullable String layout,
             @Nullable String verticals) {
         return starter();
@@ -122,6 +123,7 @@ class StarterController implements StarterApi {
             @Nullable String api,
             @Nullable String local,
             @Nullable String deploy,
+            @Nullable String ci,
             @Nullable String layout,
             @Nullable String verticals) {
         return starter();
@@ -140,6 +142,7 @@ class StarterController implements StarterApi {
             @Nullable String api,
             @Nullable String local,
             @Nullable String deploy,
+            @Nullable String ci,
             @Nullable String layout,
             @Nullable String verticals) {
         GenerationRequest request = GenerationRequest.of(fields(http.getParameterMap()));
@@ -197,7 +200,9 @@ class StarterController implements StarterApi {
                         "local",
                         request.local().id(),
                         "deploy",
-                        request.deploy().id())
+                        request.deploy().id(),
+                        "ci",
+                        request.ci().id())
                 .increment();
     }
 

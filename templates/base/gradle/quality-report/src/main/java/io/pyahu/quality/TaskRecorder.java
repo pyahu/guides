@@ -133,9 +133,16 @@ public abstract class TaskRecorder implements BuildService<TaskRecorder.Params>,
      * build stands alone, so a result from yesterday never shows next to today's code.
      */
     // One per build: the Gradle daemon keeps classes, and so static fields, from one build to the next.
+[[^azure]]
     private final String session = System.getenv("GITHUB_RUN_ID") != null
             ? "ci-" + System.getenv("GITHUB_RUN_ID") + "-" + System.getenv().getOrDefault("GITHUB_RUN_ATTEMPT", "1")
             : "local-" + java.util.UUID.randomUUID();
+[[/azure]]
+[[#azure]]
+    private final String session = System.getenv("BUILD_BUILDID") != null
+            ? "ci-" + System.getenv("BUILD_BUILDID") + "-" + System.getenv().getOrDefault("SYSTEM_JOBATTEMPT", "1")
+            : "local-" + java.util.UUID.randomUUID();
+[[/azure]]
 
     /** Joins this invocation's runs with the ones recorded before in the same CI run. */
     private Map<String, TaskRun> merge(Path file) throws IOException {

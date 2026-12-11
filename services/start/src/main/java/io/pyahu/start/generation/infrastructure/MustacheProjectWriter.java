@@ -123,6 +123,8 @@ class MustacheProjectWriter implements ProjectWriter {
         model.put("pyahu", r.pyahu());
         // The manifests: a Helm chart, or the Kustomize base and overlays (ADR 0010).
         model.put("helm", r.helm());
+        // Where the project builds: Azure Pipelines, or GitHub Actions (ADR 0010).
+        model.put("azure", r.azure());
         // The frontend's login: OIDC with Next.js.
         model.put("webAuth", r.auth() == Auth.OIDC && r.frontend() == Frontend.NEXTJS);
         // A vertical of a monorepo knows its platform; the platform lists its verticals (ADR 0004).

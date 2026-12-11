@@ -79,7 +79,7 @@ class DefaultsTest {
     }
 
     /** The delivery options at their defaults (ADR 0010). */
-    static final Map<String, String> DEFAULTS = Map.of("deploy", "kustomize");
+    static final Map<String, String> DEFAULTS = Map.of("deploy", "kustomize", "ci", "github");
 
     private static byte[] zip(Map<String, String> options) {
         return writer.write(recipe.describe(ProjectRequest.of(options), baseline))

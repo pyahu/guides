@@ -59,6 +59,7 @@ RUN apt-get update \
 
 - A project with the Next.js frontend gets `frontends/web/AGENTS.md`, which points to the root `AGENTS.md` and the Next.js guides of its baseline and carries the `nextjs-agent-rules` block of Next.js 16.4, the one `next dev` writes when it detects an AI coding agent.
 - start.pyahu.io offers `deploy=helm` for a project of one service (ADR 0010): a Helm chart in `deploy/chart/` with a values file per environment renders the objects of the Kustomize overlays, the migration Job runs as a pre-install and pre-upgrade hook, and CI lints and renders the chart with Helm 4.3.3. Without the option a project is the same as before.
+- start.pyahu.io offers `ci=azure-devops` for a project of one service (ADR 0010): `azure-pipelines.yml` runs the steps of the GitHub workflow with the same pinned images, `ci/gradle-ci.sh` replaces `.github/scripts/gradle-ci.sh`, the quality report links the Azure run, and a second stage pushes the tested images from main once `REGISTRY_CONNECTION` and `REGISTRY` name a registry. Without the option a project is the same as before.
 
 <a id="v0-1-b10"></a>
 

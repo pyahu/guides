@@ -35,7 +35,9 @@ The product is the guides: `guides/src/content/docs/guides/*.mdx`. Everything el
    `pyahu.yaml`, or Docker Compose for one service ([ADR 0007](docs/adr/0007-pyahu-cli-by-default.md)), and
    `mise.toml` holds the tasks of the inner loop, with no tools ([ADR 0008](docs/adr/0008-inner-loop-with-mise.md)).
    Every project carries the Agent Skill of its baseline in `.agents/skills/`, and its `AGENTS.md` sends coding
-   tools to it ([ADR 0009](docs/adr/0009-guides-for-coding-agents.md)).
+   tools to it ([ADR 0009](docs/adr/0009-guides-for-coding-agents.md)). A project of one service deploys with
+   Kustomize or Helm and builds on GitHub Actions or Azure Pipelines, Kustomize and GitHub Actions by default
+   ([ADR 0010](docs/adr/0010-delivery-options.md)).
    See [ADR 0002](docs/adr/0002-a-smaller-scope.md).
 6. No em or en dashes in guides or data.
 

@@ -37,7 +37,7 @@ var (
 	// ${{ parameters.NAME }} or ${{ variables.NAME }} as a whole value.
 	templateValue = regexp.MustCompile(`^\$\{\{ *(parameters|variables)\.([A-Za-z_][A-Za-z0-9_]*) *\}\}$`)
 	// $(Name) or $(Name.Part): Azure's macro syntax, which this runner does not expand. Scripts read the environment.
-	macro = regexp.MustCompile(`\$\([A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)*\)`)
+	macro = regexp.MustCompile(`\$\(([A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)*)\)`)
 )
 
 type pipeline struct {
@@ -212,7 +212,7 @@ func runAzureStep(dir string, s azureStep, base, values map[string]string) error
 		if strings.Contains(s.Bash, "${{") {
 			return fmt.Errorf("template expressions are not supported in a script: %q", s.Bash)
 		}
-		if m := macro.FindString(s.Bash); m != "" {
+		if m := macroIn(s.Bash, values); m != "" {
 			return fmt.Errorf("macro %s is not supported in a script; read the environment variable instead", m)
 		}
 		env := map[string]string{}
@@ -229,6 +229,23 @@ func runAzureStep(dir string, s azureStep, base, values map[string]string) error
 	default:
 		return fmt.Errorf("unsupported step")
 	}
+}
+
+// macroIn finds a macro Azure would expand before the script runs: a dotted name, which is always a predefined
+// variable such as $(Build.SourceVersion), or the name of a variable the pipeline defines. Azure leaves any other
+// $(name) as it is, so bash still runs a command substitution such as $(mktemp).
+func macroIn(script string, values map[string]string) string {
+	for _, m := range macro.FindAllStringSubmatch(script, -1) {
+		if strings.Contains(m[1], ".") {
+			return m[0]
+		}
+		for k := range values {
+			if strings.HasPrefix(k, "variables.") && strings.EqualFold(strings.TrimPrefix(k, "variables."), m[1]) {
+				return m[0]
+			}
+		}
+	}
+	return ""
 }
 
 func resolve(v string, values map[string]string) (string, error) {

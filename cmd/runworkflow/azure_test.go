@@ -44,15 +44,27 @@ func TestAzureRefusesWhatItCannotRunTheSameWay(t *testing.T) {
 	for _, tc := range []struct{ name, steps, want string }{
 		{"another task", "          - task: AzureCLI@2\n", "unsupported task"},
 		{"a macro in a script", "          - bash: echo $(Build.SourceVersion)\n", "macro $(Build.SourceVersion)"},
+		{"a macro of a pipeline variable", "          - bash: echo $(jdk_image)\n", "macro $(jdk_image)"},
 		{"a template in a script", "          - bash: echo ${{ variables.X }}\n", "template expressions"},
 		{"another condition", "          - ${{ if eq(variables.X, 'y') }}:\n              - bash: true\n", "template expression not supported"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			err := runAzure(writePipeline(t, jobOfStage+tc.steps), "azure-pipelines.yml", "ci", "build", "")
+			err := runAzure(writePipeline(t, "variables:\n  JDK_IMAGE: x\n"+jobOfStage+tc.steps), "azure-pipelines.yml", "ci", "build", "")
 			if err == nil || !strings.Contains(err.Error(), tc.want) {
 				t.Fatalf("want an error with %q, got %v", tc.want, err)
 			}
 		})
+	}
+}
+
+// Azure expands $(name) only when a variable has that name, so a command substitution runs as bash wrote it.
+func TestAzureLeavesCommandSubstitutionToBash(t *testing.T) {
+	dir := writePipeline(t, "variables:\n  JDK_IMAGE: x\n"+jobOfStage+"          - bash: f=$(mktemp) && test -f \"$f\" && touch ran\n")
+	if err := runAzure(dir, "azure-pipelines.yml", "ci", "build", ""); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "ran")); err != nil {
+		t.Fatal("the command substitution did not run")
 	}
 }
 

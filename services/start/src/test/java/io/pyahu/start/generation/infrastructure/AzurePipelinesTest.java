@@ -11,6 +11,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -45,6 +47,8 @@ class AzurePipelinesTest {
                 "-e CI -e TF_BUILD -e SYSTEM_COLLECTIONURI -e SYSTEM_TEAMPROJECT -e BUILD_BUILDID"
                         + " -e SYSTEM_JOBATTEMPT -e BUILD_SOURCEVERSION");
     }
+
+    private static final Pattern MACRO = Pattern.compile("\\$\\(([A-Za-z_][A-Za-z0-9_.]*)\\)");
 
     /** Steps whose script differs on purpose, and why. */
     private static final Map<String, String> ADAPTED = Map.of(
@@ -101,6 +105,16 @@ class AzurePipelinesTest {
             }
             String title = (String) step.get("displayName");
             azure.add(title);
+            // Azure expands $(Name.Part) and $(VARIABLE) before bash runs; scripts read the environment instead.
+            Matcher macro = MACRO.matcher(script);
+            while (macro.find()) {
+                String name = macro.group(1);
+                assertThat(name.contains(".")
+                                || map(pipeline.get("variables")).keySet().stream()
+                                        .anyMatch(v -> v.equalsIgnoreCase(name)))
+                        .as(title + " uses the macro $(" + name + ")")
+                        .isFalse();
+            }
             assertThat(expected)
                     .as("an Azure step without a GitHub twin: " + title)
                     .containsKey(title);

@@ -26,5 +26,8 @@
     "typescript": "6.0.3",
     "wrangler": "4.163.0",
     "yaml": "2.9.1"
+  },
+  "overrides": {
+    "ws": "8.23.1"
   }
 }

@@ -45,6 +45,24 @@ releases:
           ```
         verify: "for f in Dockerfile verticals/*/service/Dockerfile; do test -f \"$f\" || continue; grep -q 'libc6=2.39-0ubuntu8.13' \"$f\" || exit 1; done"
         guide: container-image
+      - id: frontend-glibc-openssl
+        kind: required
+        title: Take the fixed glibc and OpenSSL in the frontend's runtime image
+        appliesWhen: {frontend: [nextjs]}
+        files:
+          - frontends/web/Dockerfile
+        detect: "test -f frontends/web/Dockerfile && ! grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile"
+        steps: |-
+          The Node image of the frontend carries glibc and OpenSSL with fixed high vulnerabilities (CVE-2026-136270,
+          CVE-2026-107494, CVE-2026-124709), so the image scan fails. In `frontends/web/Dockerfile`, add these packages
+          to the `apt-get install` line of the runtime stage, after `libzstd1`:
+
+          ```dockerfile
+                 libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
+                 libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
+          ```
+        verify: "grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile"
+        guide: nextjs
     changes:
       - >-
         A project with the Next.js frontend gets `frontends/web/AGENTS.md`, which points to the root `AGENTS.md` and

@@ -55,6 +55,25 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 ```
 
+<a id="v0-1-b11-frontend-glibc-openssl"></a>
+
+**3. Take the fixed glibc and OpenSSL in the frontend's runtime image** (required)
+
+- Applies when: frontend is nextjs.
+- Files: `frontends/web/Dockerfile`
+- Needed when: `test -f frontends/web/Dockerfile && ! grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile`
+- Check: `grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile`
+- Why: [Next.js next to the service](/guides/nextjs/)
+
+The Node image of the frontend carries glibc and OpenSSL with fixed high vulnerabilities (CVE-2026-136270,
+CVE-2026-107494, CVE-2026-124709), so the image scan fails. In `frontends/web/Dockerfile`, add these packages
+to the `apt-get install` line of the runtime stage, after `libzstd1`:
+
+```dockerfile
+       libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
+       libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
+```
+
 ### Other changes
 
 - A project with the Next.js frontend gets `frontends/web/AGENTS.md`, which points to the root `AGENTS.md` and the Next.js guides of its baseline and carries the `nextjs-agent-rules` block of Next.js 16.4, the one `next dev` writes when it detects an AI coding agent.

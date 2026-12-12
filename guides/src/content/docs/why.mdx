@@ -41,8 +41,8 @@ follow the same practices your team reads.
 Code you do not understand is code you cannot run at three in the morning. A generator that hands you a
 finished project without the reasons behind it saves a day and costs you the first incident.
 
-The guides explain the choices a generated project makes. Every supported combination is generated, built and
-smoke-tested by its own workflow. A separate sample service, the fixture, has tests that prove named claims on
+The guides explain the choices a generated project makes. Every supported combination of the service's options is
+generated, built and smoke-tested by its own workflow, Helm and Azure Pipelines in pairs with every other option. A separate sample service, the fixture, has tests that prove named claims on
 the baseline, the exact versions the guides are written for. A guide can also discuss a pattern that the
 generator does not offer; it says so.
 
@@ -60,7 +60,7 @@ explains how a new baseline is cut.
 
 Code excerpts in the guides are cut from the fixture's files, and a check fails if an excerpt no longer
 matches. CI builds the fixture image and runs its required behaviour tests. A separate workflow builds every
-project combination the generator supports. Other examples and recommendations rely on official documentation
+project combination the generator supports, and compares every Helm chart with its Kustomize overlays. Other examples and recommendations rely on official documentation
 or engineering judgment, and say where their limits are.
 
 A claim tested here has an evidence record that names its test, what the test observed and its limits. CI runs

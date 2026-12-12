@@ -311,9 +311,10 @@ the overlays of the 24 combinations that change the manifests, for dev, prod and
 `cmd/manifestdiff` fails on any difference `services/start/helm-equivalence.yaml` does not explain.
 `go run ./cmd/runworkflow -format azure -schema <file>` checks a generated pipeline against the schema Azure DevOps
 publishes and runs its `ci` stage the way an agent would. The matrix in `start.yml` generates all 16 combinations with gRPC, the
-default API, and the Pyahu CLI, three more with REST or both and two with Docker Compose through the API, and runs
-each generated workflow with `cmd/runworkflow`; its `local-stack` job runs `pyahu up`, `bootRun` and the frontend of
-one generated project, and its `monorepo` job generates a platform of three verticals and builds, scans and starts
+default API, and the Pyahu CLI, three more with REST or both, two with Docker Compose and five that pair Helm and Azure
+Pipelines with every value of every other option through the API, and runs each generated workflow or pipeline with
+`cmd/runworkflow`; its `local-stack` job runs `pyahu up`, `bootRun` and the frontend of one generated project, once
+with the Kustomize overlay and once with the chart in the local cluster, and its `monorepo` job generates a platform of three verticals and builds, scans and starts
 each one.
 
 A monorepo (`layout=monorepo`, ADR 0004) is composed in `ProjectRecipe`: each vertical like one service, from
@@ -359,7 +360,7 @@ same ref.
 | `guides.yml` | clean checkout, `go test`, `check`, `generate --check`, site build, `site` | yes |
 | `fixture-single-hexagonal.yml` | fixture build, image, acceptance tests, `evidence verify` | yes |
 | `fixture-monorepo.yml` | monorepo fixture build, contracts, images, smoke tests, `evidence verify` | yes |
-| `start.yml` | the Initializer: build, image, smoke, then the 16 combinations with gRPC, three with REST and two with Docker Compose through their own CI, and one local stack | no |
+| `start.yml` | the Initializer: build, image, smoke, then the 16 combinations with gRPC, three with REST, two with Docker Compose and five with Helm or Azure Pipelines through their own CI, every chart against its overlays, and one local stack with each | no |
 | `links.yml` | online: external links, BOM pins, `npm audit` of the site; also every Monday | no |
 
 The site is published at https://initializer.pyahu.io by Cloudflare Workers Builds (root directory `guides`,

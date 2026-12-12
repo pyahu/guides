@@ -27,10 +27,11 @@ unless every required test passes and every version matches. A tested claim has 
 that names one of those tests, so it holds for as long as `main` is green. A guide with no tested step carries a
 Draft label on the site.
 
-The generator is frozen at its current options while teams try it, except for the monorepo of ADR 0004. The Start
-workflow builds all 16 combinations of architecture, PostgreSQL, OIDC and Next.js with gRPC, the default API, and
-the Pyahu CLI for the local dependencies, three with REST or both APIs and two with Docker Compose, runs their own
-generated CI, runs the local stack of one project with `pyahu up`, its inner loop with `mise run dev` and the service in the local cluster with `mise run cluster:deploy`, builds and starts a monorepo of three verticals and
+The generator is frozen at its current options while teams try it, except for the monorepo of ADR 0004 and the
+delivery options of ADR 0010, a Helm chart and Azure Pipelines. The Start workflow builds all 16 combinations of
+architecture, PostgreSQL, OIDC and Next.js with gRPC, the default API, and the Pyahu CLI for the local dependencies,
+three with REST or both APIs, two with Docker Compose and five that pair Helm and Azure Pipelines with every other
+option, runs their own generated CI, compares every chart with its Kustomize overlays, runs the local stack of one project with `pyahu up`, its inner loop with `mise run dev` and the service in the local cluster with `mise run cluster:deploy`, builds and starts a monorepo of three verticals and
 tests the form in a browser. These checks cover the generated
 paths; the tested claims and their limitations say what each guide proves.
 

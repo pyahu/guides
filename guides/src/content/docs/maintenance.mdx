@@ -122,9 +122,11 @@ and [`data/audit-exceptions.yaml`](https://github.com/pyahu/initializer/blob/mai
 
 The preview generator is implemented in `services/start/` with its page in `frontends/start-web/`. It supports
 hexagonal and DDD layered services that serve gRPC, REST or both, gRPC by default, optional PostgreSQL, OIDC and
-Next.js, local dependencies started by the Pyahu CLI or Docker Compose, and a monorepo of verticals in one Gradle
-build, each with its own style, database and APIs. Its workflow generates all 16 combinations with gRPC, three with
-REST and two with Docker Compose, runs the local stack and the inner loop of one with `pyahu up` and
+Next.js, local dependencies started by the Pyahu CLI or Docker Compose, manifests rendered by Kustomize or a Helm
+chart, CI on GitHub Actions or Azure Pipelines, and a monorepo of verticals in one Gradle build, each with its own
+style, database and APIs. Its workflow generates all 16 combinations with gRPC, three with REST, two with Docker
+Compose and five that pair Helm and Azure Pipelines with every other option, compares every chart with its
+overlays, runs the local stack and the inner loop of one with `pyahu up` and
 `mise run dev`, and runs each
 generated project's CI, including strict manifest checks, vulnerability scans and smoke tests, and builds and starts
 every vertical of a generated monorepo. The monorepo fixture is what the generator produces for its options. Passing the matrix does not prove every operational recommendation in the guides; the tested claims say

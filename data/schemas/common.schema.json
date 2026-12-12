@@ -27,7 +27,9 @@
         "auth": {"$ref": "#/$defs/bools"},
         "frontend": {"$ref": "#/$defs/strings"},
         "pyahuCli": {"$ref": "#/$defs/bools"},
-        "sample": {"$ref": "#/$defs/bools"}
+        "sample": {"$ref": "#/$defs/bools"},
+        "deploy": {"$ref": "#/$defs/strings"},
+        "ci": {"$ref": "#/$defs/strings"}
       }
     },
     "strings": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},

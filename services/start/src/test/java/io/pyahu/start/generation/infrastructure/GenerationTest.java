@@ -171,6 +171,12 @@ class GenerationTest {
         assertThat(files.get("mise.toml").contains("deploy/local/deploy.sh")).isEqualTo(pyahu && helm);
         assertThat(files.get(ci).contains("bash deploy/render.sh prod")).isEqualTo(helm);
         assertThat(files.get(ci).contains("kustomize")).isEqualTo(!helm);
+        // The checklist follows the delivery options: the items of the other tool or CI are left out.
+        String checklist = files.get("CHECKLIST.md");
+        assertThat(checklist.contains("CI-01")).isEqualTo(!azure);
+        assertThat(checklist.contains("CI-16")).isEqualTo(azure);
+        assertThat(checklist.contains("MAN-05")).isEqualTo(!helm);
+        assertThat(checklist.contains("MAN-13")).isEqualTo(helm);
         assertThat(files.containsKey("frontends/web/package-lock.json")).isEqualTo(nextjs);
         assertThat(files.containsKey("frontends/web/.gitignore")).isEqualTo(nextjs);
         // next dev writes its block for coding agents into this file; carrying it keeps the working tree clean.

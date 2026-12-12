@@ -59,7 +59,9 @@ you. Under each guide: how much of it is tested here.
 Before the first deploy, the project needs what only your platform has: an image registry, the database and its
 two roles, the issuer and audience of your identity provider, the Secrets and a namespace. The
 [deployment guide](/guides/kubernetes-deployment/) lists them in order; the generated `deploy/` holds the
-manifests and `deploy/apply.sh` applies them with the migration Job first.
+manifests and `deploy/apply.sh` applies them with the migration Job first. A platform that installs with Helm or
+builds on Azure Pipelines, as many teams on AKS do, gets a chart with `deploy=helm` and an `azure-pipelines.yml` with
+`ci=azure-devops`: the same objects and the same CI steps.
 
 ## 4. Tell us how it went
 

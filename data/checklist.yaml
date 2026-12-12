@@ -694,7 +694,7 @@
   card: man-image-digest
   type: generated-config
   text: "Production images pinned by digest through the Kustomize images transformer."
-  appliesWhen: {}
+  appliesWhen: {deploy: [kustomize]}
 - id: MAN-06
   guide: kubernetes-manifests
   card: man-config-rollout
@@ -706,7 +706,7 @@
   card: man-overlays
   type: generated-config
   text: "Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields."
-  appliesWhen: {}
+  appliesWhen: {deploy: [kustomize]}
 - id: MAN-08
   guide: kubernetes-manifests
   card: man-server-side-apply
@@ -946,25 +946,25 @@
   card: ci-pin-actions
   type: generated-config
   text: Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile.
-  appliesWhen: {}
+  appliesWhen: {ci: [github]}
 - id: CI-02
   guide: ci-pipelines
   card: ci-permissions
   type: generated-config
   text: Every workflow starts with permissions contents read; write permissions are granted per job and only where needed.
-  appliesWhen: {}
+  appliesWhen: {ci: [github]}
 - id: CI-03
   guide: ci-pipelines
   card: ci-permissions
   type: deployment-prerequisite
   text: The repository or organization default for the workflow token is read only.
-  appliesWhen: {}
+  appliesWhen: {ci: [github]}
 - id: CI-04
   guide: ci-pipelines
   card: ci-permissions
   type: verified-behaviour
   text: No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets.
-  appliesWhen: {}
+  appliesWhen: {ci: [github]}
 - id: CI-05
   guide: ci-pipelines
   card: ci-pinned-jdk
@@ -1012,7 +1012,7 @@
   card: ci-fast
   type: generated-config
   text: Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job.
-  appliesWhen: {}
+  appliesWhen: {ci: [github]}
 - id: CI-13
   guide: ci-pipelines
   card: ci-fast
@@ -1031,6 +1031,36 @@
   type: generated-config
   text: Every build writes build/reports/pyahu/quality.html and quality.json, also when it fails; CI keeps them and shows the summary on the run's page.
   appliesWhen: {}
+- id: CI-16
+  guide: ci-pipelines
+  card: ci-pin-actions
+  type: generated-config
+  text: Azure Pipelines runs only built-in tasks, by major version, and every other step as a script in an image pinned by digest; a Marketplace extension is reviewed before use.
+  appliesWhen: {ci: [azure-devops]}
+- id: CI-17
+  guide: ci-pipelines
+  card: ci-permissions
+  type: deployment-prerequisite
+  text: In Azure DevOps, the job authorization scope is limited to the current project and access to repositories from YAML pipelines is protected.
+  appliesWhen: {ci: [azure-devops]}
+- id: CI-18
+  guide: ci-pipelines
+  card: ci-permissions
+  type: deployment-prerequisite
+  text: Pull request builds from forks get neither secrets nor the permissions of a regular build.
+  appliesWhen: {ci: [azure-devops]}
+- id: CI-19
+  guide: ci-pipelines
+  card: ci-publish
+  type: deployment-prerequisite
+  text: The registry's service connection is granted to the pipelines that publish, never to all pipelines.
+  appliesWhen: {ci: [azure-devops]}
+- id: CI-20
+  guide: ci-pipelines
+  card: ci-fast
+  type: generated-config
+  text: The pipeline batches runs on main, cancels outdated pull request runs and sets timeoutInMinutes on every job.
+  appliesWhen: {ci: [azure-devops]}
 - id: GRPC-01
   guide: grpc
   card: grpc-contract
@@ -1775,6 +1805,18 @@
   type: deployment-prerequisite
   text: "Dependencies such as a migration before the app are ordered explicitly: Argo CD sync waves or Flux dependsOn."
   appliesWhen: {}
+- id: MAN-13
+  guide: kubernetes-manifests
+  card: man-image-digest
+  type: generated-config
+  text: "Production images pinned by digest through the chart's image.digest value."
+  appliesWhen: {deploy: [helm]}
+- id: MAN-14
+  guide: kubernetes-manifests
+  card: man-validation
+  type: generated-config
+  text: "The chart has a values.schema.json with additionalProperties false, and helm lint --strict passes with each environment's values."
+  appliesWhen: {deploy: [helm]}
 - id: DB-13
   guide: database
   card: db-migration-job

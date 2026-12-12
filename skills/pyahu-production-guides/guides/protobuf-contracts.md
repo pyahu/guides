@@ -334,6 +334,10 @@ field names travel too: Buf calls `WIRE_JSON` the minimum then.
   rules.
 - On GitHub without a monorepo: Buf's `bufbuild/buf-action` runs lint, format and breaking against the pull
   request's base in one step.
+- On Azure Pipelines there is no commit before a push: compare with the merge base of the pull request's target
+  branch (`SYSTEM_PULLREQUEST_TARGETBRANCH`), or with `HEAD~1` on main, after a checkout with `fetchDepth: 0`. Pull
+  request labels do not reach the pipeline, so a generated `azure-pipelines.yml` approves a breaking change with a
+  run parameter or a `Breaking-Change:` trailer.
 
 ## Put it all together
 
@@ -451,6 +455,7 @@ violations, before your code runs.
 
 ## References
 
+- [Azure Pipelines: template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions) (n/a, not version-pinned): Conditional insertion and the parameters a run takes.
 - [Proto3 language guide](https://protobuf.dev/programming-guides/proto3/) (not in the baseline yet): Proto3 language guide: field numbers, reserved, enums, deprecated fields.
 - [Proto best practices (dos and don'ts)](https://protobuf.dev/best-practices/dos-donts/) (not in the baseline yet): Proto best practices (dos and don'ts): never reuse a tag, reserve deleted fields, UNSPECIFIED zero values.
 - [Google API design guide](https://docs.cloud.google.com/apis/design/) (not in the baseline yet): How Google designs APIs in Protocol Buffers and serves JSON over HTTP from the same contract.

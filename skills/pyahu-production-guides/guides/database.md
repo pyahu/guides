@@ -258,7 +258,8 @@ things decide whether it is safe.
 ### Do this
 
 1. Put the release version in the Job's name: a Job's pod template cannot change once the Job exists. Tools that
-   delete and recreate the Job on every sync, such as an Argo CD hook, can keep one fixed name.
+   delete and recreate the Job on every sync, such as an Argo CD hook or a Helm hook with the
+   `before-hook-creation` delete policy, can keep one fixed name.
 2. Set a low `backoffLimit`, such as 1 or 2 (the default is 6) and an `activeDeadlineSeconds` so a stuck
    migration fails instead of hanging.
 3. Apply the prerequisites first: Namespace, ServiceAccount, generated ConfigMaps, NetworkPolicies and externally
@@ -269,7 +270,10 @@ things decide whether it is safe.
    With a deployment tool, keep the same order:
    - Argo CD: use ordered sync waves with prerequisites before the migration and the application after it. A
      `PreSync` hook cannot depend on resources first created in the later Sync phase.
-   - Helm: ensure any `pre-upgrade` hook has its prerequisites too.
+   - Helm: ensure any `pre-upgrade` hook has its prerequisites too. On the first install a hook runs before the
+     release's own objects exist, so a project generated with `deploy=helm` gives the migration hook its own
+     ServiceAccount and its settings from the values, not from the ConfigMap. Helm waits for the hook, and a
+     failed migration stops the release before the Deployment changes.
    - Flux: use separate `Kustomization` dependencies.
 5. If a killed Job left the lock behind, run `liquibase release-locks` once, after making sure no migration is
    running.
@@ -451,3 +455,5 @@ Everything above lands in three places: the application's configuration, the dat
 - [Testcontainers for Java docs](https://java.testcontainers.org/) (2.0.5, not version-pinned)
 - [Postgres module](https://java.testcontainers.org/modules/databases/postgres/) (2.0.5, not version-pinned)
 - [Community 5.0.4 release notes](https://docs.liquibase.com/community/release-notes/liquibase-community-5-0-4-release-notes) (5.0.4)
+- [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/) (n/a, not version-pinned): Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation.
+- [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) (n/a, not version-pinned): helm upgrade --install with --wait, --timeout and --rollback-on-failure.

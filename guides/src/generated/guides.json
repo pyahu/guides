@@ -1546,28 +1546,36 @@
           "type": "generated-config",
           "card": "ci-pin-actions",
           "text": "Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile.",
-          "tags": []
+          "tags": [
+            "ci: github"
+          ]
         },
         {
           "id": "CI-02",
           "type": "generated-config",
           "card": "ci-permissions",
           "text": "Every workflow starts with permissions contents read; write permissions are granted per job and only where needed.",
-          "tags": []
+          "tags": [
+            "ci: github"
+          ]
         },
         {
           "id": "CI-03",
           "type": "deployment-prerequisite",
           "card": "ci-permissions",
           "text": "The repository or organization default for the workflow token is read only.",
-          "tags": []
+          "tags": [
+            "ci: github"
+          ]
         },
         {
           "id": "CI-04",
           "type": "verified-behaviour",
           "card": "ci-permissions",
           "text": "No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets.",
-          "tags": []
+          "tags": [
+            "ci: github"
+          ]
         },
         {
           "id": "CI-05",
@@ -1623,7 +1631,9 @@
           "type": "generated-config",
           "card": "ci-fast",
           "text": "Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job.",
-          "tags": []
+          "tags": [
+            "ci: github"
+          ]
         },
         {
           "id": "CI-13",
@@ -1645,6 +1655,51 @@
           "card": "ci-quality-report",
           "text": "Every build writes build/reports/pyahu/quality.html and quality.json, also when it fails; CI keeps them and shows the summary on the run's page.",
           "tags": []
+        },
+        {
+          "id": "CI-16",
+          "type": "generated-config",
+          "card": "ci-pin-actions",
+          "text": "Azure Pipelines runs only built-in tasks, by major version, and every other step as a script in an image pinned by digest; a Marketplace extension is reviewed before use.",
+          "tags": [
+            "ci: azure-devops"
+          ]
+        },
+        {
+          "id": "CI-17",
+          "type": "deployment-prerequisite",
+          "card": "ci-permissions",
+          "text": "In Azure DevOps, the job authorization scope is limited to the current project and access to repositories from YAML pipelines is protected.",
+          "tags": [
+            "ci: azure-devops"
+          ]
+        },
+        {
+          "id": "CI-18",
+          "type": "deployment-prerequisite",
+          "card": "ci-permissions",
+          "text": "Pull request builds from forks get neither secrets nor the permissions of a regular build.",
+          "tags": [
+            "ci: azure-devops"
+          ]
+        },
+        {
+          "id": "CI-19",
+          "type": "deployment-prerequisite",
+          "card": "ci-publish",
+          "text": "The registry's service connection is granted to the pipelines that publish, never to all pipelines.",
+          "tags": [
+            "ci: azure-devops"
+          ]
+        },
+        {
+          "id": "CI-20",
+          "type": "generated-config",
+          "card": "ci-fast",
+          "text": "The pipeline batches runs on main, cancels outdated pull request runs and sets timeoutInMinutes on every job.",
+          "tags": [
+            "ci: azure-devops"
+          ]
         }
       ],
       "references": [
@@ -1756,6 +1811,96 @@
           "docVersion": "latest",
           "pinned": false,
           "purpose": "Renovate configuration options.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-tasks",
+          "title": "Azure Pipelines: task types and usage",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/tasks",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "How a task's major version is pinned and its minor versions move.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-access-tokens",
+          "title": "Azure Pipelines: job access tokens",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "The job authorization scope and how to limit it to the current project.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-github-repos",
+          "title": "Azure Pipelines: build GitHub repositories",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Pull request triggers and what builds of forks may use.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-caching",
+          "title": "Azure Pipelines: pipeline caching",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "The Cache task: keys, paths and how caches are scoped.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-logging-commands",
+          "title": "Azure Pipelines: logging commands",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "task.uploadsummary and the other commands a script prints.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-template-expressions",
+          "title": "Azure Pipelines: template expressions",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Conditional insertion and the parameters a run takes.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-triggers",
+          "title": "Azure Pipelines: trigger definition",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "CI triggers and batch.",
+          "later": false
+        },
+        {
+          "id": "ci-azure-service-connections",
+          "title": "Azure Pipelines: service connections",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Docker Registry service connections and which pipelines may use one.",
+          "later": false
+        },
+        {
+          "id": "ci-renovate-azure-pipelines",
+          "title": "Renovate: Azure Pipelines manager",
+          "url": "https://docs.renovatebot.com/modules/manager/azure-pipelines/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Why the manager is off by default and how to turn it on.",
           "later": false
         }
       ]
@@ -2983,6 +3128,26 @@
           "docVersion": "5.0.4",
           "pinned": true,
           "purpose": "Community 5.0.4 release notes.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-chart-hooks",
+          "title": "Helm: chart hooks",
+          "url": "https://helm.sh/docs/topics/charts_hooks/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-upgrade",
+          "title": "Helm: helm upgrade",
+          "url": "https://helm.sh/docs/helm/helm_upgrade/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "helm upgrade --install with --wait, --timeout and --rollback-on-failure.",
           "later": false
         }
       ]
@@ -6367,7 +6532,9 @@
           "type": "generated-config",
           "card": "man-image-digest",
           "text": "Production images pinned by digest through the Kustomize images transformer.",
-          "tags": []
+          "tags": [
+            "deploy: kustomize"
+          ]
         },
         {
           "id": "MAN-06",
@@ -6381,7 +6548,9 @@
           "type": "generated-config",
           "card": "man-overlays",
           "text": "Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields.",
-          "tags": []
+          "tags": [
+            "deploy: kustomize"
+          ]
         },
         {
           "id": "MAN-08",
@@ -6417,6 +6586,24 @@
           "card": "man-gitops",
           "text": "Dependencies such as a migration before the app are ordered explicitly: Argo CD sync waves or Flux dependsOn.",
           "tags": []
+        },
+        {
+          "id": "MAN-13",
+          "type": "generated-config",
+          "card": "man-image-digest",
+          "text": "Production images pinned by digest through the chart's image.digest value.",
+          "tags": [
+            "deploy: helm"
+          ]
+        },
+        {
+          "id": "MAN-14",
+          "type": "generated-config",
+          "card": "man-validation",
+          "text": "The chart has a values.schema.json with additionalProperties false, and helm lint --strict passes with each environment's values.",
+          "tags": [
+            "deploy: helm"
+          ]
         }
       ],
       "references": [
@@ -6498,6 +6685,56 @@
           "docVersion": "0.76.2",
           "pinned": true,
           "purpose": "Trivy release v0.76.2.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-chart-hooks",
+          "title": "Helm: chart hooks",
+          "url": "https://helm.sh/docs/topics/charts_hooks/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-labels",
+          "title": "Helm: labels and annotations",
+          "url": "https://helm.sh/docs/chart_best_practices/labels/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "The standard labels of a chart's objects, helm.sh/chart and app.kubernetes.io/managed-by among them.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-charts",
+          "title": "Helm: charts",
+          "url": "https://helm.sh/docs/topics/charts/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "The chart layout, values files and the values.schema.json that validates them.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-helm-upgrade",
+          "title": "Helm: helm upgrade",
+          "url": "https://helm.sh/docs/helm/helm_upgrade/",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "helm upgrade --install with --wait, --timeout and --rollback-on-failure.",
+          "later": false
+        },
+        {
+          "id": "kubernetes-aks-draft",
+          "title": "Draft for Azure Kubernetes Service",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/draft",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Microsoft's generator for AKS, which offers Helm, Kustomize or plain manifests.",
           "later": false
         }
       ]
@@ -8852,6 +9089,16 @@
         }
       ],
       "references": [
+        {
+          "id": "ci-azure-template-expressions",
+          "title": "Azure Pipelines: template expressions",
+          "url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions",
+          "version": "n/a",
+          "docVersion": "n/a",
+          "pinned": false,
+          "purpose": "Conditional insertion and the parameters a run takes.",
+          "later": false
+        },
         {
           "id": "api-proto3-language-guide",
           "title": "Proto3 language guide",

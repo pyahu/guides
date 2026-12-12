@@ -4998,3 +4998,198 @@ entries:
     purpose: "The info.solidsoft.pitest plugin: targetClasses, targetTests, excludedGroups, mutationThreshold and withHistory."
     guides: [ "testing" ]
     baselines: [ v0.1-b10 ]
+  - id: kubernetes-helm-chart-hooks
+    title: "Helm: chart hooks"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://helm.sh/docs/topics/charts_hooks/"
+    pinned: false
+    pinNote: "Helm documents its current release."
+    purpose: "Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation."
+    guides: [ "kubernetes-manifests", "database" ]
+    appliesWhen: {deploy: [helm]}
+    baselines: [ v0.1-b10 ]
+  - id: kubernetes-helm-labels
+    title: "Helm: labels and annotations"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://helm.sh/docs/chart_best_practices/labels/"
+    pinned: false
+    pinNote: "Helm documents its current release."
+    purpose: "The standard labels of a chart's objects, helm.sh/chart and app.kubernetes.io/managed-by among them."
+    guides: [ "kubernetes-manifests" ]
+    appliesWhen: {deploy: [helm]}
+    baselines: [ v0.1-b10 ]
+  - id: kubernetes-helm-charts
+    title: "Helm: charts"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "kubernetes"
+    url: "https://helm.sh/docs/topics/charts/"
+    pinned: false
+    pinNote: "Helm documents its current release."
+    purpose: "The chart layout, values files and the values.schema.json that validates them."
+    guides: [ "kubernetes-manifests" ]
+    appliesWhen: {deploy: [helm]}
+    baselines: [ v0.1-b10 ]
+  - id: kubernetes-helm-upgrade
+    title: "Helm: helm upgrade"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "kubernetes"
+    url: "https://helm.sh/docs/helm/helm_upgrade/"
+    pinned: false
+    pinNote: "Helm documents its current release."
+    purpose: "helm upgrade --install with --wait, --timeout and --rollback-on-failure."
+    guides: [ "kubernetes-manifests", "database" ]
+    appliesWhen: {deploy: [helm]}
+    baselines: [ v0.1-b10 ]
+  - id: kubernetes-aks-draft
+    title: "Draft for Azure Kubernetes Service"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://learn.microsoft.com/en-us/azure/aks/draft"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "Microsoft's generator for AKS, which offers Helm, Kustomize or plain manifests."
+    guides: [ "kubernetes-manifests" ]
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-tasks
+    title: "Azure Pipelines: task types and usage"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/tasks"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "How a task's major version is pinned and its minor versions move."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-access-tokens
+    title: "Azure Pipelines: job access tokens"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "The job authorization scope and how to limit it to the current project."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-github-repos
+    title: "Azure Pipelines: build GitHub repositories"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "Pull request triggers and what builds of forks may use."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-caching
+    title: "Azure Pipelines: pipeline caching"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "The Cache task: keys, paths and how caches are scoped."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-logging-commands
+    title: "Azure Pipelines: logging commands"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "task.uploadsummary and the other commands a script prints."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-template-expressions
+    title: "Azure Pipelines: template expressions"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "Conditional insertion and the parameters a run takes."
+    guides: [ "ci-pipelines", "protobuf-contracts" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-triggers
+    title: "Azure Pipelines: trigger definition"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "CI triggers and batch."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-azure-service-connections
+    title: "Azure Pipelines: service connections"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "guide"
+    area: "ci"
+    url: "https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "Docker Registry service connections and which pipelines may use one."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]
+  - id: ci-renovate-azure-pipelines
+    title: "Renovate: Azure Pipelines manager"
+    component: null
+    docVersion: "n/a"
+    match: "none"
+    kind: "reference"
+    area: "ci"
+    url: "https://docs.renovatebot.com/modules/manager/azure-pipelines/"
+    pinned: false
+    pinNote: "Vendor documentation is unversioned."
+    purpose: "Why the manager is off by default and how to turn it on."
+    guides: [ "ci-pipelines" ]
+    appliesWhen: {ci: [azure-devops]}
+    baselines: [ v0.1-b10 ]

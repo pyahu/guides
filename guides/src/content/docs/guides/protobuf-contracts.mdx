@@ -368,6 +368,10 @@ field names travel too: Buf calls `WIRE_JSON` the minimum then.
   rules.
 - On GitHub without a monorepo: Buf's `bufbuild/buf-action` runs lint, format and breaking against the pull
   request's base in one step.
+- On Azure Pipelines there is no commit before a push: compare with the merge base of the pull request's target
+  branch (`SYSTEM_PULLREQUEST_TARGETBRANCH`), or with `HEAD~1` on main, after a checkout with `fetchDepth: 0`. Pull
+  request labels do not reach the pipeline, so a generated `azure-pipelines.yml` approves a breaking change with a
+  run parameter or a `Breaking-Change:` trailer.
 
 ## Put it all together
 

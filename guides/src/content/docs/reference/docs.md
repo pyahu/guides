@@ -277,6 +277,11 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 | [Kustomize reference](https://kubectl.docs.kubernetes.io/references/kustomize/) | 5.8.3 (docs 5.8) | not version-pinned | Kustomize reference. |
 | [kustomization.yaml reference](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/) | 5.8.3 (docs 5.8) | not version-pinned | kustomization.yaml reference. |
 | [Release kustomize/v5.8.3](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.3) | 5.8.3 | pinned to 5.8.3 | Release kustomize/v5.8.3. |
+| [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/) | n/a | not version-pinned | Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation. |
+| [Helm: labels and annotations](https://helm.sh/docs/chart_best_practices/labels/) | n/a | not version-pinned | The standard labels of a chart's objects, helm.sh/chart and app.kubernetes.io/managed-by among them. |
+| [Helm: charts](https://helm.sh/docs/topics/charts/) | n/a | not version-pinned | The chart layout, values files and the values.schema.json that validates them. |
+| [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) | n/a | not version-pinned | helm upgrade --install with --wait, --timeout and --rollback-on-failure. |
+| [Draft for Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/draft) | n/a | not version-pinned | Microsoft's generator for AKS, which offers Helm, Kustomize or plain manifests. |
 
 ## OpenAPI and its generator
 
@@ -318,6 +323,15 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 | [AGENTS.md](https://agents.md/) | n/a | not version-pinned | AGENTS.md. |
 | [OpenID Connect in Actions (keyless cosign)](https://docs.github.com/en/actions/concepts/security/openid-connect) | n/a | not version-pinned | OpenID Connect in Actions (keyless cosign). |
 | [Docker Build: named contexts](https://docs.docker.com/build/concepts/context/#named-contexts) | n/a | not version-pinned | Supply the tested artifact while retaining the Dockerfile's extraction, runtime and AOT stages. |
+| [Azure Pipelines: task types and usage](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/tasks) | n/a | not version-pinned | How a task's major version is pinned and its minor versions move. |
+| [Azure Pipelines: job access tokens](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens) | n/a | not version-pinned | The job authorization scope and how to limit it to the current project. |
+| [Azure Pipelines: build GitHub repositories](https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github) | n/a | not version-pinned | Pull request triggers and what builds of forks may use. |
+| [Azure Pipelines: pipeline caching](https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching) | n/a | not version-pinned | The Cache task: keys, paths and how caches are scoped. |
+| [Azure Pipelines: logging commands](https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands) | n/a | not version-pinned | task.uploadsummary and the other commands a script prints. |
+| [Azure Pipelines: template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions) | n/a | not version-pinned | Conditional insertion and the parameters a run takes. |
+| [Azure Pipelines: trigger definition](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger) | n/a | not version-pinned | CI triggers and batch. |
+| [Azure Pipelines: service connections](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints) | n/a | not version-pinned | Docker Registry service connections and which pipelines may use one. |
+| [Renovate: Azure Pipelines manager](https://docs.renovatebot.com/modules/manager/azure-pipelines/) | n/a | not version-pinned | Why the manager is off by default and how to turn it on. |
 
 ## Supply chain
 
@@ -463,6 +477,15 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Syft CLI reference](https://oss.anchore.com/docs/reference/syft/cli/)
 - [Renovate docs](https://docs.renovatebot.com/)
 - [Renovate configuration options](https://docs.renovatebot.com/configuration-options/)
+- [Azure Pipelines: task types and usage](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/tasks)
+- [Azure Pipelines: job access tokens](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens)
+- [Azure Pipelines: build GitHub repositories](https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github)
+- [Azure Pipelines: pipeline caching](https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching)
+- [Azure Pipelines: logging commands](https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands)
+- [Azure Pipelines: template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions)
+- [Azure Pipelines: trigger definition](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger)
+- [Azure Pipelines: service connections](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints)
+- [Renovate: Azure Pipelines manager](https://docs.renovatebot.com/modules/manager/azure-pipelines/)
 
 ### [Configuration and secrets](/guides/configuration/)
 
@@ -511,6 +534,8 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Testcontainers for Java docs](https://java.testcontainers.org/)
 - [Postgres module](https://java.testcontainers.org/modules/databases/postgres/)
 - [Community 5.0.4 release notes](https://docs.liquibase.com/community/release-notes/liquibase-community-5-0-4-release-notes)
+- [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/)
+- [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/)
 
 ### [gRPC behind a Next.js frontend](/guides/grpc-frontend/)
 
@@ -596,6 +621,11 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Release kustomize/v5.8.3](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.3)
 - [Trivy docs](https://trivy.dev/docs/v0.76/guide/)
 - [Trivy release v0.76.2](https://github.com/aquasecurity/trivy/releases/tag/v0.76.2)
+- [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/)
+- [Helm: labels and annotations](https://helm.sh/docs/chart_best_practices/labels/)
+- [Helm: charts](https://helm.sh/docs/topics/charts/)
+- [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/)
+- [Draft for Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/draft)
 
 ### [Local development](/guides/local-development/)
 
@@ -706,7 +736,7 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 
 ### [Protobuf contracts](/guides/protobuf-contracts/)
 
-- None yet.
+- [Azure Pipelines: template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions)
 
 ### [RabbitMQ](/guides/rabbitmq/)
 

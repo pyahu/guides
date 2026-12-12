@@ -521,9 +521,10 @@ from `bootRun`. Running it in the cluster after every change would cost too much
 each saved file.
 
 The dependencies already run in a local k3d cluster (step 2), so the service joins them there, in the stack's
-namespace, through a `local` overlay of its own manifests. The overlay changes what differs on a laptop: the
-dependencies' service names, one replica, a smaller CPU request. The same `deploy/apply.sh` as every environment
-applies it, so the migration Job runs and must finish before the Deployment rolls out.
+namespace, through a `local` overlay of its own manifests, or the chart's `values-local.yaml` with `deploy=helm`.
+The overlay changes what differs on a laptop: the dependencies' service names, one replica, a smaller CPU request.
+The same `deploy/apply.sh` as every environment applies it, so the migration Job runs and must finish before the
+Deployment rolls out.
 
 Three things in `pyahu.yaml` make the cluster behave like the laptop:
 

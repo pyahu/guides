@@ -10,6 +10,8 @@ var OptionPaths = map[string]string{
 	"layout": "string", "architecture": "string", "api": "list", "database": "string", "persistence": "string",
 	"kafka.enabled": "bool", "kafka.outbox": "bool", "rabbitmq": "bool", "cache": "bool",
 	"auth": "bool", "frontend": "string", "pyahuCli": "bool", "sample": "bool",
+	// How a project of one service is delivered (ADR 0010).
+	"deploy": "string", "ci": "string",
 }
 
 // OptionValues are the values the options contract allows per path (all releases), so
@@ -21,6 +23,8 @@ var OptionValues = map[string][]any{
 	"database":     {"none", "postgres"},
 	"persistence":  {"jdbc", "jpa", "jooq"},
 	"frontend":     {"none", "nextjs"},
+	"deploy":       {"kustomize", "helm"},
+	"ci":           {"github", "azure-devops"},
 }
 
 // CheckFilter validates a filter's keys, value types and values.

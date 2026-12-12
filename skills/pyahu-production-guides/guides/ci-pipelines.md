@@ -11,7 +11,9 @@ was never started and a popular action changed overnight because its tag now poi
 something nobody actually tested.
 
 This guide builds a GitHub Actions pipeline that proves one more thing at each stage: the code that runs, the build,
-the image, the image running and finally where it came from. It stays fast and keeps itself up to date.
+the image, the image running and finally where it came from. It stays fast and keeps itself up to date. A project
+generated with `ci=azure-devops` runs the same steps on Azure Pipelines, in `azure-pipelines.yml`; each step says
+where Azure works differently.
 
 ## What you'll learn
 
@@ -58,6 +60,11 @@ your actions use and checks the identity of the source repository at run time.
 - Your repository adopts the lockfile: it pins every action, including the ones your actions call, so SHAs in the
   workflow files are no longer needed. It is still in public preview.
 - It always applies otherwise, including to GitHub's own `actions/*`. Pinning costs nothing.
+- On Azure Pipelines a task names a major version, such as `Cache@2`, and Microsoft moves its minor versions in
+  place; there is no SHA to pin, and a full version your organization does not have fails the run. Use built-in
+  tasks only for what a script cannot do, run the rest as scripts in images pinned by digest and review a
+  Marketplace extension before you install it. A generated `azure-pipelines.yml` uses four tasks: the cache, test
+  results, the pipeline artifact and the registry login.
 
 ## 2. What should the workflow token be allowed to do?
 
@@ -89,6 +96,9 @@ The `permissions` key fixes this. As soon as you name one permission, every perm
 - A job that only builds and tests never needs write access. If it asks for it, find out why.
 - To push to a cloud registry, prefer OpenID Connect (`id-token: write`) and short lived credentials over a password
   stored as a secret.
+- On Azure Pipelines the job's token is set outside the file. In Project settings, Pipelines, Settings, limit the job
+  authorization scope to the current project and protect access to repositories in YAML pipelines. For a repository
+  on GitHub, keep secrets and the permissions of a regular build away from builds of forks.
 
 ## 3. Which JDK does CI build with?
 
@@ -153,13 +163,16 @@ contents are not signed: anyone who can open a pull request can read the base br
    Cache the downloads only: every build and test still runs.
 6. Retry the dependency download a few times and nothing else. A repository that is down for a minute should
    not fail the build; a failing test, compile error or formatting check must. The generated project does this
-   in `.github/scripts/gradle-ci.sh`.
+   in `.github/scripts/gradle-ci.sh`, or `ci/gradle-ci.sh` on Azure Pipelines.
 
 ### When this is not for you
 
 - The build is already fast enough: skip the cache. Each one is something to reason about.
 - GitHub removes caches not used for 7 days and keeps 10 GB per repository by default, so a cache can always miss.
   Never depend on it for correctness.
+- On Azure Pipelines the `Cache@2` task restores by key and path, and its caches are scoped by branch in the same
+  spirit. A generated pipeline caches the same two Gradle folders under `$(Pipeline.Workspace)/pyahu-gradle`, which
+  the Gradle steps mount instead of `~/.cache/pyahu-gradle`.
 
 ## 5. What must pass before an image is published?
 
@@ -249,6 +262,12 @@ the registry manifest digest is a separate value, obtained after pushing.
 - Pull requests should not publish anything. Run this job only for the default branch.
 - Several CPU architectures: test each platform image and assemble the release manifest from those tested
   digests. A smoke test on one architecture does not prove the others.
+- On Azure Pipelines a generated project does the first item of this step in its `publish` stage. The `ci` stage
+  keeps the tested image archives as a pipeline artifact; from main, once the variables `REGISTRY_CONNECTION` (a
+  Docker Registry service connection) and `REGISTRY` (its login server) are set, the stage logs in with the Docker
+  task, pushes each image tagged with the commit and prints the digest the registry returned. Artifact attestations
+  are GitHub's own: sign the digest with Cosign and a key you hold, such as one in Azure Key Vault, if you need a
+  signature.
 
 ## 7. How do I keep the pipeline fast?
 
@@ -281,6 +300,9 @@ request cannot merge.
 - Runs on the default branch that produce something a later run or a deployment reads, such as a published
   image: let them finish, with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. The workflows
   of this repository publish nothing, so they cancel on every ref.
+- On Azure Pipelines, `trigger: batch: true` folds the pushes to main that arrive during a run into the next run,
+  `pr: autoCancel: true` cancels an outdated pull request run on GitHub or Bitbucket, and `timeoutInMinutes` caps
+  each job. On Azure Repos a build validation policy runs the pipeline for pull requests.
 
 ## 8. Who keeps the pipeline itself up to date?
 
@@ -313,6 +335,8 @@ new release, which gives a broken or malicious release time to be pulled.
 
 - You prefer Dependabot, GitHub's built in alternative. It also updates actions and the lockfile from step 1 supports
   it.
+- On Azure DevOps there is no app to install: Renovate runs as a scheduled pipeline you add. Its Azure Pipelines
+  manager is off by default, because it cannot know which task versions an organization has.
 
 ## 9. Why did the build fail, and why only in CI?
 
@@ -359,6 +383,8 @@ finishes, writes `build/reports/pyahu/`:
 
 - A team that already sends every report to SonarQube or a similar service: keep the reason and the environment
   there, and skip the plugin.
+- On Azure Pipelines the summary goes to the run's Extensions tab through the `task.uploadsummary` logging command,
+  the report links the run, and the test results task fills the run's Tests tab.
 
 ## Put it all together
 
@@ -428,26 +454,31 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
 
 ### Generated configuration
 
-- **CI-01** Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile. (step 1)
-- **CI-02** Every workflow starts with permissions contents read; write permissions are granted per job and only where needed. (step 2)
+- **CI-01** Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile. (step 1; when ci: github)
+- **CI-02** Every workflow starts with permissions contents read; write permissions are granted per job and only where needed. (step 2; when ci: github)
 - **CI-05** The Gradle build runs inside the JDK image pinned by digest, the same digest as the Dockerfile's build stage. (step 3)
 - **CI-06** The Gradle wrapper sets distributionSha256Sum. (step 3)
 - **CI-08** The image is built from the production Dockerfile and behaviour tests run against it before anything is published. (step 5)
 - **CI-09** Test reports upload with if always and the publishing job needs the test job. (step 5)
 - **CI-10** Images are pushed and deployed by digest, with a provenance attestation and an SBOM attached to that digest. (step 6)
-- **CI-12** Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job. (step 7)
+- **CI-12** Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job. (step 7; when ci: github)
 - **CI-15** Every build writes build/reports/pyahu/quality.html and quality.json, also when it fails; CI keeps them and shows the summary on the run's page. (step 9)
+- **CI-16** Azure Pipelines runs only built-in tasks, by major version, and every other step as a script in an image pinned by digest; a Marketplace extension is reviewed before use. (step 1; when ci: azure-devops)
+- **CI-20** The pipeline batches runs on main, cancels outdated pull request runs and sets timeoutInMinutes on every job. (step 7; when ci: azure-devops)
 
 ### Verified behaviour
 
-- **CI-04** No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets. (step 2)
+- **CI-04** No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets. (step 2; when ci: github)
 - **CI-07** No secret, token or credential is written to a cached path; caches are keyed by lock or version files. (step 4)
 
 ### Deployment prerequisites
 
-- **CI-03** The repository or organization default for the workflow token is read only. (step 2)
+- **CI-03** The repository or organization default for the workflow token is read only. (step 2; when ci: github)
 - **CI-11** Pull request runs never publish; only the default branch does. (step 6)
 - **CI-13** No path filtered workflow is a required status check. (step 7)
+- **CI-17** In Azure DevOps, the job authorization scope is limited to the current project and access to repositories from YAML pipelines is protected. (step 2; when ci: azure-devops)
+- **CI-18** Pull request builds from forks get neither secrets nor the permissions of a regular build. (step 2; when ci: azure-devops)
+- **CI-19** The registry's service connection is granted to the pipelines that publish, never to all pipelines. (step 6; when ci: azure-devops)
 
 ### Recurring operator tasks
 
@@ -466,3 +497,12 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
 - [Syft CLI reference](https://oss.anchore.com/docs/reference/syft/cli/) (1.57.2, not version-pinned)
 - [Renovate docs](https://docs.renovatebot.com/) (44.258.3, not version-pinned)
 - [Renovate configuration options](https://docs.renovatebot.com/configuration-options/) (44.258.3 (docs latest); docs latest, not version-pinned)
+- [Azure Pipelines: task types and usage](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/tasks) (n/a, not version-pinned): How a task's major version is pinned and its minor versions move.
+- [Azure Pipelines: job access tokens](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/access-tokens) (n/a, not version-pinned): The job authorization scope and how to limit it to the current project.
+- [Azure Pipelines: build GitHub repositories](https://learn.microsoft.com/en-us/azure/devops/pipelines/repos/github) (n/a, not version-pinned): Pull request triggers and what builds of forks may use.
+- [Azure Pipelines: pipeline caching](https://learn.microsoft.com/en-us/azure/devops/pipelines/release/caching) (n/a, not version-pinned): The Cache task: keys, paths and how caches are scoped.
+- [Azure Pipelines: logging commands](https://learn.microsoft.com/en-us/azure/devops/pipelines/scripts/logging-commands) (n/a, not version-pinned): task.uploadsummary and the other commands a script prints.
+- [Azure Pipelines: template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions) (n/a, not version-pinned): Conditional insertion and the parameters a run takes.
+- [Azure Pipelines: trigger definition](https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/trigger) (n/a, not version-pinned): CI triggers and batch.
+- [Azure Pipelines: service connections](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints) (n/a, not version-pinned): Docker Registry service connections and which pipelines may use one.
+- [Renovate: Azure Pipelines manager](https://docs.renovatebot.com/modules/manager/azure-pipelines/) (n/a, not version-pinned): Why the manager is off by default and how to turn it on.

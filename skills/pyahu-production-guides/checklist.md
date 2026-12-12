@@ -290,10 +290,10 @@ explains why it matters. Items with a "when" apply only to services that use tha
 
 ### [CI pipelines](guides/ci-pipelines.md)
 
-- [ ] **CI-01** Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile. (step 1)
-- [ ] **CI-02** Every workflow starts with permissions contents read; write permissions are granted per job and only where needed. (step 2)
-- [ ] **CI-03** The repository or organization default for the workflow token is read only. (step 2)
-- [ ] **CI-04** No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets. (step 2)
+- [ ] **CI-01** Every action and reusable workflow is pinned to a full commit SHA with its version in a comment or locked by a workflow lockfile. (step 1; when ci: github)
+- [ ] **CI-02** Every workflow starts with permissions contents read; write permissions are granted per job and only where needed. (step 2; when ci: github)
+- [ ] **CI-03** The repository or organization default for the workflow token is read only. (step 2; when ci: github)
+- [ ] **CI-04** No pull_request_target or workflow_run workflow checks out and runs pull request code while holding secrets. (step 2; when ci: github)
 - [ ] **CI-05** The Gradle build runs inside the JDK image pinned by digest, the same digest as the Dockerfile's build stage. (step 3)
 - [ ] **CI-06** The Gradle wrapper sets distributionSha256Sum. (step 3)
 - [ ] **CI-07** No secret, token or credential is written to a cached path; caches are keyed by lock or version files. (step 4)
@@ -301,10 +301,15 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **CI-09** Test reports upload with if always and the publishing job needs the test job. (step 5)
 - [ ] **CI-10** Images are pushed and deployed by digest, with a provenance attestation and an SBOM attached to that digest. (step 6)
 - [ ] **CI-11** Pull request runs never publish; only the default branch does. (step 6)
-- [ ] **CI-12** Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job. (step 7)
+- [ ] **CI-12** Every workflow has paths filters that include the workflow file, a concurrency group per ref and timeout-minutes on every job. (step 7; when ci: github)
 - [ ] **CI-13** No path filtered workflow is a required status check. (step 7)
 - [ ] **CI-14** Renovate pull requests for actions, images and libraries are reviewed and merged when CI passes, after the minimum release age. (step 8)
 - [ ] **CI-15** Every build writes build/reports/pyahu/quality.html and quality.json, also when it fails; CI keeps them and shows the summary on the run's page. (step 9)
+- [ ] **CI-16** Azure Pipelines runs only built-in tasks, by major version, and every other step as a script in an image pinned by digest; a Marketplace extension is reviewed before use. (step 1; when ci: azure-devops)
+- [ ] **CI-17** In Azure DevOps, the job authorization scope is limited to the current project and access to repositories from YAML pipelines is protected. (step 2; when ci: azure-devops)
+- [ ] **CI-18** Pull request builds from forks get neither secrets nor the permissions of a regular build. (step 2; when ci: azure-devops)
+- [ ] **CI-19** The registry's service connection is granted to the pipelines that publish, never to all pipelines. (step 6; when ci: azure-devops)
+- [ ] **CI-20** The pipeline batches runs on main, cancels outdated pull request runs and sets timeoutInMinutes on every job. (step 7; when ci: azure-devops)
 
 ### [Deploying to Kubernetes](guides/kubernetes-deployment.md)
 
@@ -329,14 +334,16 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **MAN-02** CI renders every environment and validates the rendered output, not the templates. (step 8)
 - [ ] **MAN-03** Recommended app.kubernetes.io labels on every object. Selectors use name, instance and component only, never version. (step 3)
 - [ ] **MAN-04** No spec.replicas in any manifest when an HPA manages the Deployment. (step 6)
-- [ ] **MAN-05** Production images pinned by digest through the Kustomize images transformer. (step 5)
+- [ ] **MAN-05** Production images pinned by digest through the Kustomize images transformer. (step 5; when deploy: kustomize)
 - [ ] **MAN-06** Config changes roll the pods: configMapGenerator hash or checksum/config. Plain YAML has an explicit restart step. (step 4)
-- [ ] **MAN-07** Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields. (step 2)
+- [ ] **MAN-07** Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields. (step 2; when deploy: kustomize)
 - [ ] **MAN-08** Applied with --server-side and a named field manager. Drift checked with kubectl diff --server-side or a GitOps controller. (step 6)
 - [ ] **MAN-09** kubeconform -strict with CRD schemas for Kubernetes 1.36 and 1.37, plus pluto for the newest version. (step 8)
 - [ ] **MAN-10** kube-linter and trivy config pass. Every suppression has a written reason. (step 8)
 - [ ] **MAN-11** With more than one person deploying or more than one cluster, a GitOps controller applies the manifests with pruning on. (step 7)
 - [ ] **MAN-12** Dependencies such as a migration before the app are ordered explicitly: Argo CD sync waves or Flux dependsOn. (step 7)
+- [ ] **MAN-13** Production images pinned by digest through the chart's image.digest value. (step 5; when deploy: helm)
+- [ ] **MAN-14** The chart has a values.schema.json with additionalProperties false, and helm lint --strict passes with each environment's values. (step 8; when deploy: helm)
 
 ## Part 6: Grow
 

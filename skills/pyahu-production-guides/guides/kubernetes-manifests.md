@@ -47,7 +47,8 @@ environment becomes a copy.
 
 ### Do this
 
-1. For your own service, use Kustomize. Generated projects come with a Kustomize base and two overlays.
+1. For your own service, use Kustomize. Generated projects come with a Kustomize base and two overlays, or with a
+   chart when you ask for `deploy=helm`.
 2. Pick one tool per service and write the choice down.
 3. Whatever you pick, review and validate the rendered YAML (`kustomize build` or `helm template`), not the
    templates.
@@ -57,6 +58,10 @@ environment becomes a copy.
 - Many teams install the same package with their own values or you publish it to others: use a Helm chart with
   a `values.schema.json`.
 - You need to patch a third party chart: keep it in Helm and change as little as you can around it.
+- Your platform installs every service with Helm, as many teams on AKS do and as Microsoft's Draft offers: generate
+  the project with `deploy=helm`. It gets `deploy/chart/` with a values file per environment, a
+  `values.schema.json` and `deploy/render.sh`, which lints and renders what an environment gets. The initializer
+  renders the chart and the overlays for every combination and compares them, so both give the same objects.
 
 ## 2. How do I change a few values per environment without copying everything?
 
@@ -343,11 +348,13 @@ Everything above lives in one folder next to the service and one job in CI.
 - **MAN-02** CI renders every environment and validates the rendered output, not the templates. (step 8)
 - **MAN-03** Recommended app.kubernetes.io labels on every object. Selectors use name, instance and component only, never version. (step 3)
 - **MAN-04** No spec.replicas in any manifest when an HPA manages the Deployment. (step 6)
-- **MAN-05** Production images pinned by digest through the Kustomize images transformer. (step 5)
+- **MAN-05** Production images pinned by digest through the Kustomize images transformer. (step 5; when deploy: kustomize)
 - **MAN-06** Config changes roll the pods: configMapGenerator hash or checksum/config. Plain YAML has an explicit restart step. (step 4)
-- **MAN-07** Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields. (step 2)
+- **MAN-07** Kustomize uses labels, patches and replacements only, with components for optional features. No deprecated fields. (step 2; when deploy: kustomize)
 - **MAN-09** kubeconform -strict with CRD schemas for Kubernetes 1.36 and 1.37, plus pluto for the newest version. (step 8)
 - **MAN-10** kube-linter and trivy config pass. Every suppression has a written reason. (step 8)
+- **MAN-13** Production images pinned by digest through the chart's image.digest value. (step 5; when deploy: helm)
+- **MAN-14** The chart has a values.schema.json with additionalProperties false, and helm lint --strict passes with each environment's values. (step 8; when deploy: helm)
 
 ### Deployment prerequisites
 
@@ -368,3 +375,8 @@ Everything above lives in one folder next to the service and one job in CI.
 - [Release kustomize/v5.8.3](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.3) (5.8.3)
 - [Trivy docs](https://trivy.dev/docs/v0.76/guide/) (0.76.2 (docs 0.76); docs 0.76)
 - [Trivy release v0.76.2](https://github.com/aquasecurity/trivy/releases/tag/v0.76.2) (0.76.2)
+- [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/) (n/a, not version-pinned): Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation.
+- [Helm: labels and annotations](https://helm.sh/docs/chart_best_practices/labels/) (n/a, not version-pinned): The standard labels of a chart's objects, helm.sh/chart and app.kubernetes.io/managed-by among them.
+- [Helm: charts](https://helm.sh/docs/topics/charts/) (n/a, not version-pinned): The chart layout, values files and the values.schema.json that validates them.
+- [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) (n/a, not version-pinned): helm upgrade --install with --wait, --timeout and --rollback-on-failure.
+- [Draft for Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/draft) (n/a, not version-pinned): Microsoft's generator for AKS, which offers Helm, Kustomize or plain manifests.

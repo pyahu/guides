@@ -243,6 +243,7 @@ Official documentation for this project's versions (baseline v0.1-b10), filtered
 | [Kustomize reference](https://kubectl.docs.kubernetes.io/references/kustomize/) | 5.8.3 (docs 5.8) | not version-pinned | Kustomize reference. |
 | [kustomization.yaml reference](https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/) | 5.8.3 (docs 5.8) | not version-pinned | kustomization.yaml reference. |
 | [Release kustomize/v5.8.3](https://github.com/kubernetes-sigs/kustomize/releases/tag/kustomize%2Fv5.8.3) | 5.8.3 | pinned to 5.8.3 | Release kustomize/v5.8.3. |
+| [Draft for Azure Kubernetes Service](https://learn.microsoft.com/en-us/azure/aks/draft) | n/a | not version-pinned | Microsoft's generator for AKS, which offers Helm, Kustomize or plain manifests. |
 
 ## OpenAPI and its generator
 

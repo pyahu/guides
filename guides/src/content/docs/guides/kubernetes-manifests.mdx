@@ -78,7 +78,8 @@ environment becomes a copy.
 
 ### Do this
 
-1. For your own service, use Kustomize. Generated projects come with a Kustomize base and two overlays.
+1. For your own service, use Kustomize. Generated projects come with a Kustomize base and two overlays, or with a
+   chart when you ask for `deploy=helm`.
 2. Pick one tool per service and write the choice down.
 3. Whatever you pick, review and validate the rendered YAML (`kustomize build` or `helm template`), not the
    templates.
@@ -88,6 +89,10 @@ environment becomes a copy.
 - Many teams install the same package with their own values or you publish it to others: use a Helm chart with
   a `values.schema.json`.
 - You need to patch a third party chart: keep it in Helm and change as little as you can around it.
+- Your platform installs every service with Helm, as many teams on AKS do and as Microsoft's Draft offers: generate
+  the project with `deploy=helm`. It gets `deploy/chart/` with a values file per environment, a
+  `values.schema.json` and `deploy/render.sh`, which lints and renders what an environment gets. The initializer
+  renders the chart and the overlays for every combination and compares them, so both give the same objects.
 
 <a id="man-overlays"></a>
 

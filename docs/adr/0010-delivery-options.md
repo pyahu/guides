@@ -1,6 +1,6 @@
 # 10. The generator delivers with Helm or Azure Pipelines when asked
 
-Date: 2026-12-11. Status: accepted. Owner: Pyahu (Terson Rigaud).
+Date: 2026-12-11, amended the same day (how tasks are pinned). Status: accepted. Owner: Pyahu (Terson Rigaud).
 
 ## Context
 
@@ -32,7 +32,8 @@ and the tokens stay the same.
   difference not listed with its reason.
 - **The Azure pipeline runs the steps of the GitHub workflow:** the same scripts and the same images pinned by
   digest, in a `ci` stage. It uses a built-in task only where a script cannot do the job (cache, artifacts, test
-  results, registry login), each pinned to its full version, since a task cannot be pinned to its content
+  results, registry login), by major version: a task cannot be pinned to its content, and a full version the
+  organization does not have fails the run, which nothing outside an organization can check
   (https://learn.microsoft.com/azure/devops/pipelines/process/tasks). A `publish` stage pushes the image the `ci`
   stage tested when the variables naming the registry and its service connection are set. What the pipeline cannot
   do the way the GitHub workflow does is listed in the CI pipelines guide.

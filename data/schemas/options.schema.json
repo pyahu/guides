@@ -111,6 +111,20 @@
         "pyahuCli": {
           "type": "boolean"
         },
+        "deploy": {
+          "description": "What renders the manifests (ADR 0010); kustomize when absent.",
+          "enum": [
+            "kustomize",
+            "helm"
+          ]
+        },
+        "ci": {
+          "description": "Where the project builds (ADR 0010); github when absent.",
+          "enum": [
+            "github",
+            "azure-devops"
+          ]
+        },
         "sample": {
           "type": "boolean"
         }

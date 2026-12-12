@@ -297,7 +297,20 @@ together and run the generator matrix. The Java fixture does not test these pins
 exceptions are tooling that Renovate updates: the generated workflow's action SHAs, the frontend's npm packages
 and lock files, its Node image (listed only, like a toolchain) and the mock identity provider of `compose.yml` and
 the smoke test. Tests keep the kustomize image on the baseline's kustomize version and each image pinned in
-several files the same in all of them. The matrix in `start.yml` generates all 16 combinations with gRPC, the
+several files the same in all of them. Helm, which a project with `deploy=helm` downloads and checks against its
+checksum, is pinned in `ProjectRecipe` and in `start.yml` until it joins the baseline (ADR 0010); a test keeps the two
+equal.
+
+Three tests guard the delivery options of ADR 0010. `DefaultsTest` holds, in `services/start/defaults.sha256`, the
+hash of every project generated without them, so a change meant for the options cannot reach a default project; run
+`./gradlew :start:regenerateDefaults` for a change meant for every project, such as a new baseline. The Agent Skill
+is left out of the hash, since it changes with any guide. `AzurePipelinesTest` keeps each step of a generated
+`azure-pipelines.yml` equal to its twin in the GitHub workflow, once the names each CI gives the same thing are
+swapped, and lists the steps that differ on purpose. The Start workflow's `helm-equivalence` job renders the chart and
+the overlays of the 24 combinations that change the manifests, for dev, prod and the local cluster, and
+`cmd/manifestdiff` fails on any difference `services/start/helm-equivalence.yaml` does not explain.
+`go run ./cmd/runworkflow -format azure -schema <file>` checks a generated pipeline against the schema Azure DevOps
+publishes and runs its `ci` stage the way an agent would. The matrix in `start.yml` generates all 16 combinations with gRPC, the
 default API, and the Pyahu CLI, three more with REST or both and two with Docker Compose through the API, and runs
 each generated workflow with `cmd/runworkflow`; its `local-stack` job runs `pyahu up`, `bootRun` and the frontend of
 one generated project, and its `monorepo` job generates a platform of three verticals and builds, scans and starts

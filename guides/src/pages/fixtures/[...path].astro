@@ -10,9 +10,11 @@ export function getStaticPaths() {
   return data.files.map((f) => ({ params: { path: f.path.replace(/^fixtures\//, "") }, props: f }));
 }
 const f = Astro.props as (typeof data.files)[number];
+const file = f.path.slice(`fixtures/${f.fixture}/`.length);
+const example = f.fixture === "monorepo" ? "monorepo" : "hexagonal service";
 const content = readFileSync(resolve(process.cwd(), "..", f.path), "utf8");
 ---
-<StarlightPage frontmatter={{ title: f.path, description: `A file from the ${f.fixture} example service.`, tableOfContents: false }}>
+<StarlightPage frontmatter={{ title: f.path, description: `Read ${file} from the Spring Boot ${example} example for baseline ${f.baseline}.`, tableOfContents: false }}>
   <p><a href={`https://github.com/pyahu/initializer/blob/main/${f.path}`}>View on GitHub</a></p>
   <pre class="fixture-file"><code>{content}</code></pre>
 </StarlightPage>

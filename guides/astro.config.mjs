@@ -122,6 +122,7 @@ export default defineConfig({
         starlightLlmsTxt({
           details: [
             `- [The guides](${site}/guides/): Pyahu's production practices for Spring Boot, Java and Next.js in six parts, one step per question.`,
+            `- [Question index](${site}/questions.md): find the exact step for a production problem and the Markdown source of its guide.`,
             `- [Agent Skill](https://github.com/pyahu/initializer/tree/main/skills): the same guides as plain Markdown, one file per guide, with the full checklist.`,
             `- [Reference docs](${site}/reference/docs/): official documentation for the exact versions of the baseline.`,
             `- [Why it exists](${site}/why/): the problem it solves, why guides come first and why versions are pinned.`,
@@ -145,7 +146,7 @@ export default defineConfig({
           // Coverage notes are part of the advice, including in the compact export.
           minify: { details: false, note: false },
           pageSeparator: "\n\n<!-- page -->\n\n",
-          customSelectors: { all: [".guide-feedback", ".dg-dialog", ".dg-hint", ".sl-anchor-link"] },
+          customSelectors: { all: [".guide-feedback", ".guide-tools", ".dg-dialog", ".dg-hint", ".sl-anchor-link"] },
           promote: ["guides", "guides/**", "reference/**"],
         }),
       ],

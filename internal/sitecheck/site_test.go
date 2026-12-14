@@ -19,7 +19,7 @@ func TestExportsRequireEveryGuide(t *testing.T) {
 		}},
 	}
 	const site = "https://example.test"
-	for _, missing := range []string{"", "llms-full.txt", "llms-small.txt"} {
+	for _, missing := range []string{"", "llms-full.txt", "llms-small.txt", "questions.md"} {
 		t.Run("missing="+missing, func(t *testing.T) {
 			dist := t.TempDir()
 			write := func(name, body string) {
@@ -28,7 +28,12 @@ func TestExportsRequireEveryGuide(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			write("llms.txt", site+"/guides/ "+site+"/reference/docs/ "+site+"/releases/ "+site+"/checklist.md "+site+"/guides/example.md")
+			write("llms.txt", site+"/guides/ "+site+"/reference/docs/ "+site+"/releases/ "+site+"/checklist.md "+site+"/guides/example.md "+site+"/questions.md")
+			question := "[Example](" + site + "/guides/example/#example-step)"
+			if missing == "questions.md" {
+				question = ""
+			}
+			write("questions.md", question)
 			for _, name := range []string{"llms-full.txt", "llms-small.txt"} {
 				body := ""
 				if name != missing {
@@ -41,7 +46,7 @@ func TestExportsRequireEveryGuide(t *testing.T) {
 				if len(errs) != 0 {
 					t.Fatalf("complete exports rejected: %v", errs)
 				}
-			} else if len(errs) != 1 || !strings.Contains(errs[0].Error(), missing+": no page segment") {
+			} else if len(errs) != 1 || !strings.Contains(errs[0].Error(), missing+":") {
 				t.Fatalf("expected the missing guide in %s, got %v", missing, errs)
 			}
 		})

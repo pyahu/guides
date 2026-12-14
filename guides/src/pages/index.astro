@@ -133,15 +133,15 @@ const roadmap = [
 ];
 ---
 
-<LandingLayout title="Pyahu Initializer" description="Guides for running Java services with Spring Boot in production and a generator for tested starter projects.">
+<LandingLayout title="Spring Boot production guides and generator | Pyahu Initializer" description="Build a Spring Boot service with PostgreSQL, secure its APIs and deploy it to Kubernetes. Follow the guides or generate a starter project.">
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-content">
         <p class="eyebrow"><span class="signal"></span>Java · Spring Boot · Kubernetes</p>
-        <h1>Production Java, explained. <span>Then generated.</span></h1>
-        <p class="hero-copy">Read the production guides for Spring Boot or generate a project that follows them. The generator is open source and the guides are free to adapt with attribution.</p>
+        <h1>Spring Boot in production. <span>Start with a working service.</span></h1>
+        <p class="hero-copy">Follow one service from the first build to Kubernetes. Learn how to test it, secure its APIs and trace requests. Or generate a project with the open source Initializer.</p>
         <div class="hero-actions">
-          <a class="button primary" href="/start-here/">Start here <Icon name="arrow" size={18} /></a>
+          <a class="button primary" href="/start-here/">Follow the example <Icon name="arrow" size={18} /></a>
           <a class="button quiet" href="https://start.pyahu.io/">Generate a project</a>
         </div>
       </div>
@@ -164,7 +164,7 @@ const roadmap = [
     <div class="section-heading">
       <p class="eyebrow">What it is</p>
       <h2 id="what-title">Two parts, one standard.</h2>
-      <p class="section-lead">The guides say how a production service should be built and why. The generator is the shortcut: it skips the wiring, not the understanding.</p>
+      <p class="section-lead">Working on an existing service? Pick a guide for the problem you have. Starting from scratch? Choose your project settings in the generator.</p>
     </div>
     <div class="part-grid">
       {parts.map((p) => (
@@ -251,9 +251,11 @@ const roadmap = [
     <div class="section-heading">
       <p class="eyebrow">Pyahu Community</p>
       <h2 id="community-title">From the laptop to the cluster.</h2>
-      <p class="section-lead">These guides cover the service. The Pyahu Community docs link the documentation of the other open source projects, from the developer's machine to the cluster, and an index of the problems each one solves, each linked to its answer.</p>
+      <p class="section-lead"><a href="https://toolchain.pyahu.io/docs/profiles/">Choose your development tools</a> with Toolchain.
+        <a href="https://cli.pyahu.io/docs/">Start local dependencies</a> with Pyahu CLI.
+        For a new cluster, <a href="https://ocf.pyahu.io/docs/">review an OCI Kubernetes plan</a> with Open Cluster Foundation.</p>
     </div>
-    <a class="text-link" href="https://pyahu.io/docs">Pyahu Community docs <Icon name="arrow" size={15} /></a>
+    <a class="text-link" href="https://pyahu.io/docs#problems">Find a solution by problem <Icon name="arrow" size={15} /></a>
   </section>
 
   <section class="section proof-section" id="roadmap" aria-labelledby="roadmap-title">
@@ -273,7 +275,7 @@ const roadmap = [
     <p class="eyebrow center">Start reading</p>
     <h2>Take one service to production.</h2>
     <div class="hero-actions center">
-      <a class="button primary" href="/start-here/">Start here <Icon name="arrow" size={18} /></a>
+      <a class="button primary" href="/start-here/">Follow the example <Icon name="arrow" size={18} /></a>
       <a class="button quiet" href="/guides/">All guides</a>
     </div>
   </section>

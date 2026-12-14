@@ -41,6 +41,7 @@ pre { overflow-x: auto; font-size: .82rem; line-height: 1.85; }
 .section { padding-block: 6rem; }
 .section + .section { border-top: 1px solid var(--line); }
 .section-heading { max-width: 760px; margin-bottom: 3rem; }
+.section-lead a { color: #c6ddfb; text-decoration: underline; text-underline-offset: .2em; }
 .section-lead { max-width: 660px; margin-top: 1.25rem; font-size: 1.08rem; }
 .eyebrow { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.25rem; color: var(--accent); font: .78rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .signal { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #51d6cc14; }

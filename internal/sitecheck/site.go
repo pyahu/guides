@@ -341,7 +341,21 @@ func checkExports(r *guidedata.Repo, dist, site string) []error {
 		return []error{fmt.Errorf("llms.txt: %v", err)}
 	}
 	base := strings.TrimSuffix(site, "/")
-	want := []string{"/guides/", "/reference/docs/", "/releases/", "/checklist.md"}
+	want := []string{"/guides/", "/reference/docs/", "/releases/", "/checklist.md", "/questions.md"}
+	questions, err := os.ReadFile(filepath.Join(dist, "questions.md"))
+	if err != nil {
+		add("questions.md: %v", err)
+	} else {
+		index := string(questions)
+		for _, g := range r.Guides {
+			for _, card := range g.Cards {
+				target := base + "/guides/" + g.Meta.ID + "/#" + card.ID
+				if strings.Count(index, "("+target+")") != 1 {
+					add("questions.md: expected one link to %s", target)
+				}
+			}
+		}
+	}
 	for _, g := range r.Guides {
 		want = append(want, "/guides/"+g.Meta.ID+".md")
 	}

@@ -7,6 +7,12 @@ interface Props {
 const { guide } = Astro.props;
 const g = (data.guides as any)[guide];
 if (!g) throw new Error(`GuideReferences: unknown guide ${guide}`);
+const next = {
+  "local-development": ["Set up local services with Pyahu CLI", "https://cli.pyahu.io/docs/"],
+  "build-quality": ["Choose a Java toolchain with mise", "https://toolchain.pyahu.io/docs/profiles/"],
+  "kubernetes-deployment": ["Plan an OCI cluster with Open Cluster Foundation", "https://ocf.pyahu.io/docs/"],
+  "kubernetes-manifests": ["Review the cluster architecture", "https://ocf.pyahu.io/docs/architecture/"],
+}[guide] ?? ["Generate a Spring Boot project", "https://start.pyahu.io/"];
 ---
 <details class="not-content guide-references">
   <summary>Official documentation</summary>
@@ -17,12 +23,18 @@ if (!g) throw new Error(`GuideReferences: unknown guide ${guide}`);
     ))}
   </ul>
 </details>
+<nav class="not-content guide-tools" aria-label="Guide resources">
+  <a href={next[1]}>{next[0]}</a>
+  <a href={`/guides/${guide}.md`} type="text/markdown">Read this guide in Markdown</a>
+</nav>
 <form id="feedback" class="not-content guide-feedback" aria-label="Guide feedback">
   <strong>Was this guide helpful?</strong>
   <button type="submit" formaction={`/feedback/${guide}/yes/`}>Yes</button>
   <button type="submit" formaction={`/feedback/${guide}/no/`}>No</button>
 </form>
 <style>
+  .guide-tools { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .guide-tools a { margin: 0; }
   .guide-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: 1.5rem; }
   .guide-feedback button {
     margin: 0; padding: .5rem 1.25rem; min-height: 44px; font: inherit; cursor: pointer;

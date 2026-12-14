@@ -1,21 +1,35 @@
-# Reading guide feedback
+# Guide analytics
 
-In Cloudflare Web Analytics, select `initializer.pyahu.io` and a week of complete days.
-Group **page views** by path. Count articles under `/guides/<guide>/` separately from
-the directory at `/guides/`. Exclude `/feedback/` when comparing site traffic with
-weeks before the question was added.
+The static sites share `public/signals-v1.js`. They send a page category and an
+event name to `/_events` on the Initializer site. The Worker derives the site
+from the origin and accepts only known events, guide slugs and the categories
+`home` and `docs`. Each data point in `pyahu_product` contains the site, page
+and event in that order. There is no public read endpoint.
 
-The form after each guide opens a static thank-you page. For the testing guide,
-compare `/feedback/testing/yes/` with `/feedback/testing/no/`. Use page views,
-since the reader normally entered the site on another page. Report both counts.
-The positive share is yes divided by yes plus no. With no responses, leave it undefined.
-Check the optional emails for the step that helped or caused trouble.
+The script respects Do Not Track and Global Privacy Control. It uses no cookies
+or browser storage and sends no referrer, URL parameters, form values or copied
+text. Other sites pin the script by its SHA-384 digest. Publish incompatible
+changes at a new path and update consuming sites after verifying that asset.
 
-These are signals from readers who chose to answer. A reload or direct visit can add
-a view. A blocked beacon can hide one. Check sampling before comparing small counts.
-The form sends no free text or identifier. Email opens the reader's mail client
-and requires a separate send action.
+## Interpreting the counts
 
-After publishing, check for the Cloudflare beacon on a thank-you page using an
-HTML request without executing scripts. Keep these pages out of the sitemap,
-the search index and guide exports.
+One visible document contributes at most one of each action. Reloading starts
+another view. A reader who follows a deep link straight to the checklist has
+not necessarily read the whole guide. The progress events measure how much of
+the article entered the viewport. They cannot establish that someone understood
+it. A copied command does not prove installation.
+
+Count the first Yes or No submission per view. Give both counts alongside the
+positive share and leave the share undefined when there are no answers.
+The email link opens a mail client and requires a separate send action.
+
+The static thank-you pages still work without JavaScript. For older data,
+Cloudflare Web Analytics page views under `/feedback/<guide>/yes/` and
+`/feedback/<guide>/no/` are a rough historical proxy. Never add those views to
+the new response counts. Exclude these pages from search and guide exports.
+
+Run `npm test` for the event contract. After building, `npx wrangler dev --local`
+serves both assets and the collector. Use a request with the allowed Origin
+and a plain text body of `probe:check` to test ingestion separately from reader
+activity. The public endpoint accepts browser signals, so treat counts as
+estimates. Anyone can reproduce a request and blockers may suppress it.

@@ -37,6 +37,7 @@ export default defineConfig({
       description: "Production practices for Java services with Spring Boot and a generator for tested starter projects.",
       // The site's card when a page is shared; Starlight already sets twitter:card to summary_large_image.
       head: [
+        { tag: "script", attrs: { src: "/signals-v1.js", defer: true } },
         { tag: "meta", attrs: { property: "og:image", content: `${site}/og.png` } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },

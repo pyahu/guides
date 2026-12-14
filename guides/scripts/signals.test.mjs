@@ -35,7 +35,7 @@ test("deep links, repeated scrolls and a hidden tab do not inflate coverage", ()
   document.visibilityState = "visible";
   for (let y = 0; y < 10000; y += 500) scroll(y);
   scroll(9200);
-  assert.deepEqual(calls.map(c => c.options.body), ["testing:page_view", "testing:guide_read_75", "testing:guide_completed"]);
+  assert.deepEqual(calls.map(c => c.url.split("/").pop()), ["page_view", "guide_read_75", "guide_completed"]);
 });
 
 test("feedback and outbound actions are counted once and strip query strings", () => {
@@ -44,9 +44,10 @@ test("feedback and outbound actions are counted once and strip query strings", (
     handlers.submit({ isTrusted: true, submitter: { formAction: "/feedback/testing/" + answer + "/" } });
     handlers.click({ isTrusted: true, button: 0, target: { closest: () => new URL("https://start.pyahu.io/?private") } });
   }
-  assert.deepEqual(calls.map(c => c.options.body), ["testing:page_view", "testing:guide_unhelpful", "testing:generator_clicked"]);
+  assert.deepEqual(calls.map(c => c.url.split("/").pop()), ["page_view", "guide_unhelpful", "generator_clicked"]);
   for (const { url, options } of calls) {
-    assert.equal(url, "https://initializer.pyahu.io/_events");
+    assert.match(url, /^https:\/\/initializer\.pyahu\.io\/events\/v1\/initializer\/testing\/[a-z_]+$/);
+    assert.equal(options.body, undefined);
     assert.equal(options.credentials, "omit");
     assert.equal(options.referrerPolicy, "no-referrer");
   }

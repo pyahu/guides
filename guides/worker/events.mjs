@@ -24,22 +24,25 @@ function valid(site, page, event) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/_events") return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/events/v1/")) return env.ASSETS.fetch(request);
     if (request.method !== "POST") return new Response(null, { status: 405 });
     const origin = request.headers.get("Origin");
     const site = sites.get(origin);
-    if (!site || url.search) return new Response(null, { status: 403 });
+    const fields = url.pathname.slice("/events/v1/".length).split("/");
+    const [source, page, event] = fields;
+    if (!site || source !== site || url.search) return new Response(null, { status: 403 });
     const headers = { "Access-Control-Allow-Origin": origin, "Cache-Control": "no-store", Vary: "Origin" };
-    const length = Number(request.headers.get("Content-Length"));
-    if (!length || length > 96 || !request.headers.get("Content-Type")?.startsWith("text/plain")) {
+    if (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1") {
+      return new Response(null, { status: 403, headers });
+    }
+    if (fields.length !== 3 || !valid(site, page, event)) {
       return new Response(null, { status: 400, headers });
     }
-    const fields = (await request.text()).split(":");
-    const [page, event] = fields;
-    if (fields.length !== 2 || !valid(site, page, event)) return new Response(null, { status: 400, headers });
-    if (request.headers.get("DNT") !== "1" && request.headers.get("Sec-GPC") !== "1") {
-      env.EVENTS.writeDataPoint({ indexes: [site], blobs: [site, page, event] });
+    // A bodyless POST can still have an empty stream on the edge.
+    if (request.body && !(await request.body.getReader().read()).done) {
+      return new Response(null, { status: 400, headers });
     }
+    // Only validated POSTs return 204. The private report filters edge counts by method, path and status.
     return new Response(null, { status: 204, headers });
   },
 };

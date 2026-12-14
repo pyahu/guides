@@ -1,7 +1,10 @@
 (() => {
   const { hostname, pathname } = location;
-  if (!["pyahu.io", "initializer.pyahu.io", "cli.pyahu.io", "toolchain.pyahu.io", "ocf.pyahu.io"].includes(hostname)
-      || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || window.pyahuSignals) return;
+  const source = {
+    "pyahu.io": "home", "initializer.pyahu.io": "initializer", "cli.pyahu.io": "cli",
+    "toolchain.pyahu.io": "toolchain", "ocf.pyahu.io": "ocf",
+  }[hostname];
+  if (!source || navigator.doNotTrack === "1" || navigator.globalPrivacyControl || window.pyahuSignals) return;
   window.pyahuSignals = true;
 
   if (pathname.startsWith("/feedback/") || pathname.startsWith("/fixtures/")) return;
@@ -13,8 +16,8 @@
   function record(event) {
     if (sent.has(event)) return;
     sent.add(event);
-    fetch("https://initializer.pyahu.io/_events", {
-      method: "POST", body: page + ":" + event, credentials: "omit",
+    fetch(`https://initializer.pyahu.io/events/v1/${source}/${page}/${event}`, {
+      method: "POST", credentials: "omit",
       referrerPolicy: "no-referrer", keepalive: true,
     }).catch(() => {});
   }

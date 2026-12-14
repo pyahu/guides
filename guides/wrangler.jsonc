@@ -6,10 +6,9 @@
     { "pattern": "initializer.pyahu.io", "custom_domain": true }
   ],
   "main": "./worker/events.mjs",
-  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "pyahu_product" }],
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/_events"],
+    "run_worker_first": ["/events/v1/*"],
     "directory": "./dist",
     "not_found_handling": "404-page"
   }

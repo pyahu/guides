@@ -1,10 +1,11 @@
 # Guide analytics
 
 The static sites share `public/signals-v1.js`. They send a page category and an
-event name to `/_events` on the Initializer site. The Worker derives the site
-from the origin and accepts only known events, guide slugs and the categories
-`home` and `docs`. Each data point in `pyahu_product` contains the site, page
-and event in that order. There is no public read endpoint.
+event name in the path of a bodyless POST to `/events/v1/<site>/<page>/<event>`
+on the Initializer site. The Worker checks the site against the origin, the page
+against known guide slugs or categories and the action against the allowed set.
+Only validated requests return 204. Use the private Cloudflare zone analytics
+for these paths, method POST and response 204. There is no public read endpoint.
 
 The script respects Do Not Track and Global Privacy Control. It uses no cookies
 or browser storage and sends no referrer, URL parameters, form values or copied
@@ -30,6 +31,6 @@ the new response counts. Exclude these pages from search and guide exports.
 
 Run `npm test` for the event contract. After building, `npx wrangler dev --local`
 serves both assets and the collector. Use a request with the allowed Origin
-and a plain text body of `probe:check` to test ingestion separately from reader
+and path `/events/v1/initializer/probe/check` to test ingestion separately from reader
 activity. The public endpoint accepts browser signals, so treat counts as
 estimates. Anyone can reproduce a request and blockers may suppress it.

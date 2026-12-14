@@ -1,3 +1,4 @@
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import starlightLlmsTxt from "starlight-llms-txt";
@@ -30,6 +31,7 @@ const withDrafts = (groups) => groups.map((g) => (g.items ? { ...g, items: g.ite
 export default defineConfig({
   site,
   integrations: [
+    sitemap({ filter: url => !new URL(url).pathname.startsWith("/feedback/") }),
     starlight({
       title: "Pyahu Initializer",
       description: "Production practices for Java services with Spring Boot and a generator for tested starter projects.",
@@ -143,7 +145,7 @@ export default defineConfig({
           // Coverage notes are part of the advice, including in the compact export.
           minify: { details: false, note: false },
           pageSeparator: "\n\n<!-- page -->\n\n",
-          customSelectors: { all: [".dg-dialog", ".dg-hint", ".sl-anchor-link"] },
+          customSelectors: { all: [".guide-feedback", ".dg-dialog", ".dg-hint", ".sl-anchor-link"] },
           promote: ["guides", "guides/**", "reference/**"],
         }),
       ],

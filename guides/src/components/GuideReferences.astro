@@ -17,3 +17,16 @@ if (!g) throw new Error(`GuideReferences: unknown guide ${guide}`);
     ))}
   </ul>
 </details>
+<form id="feedback" class="not-content guide-feedback" aria-label="Guide feedback">
+  <strong>Was this guide helpful?</strong>
+  <button type="submit" formaction={`/feedback/${guide}/yes/`}>Yes</button>
+  <button type="submit" formaction={`/feedback/${guide}/no/`}>No</button>
+</form>
+<style>
+  .guide-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-block: 1.5rem; }
+  .guide-feedback button {
+    margin: 0; padding: .5rem 1.25rem; min-height: 44px; font: inherit; cursor: pointer;
+    background: transparent; color: var(--sl-color-accent); border: 1px solid currentColor; border-radius: .5rem;
+  }
+  .guide-feedback button:hover { background: var(--sl-color-accent-low); }
+</style>

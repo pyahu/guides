@@ -1,0 +1,39 @@
+---
+import data from "../../../generated/guides.json";
+import "@fontsource-variable/space-grotesk";
+
+export function getStaticPaths() {
+  return Object.values(data.guides).flatMap(({ id, title }) =>
+    ["yes", "no"].map(answer => ({ params: { guide: id, answer }, props: { title } }))
+  );
+}
+
+const { guide, answer } = Astro.params;
+const { title } = Astro.props;
+const subject = encodeURIComponent(`Guide feedback: ${title}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Guide feedback | Pyahu Initializer</title>
+  </head>
+  <body>
+    <main>
+      <img src="/assets/mark.svg" width="48" height="48" alt="Pyahu" />
+      <h1>Thanks for your feedback.</h1>
+      <p>{answer === "yes" ? "Which step helped you most?" : "Where did you get stuck?"}
+        <a href={`mailto:hello@pyahu.io?subject=${subject}`}>Tell us by email</a> (optional).</p>
+      <p><a href={`/guides/${guide}/#feedback`}>Back to {title}</a></p>
+      <a href="/guides/">Browse all guides</a>
+    </main>
+  </body>
+</html>
+<style>
+  body { margin: 0; background: #070b16; color: #f8fafc; font: 1.125rem/1.6 "Space Grotesk Variable", sans-serif; }
+  main { max-width: 38rem; margin: 12vh auto; padding: 1.5rem; }
+  h1 { line-height: 1.15; }
+  a { color: #a5b4fc; text-underline-offset: .2em; }
+</style>

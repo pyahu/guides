@@ -3,22 +3,29 @@ import assert from "node:assert/strict";
 import worker from "../worker/events.mjs";
 
 const origin = "https://initializer.pyahu.io";
-function post(path, headers = {}, body) {
+function post(path, headers = {}, body, writeDataPoint = assert.fail) {
   const request = new Request(origin + "/events/v1/" + path, {
     method: "POST", body, headers: { Origin: origin, ...headers },
   });
-  return worker.fetch(request, {});
+  return worker.fetch(request, { EVENTS: { writeDataPoint } });
 }
 
 test("only fixed dimensions get a countable 204", async () => {
-  const result = await post("initializer/testing/guide_helpful");
+  const points = [];
+  const save = point => points.push(point);
+  const result = await post("initializer/testing/guide_helpful", {}, undefined, save);
   assert.equal(result.status, 204);
-  const empty = await post("initializer/home/page_view", {}, new Uint8Array());
+  const empty = await post("initializer/home/page_view", {}, new Uint8Array(), save);
   assert.equal(empty.status, 204);
   const cli = "https://cli.pyahu.io";
-  const install = await post("cli/home/install_command_copied", { Origin: cli });
+  const install = await post("cli/home/install_command_copied", { Origin: cli }, undefined, save);
   assert.equal(install.headers.get("Access-Control-Allow-Origin"), cli);
   assert.equal(install.status, 204);
+  assert.deepEqual(points, [
+    { indexes: ["initializer"], blobs: ["initializer", "testing", "guide_helpful"] },
+    { indexes: ["initializer"], blobs: ["initializer", "home", "page_view"] },
+    { indexes: ["cli"], blobs: ["cli", "home", "install_command_copied"] },
+  ]);
 });
 
 test("reject arbitrary input and respect privacy preferences", async () => {

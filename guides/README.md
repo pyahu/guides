@@ -4,8 +4,10 @@ The static sites share `public/signals-v1.js`. They send a page category and an
 event name in the path of a bodyless POST to `/events/v1/<site>/<page>/<event>`
 on the Initializer site. The Worker checks the site against the origin, the page
 against known guide slugs or categories and the action against the allowed set.
-Only validated requests return 204. Use the private Cloudflare zone analytics
-for these paths, method POST and response 204. There is no public read endpoint.
+Only validated requests write a point to the private Analytics Engine dataset
+`pyahu_product` and return 204. The index is the site. The three blobs are
+site, page and action in that order. Sum `_sample_interval` by these fields,
+excluding the probe. There is no public read endpoint.
 
 The script respects Do Not Track and Global Privacy Control. It uses no cookies
 or browser storage and sends no referrer, URL parameters, form values or copied

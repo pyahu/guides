@@ -42,7 +42,7 @@ export default {
     if (request.body && !(await request.body.getReader().read()).done) {
       return new Response(null, { status: 400, headers });
     }
-    // Only validated POSTs return 204. The private report filters edge counts by method, path and status.
+    env.EVENTS.writeDataPoint({ indexes: [site], blobs: [site, page, event] });
     return new Response(null, { status: 204, headers });
   },
 };

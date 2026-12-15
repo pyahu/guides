@@ -1,50 +1,9 @@
-/* Override semantic tokens here to customize the starter. */
+/* Override semantic tokens here. Fonts are served by this app. */
+html[data-py-theme] {
+  --py-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+}
+
 body {
   margin: 0;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
   font: 400 1rem/1.55 var(--py-sans);
 }
-main {
-  width: min(36rem, 100% - 2rem);
-  min-width: 0;
-  padding-block: clamp(2rem, 8vh, 6rem);
-  overflow-wrap: anywhere;
-}
-.identity, .heading, .action {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--py-space-3);
-}
-.identity {
-  color: var(--py-muted);
-  font-weight: 500;
-  font-size: .9rem;
-}
-.identity svg { color: var(--py-highlight); }
-.identity span { color: var(--py-outline); }
-h1 {
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
-  letter-spacing: -.05em;
-  line-height: 1.1;
-  margin: 1rem 0 2rem;
-}
-h2 { font-size: 1.15rem; letter-spacing: -.025em; margin: 0; }
-.heading { justify-content: space-between; }
-dl { margin-block: 1.5rem; }
-dl > div {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem;
-  padding-block: .9rem;
-  border-block-start: 1px solid var(--py-line);
-}
-dl > div:last-child { border-block-end: 1px solid var(--py-line); }
-dt, p { color: var(--py-muted); }
-dd { margin: 0; font: 500 .9rem/1.55 var(--py-mono); }
-p { margin: 1.25rem 0; }
-.action { justify-content: flex-end; }
-.action svg { flex: none; }

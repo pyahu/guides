@@ -11,7 +11,9 @@ releases:
       A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root
       `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running
       the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System
-      and follows the system theme. Its styles ship with the project and need no package registry credentials.
+      and follows the system theme. The styles and fonts ship with the project and need no private registry.
+      The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the
+      home page and includes lint, type, unit, formatting and browser checks.
     actions:
       - id: frontend-agents
         kind: optional

@@ -386,7 +386,9 @@ public final class ProjectRecipe {
             String path = placed.replace("_package_", packagePath);
             if (path.equals("gitignore") || path.equals("gitattributes")) {
                 path = "." + path;
-            } else if (path.endsWith("/gitignore") || path.endsWith("/dockerignore")) {
+            } else if (path.endsWith("/gitignore")
+                    || path.endsWith("/dockerignore")
+                    || path.endsWith("/prettierignore")) {
                 int slash = path.lastIndexOf('/');
                 path = path.substring(0, slash + 1) + "." + path.substring(slash + 1);
             }

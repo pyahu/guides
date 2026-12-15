@@ -188,8 +188,21 @@ class GenerationTest {
                     .doesNotContain("@import", "url(");
             assertThat(files.get("frontends/web/src/app/layout.tsx"))
                     .contains("import './pyahu.css'", "import './globals.css'", "data-py-theme=\"auto\"");
+            assertThat(files.get("frontends/web/src/app/layout.tsx"))
+                    .contains("@fontsource-variable/space-grotesk")
+                    .doesNotContain("<main");
+            assertThat(files.get("frontends/web/src/app/error.tsx")).contains("retry");
+            assertThat(files.get("frontends/web/src/app/retry.tsx"))
+                    .contains("useTransition", "Check again", "Try again");
+            assertThat(files.get("frontends/web/src/api/ping.ts"))
+                    .contains("unauthorized", "forbidden", "timeout", "invalid");
+            assertThat(files.get("frontends/web/package.json"))
+                    .contains("npm run typecheck", "vitest", "playwright")
+                    .doesNotContain("@pyahu/", "@tanstack/react-query");
+            assertThat(files.containsKey("frontends/web/tests/session.test.ts"))
+                    .isEqualTo(options.get("auth").equals("oidc"));
             String page = files.get("frontends/web/src/app/page.tsx");
-            assertThat(page).contains("Service connection", "Check again", "Try again", "data.message");
+            assertThat(page).contains("Service connection", "data.message");
             assertThat(page.contains("Sign in")).isEqualTo(options.get("auth").equals("oidc"));
             assertThat(page.contains("Pings in PostgreSQL"))
                     .isEqualTo(options.get("database").equals("postgres"));

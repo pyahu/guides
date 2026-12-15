@@ -13,7 +13,7 @@ const tracing: Interceptor = (next) => (request) => {
 
 // One transport for the process, from the server only: it keeps one HTTP/2 connection to the service, by its cluster
 // name. A call ends at the timeout, and the service sees it as the call's deadline (steps 3 and 4).
-const ping = createClient(
+export const pingClient = createClient(
   PingService,
   createGrpcTransport({
     baseUrl: process.env.API_GRPC_URL ?? 'http://localhost:9090',
@@ -21,11 +21,3 @@ const ping = createClient(
     interceptors: [tracing],
   }),
 );
-
-// The service's answer, or undefined when it is unavailable.[[#oidc]] The user's token goes with each call, never in the
-// transport, which every user shares (step 3).[[/oidc]]
-export async function getPong([[#oidc]]accessToken: string[[/oidc]]) {
-  return ping
-    .ping({}[[#oidc]], { headers: { authorization: `Bearer ${accessToken}` } }[[/oidc]])
-    .catch(() => undefined);
-}

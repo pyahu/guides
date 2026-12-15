@@ -124,6 +124,16 @@ compiling instead of failing at run time. `openapi-typescript` turns OpenAPI 3.0
 3. Run the generator in CI with `--check` added, which fails when `schema.d.ts` no longer matches the contract.
 4. Call the service by its cluster name from the server. The browser never needs the service's address.
 
+**How should a Next.js page handle API failures?**
+
+In the starter, `src/api/ping.ts` returns a typed result. A 401 asks the user to sign in again when OIDC is
+enabled. A 403 means the account needs permission. A 503 or a two-second timeout offers a retry. The REST
+client also checks the fields it displays. TypeScript cannot tell whether a live server sent valid JSON.
+
+Render the first result on the server. Keep the retry button in a native form so it works without JavaScript.
+With JavaScript, the button shows progress while `router.refresh()` requests a new result. Let unexpected
+exceptions reach `src/app/error.tsx`. Keep raw service errors, tokens and internal URLs out of the page.
+
 ### When this is not for you
 
 - Public, cacheable reads that many sites use: a browser call to a public API can be fine, without a token.
@@ -232,6 +242,22 @@ leaves the others serving the old copy.
 5. If they must share it, mark those reads with `'use cache: remote'` and give `cacheHandlers.remote` in
    `next.config.ts` an implementation backed by shared storage, which also spreads tag invalidation to every
    pod. The older `cacheHandler` option serves a different cache API and does not share these entries.
+
+**When should I add TanStack Query to Next.js?**
+
+For the first page load, read the service in a Server Component. Keep shareable filters and page numbers in
+the URL. A table with sortable columns can use TanStack Table independently of how you fetch the rows.
+Consider TanStack Virtual if rendering a long list is the bottleneck.
+
+Add TanStack Query when a browser widget needs its own refresh cycle, for example a queue that updates
+while the user edits a form. Install `@tanstack/react-query` in the app and put a `QueryClientProvider`
+around that widget. Create the client once per mounted provider. Read a same-origin Route Handler that
+checks the session and returns just the count. Pass the query's abort signal to `fetch`.
+
+Include every input in the query key, for example `['queue', workspaceId, filter]`. Separate accounts and
+clear private data on sign-out. Set a freshness window, keep the last good count visible after a failed
+refresh and show a retry action. Let one layer own the count so the page cannot show two different totals.
+Use a read-only endpoint. The sample Ping increments a counter when PostgreSQL is enabled.
 
 ### When this is not for you
 
@@ -368,6 +394,17 @@ frontend calls it over gRPC instead: it has `src/gen` from the `.proto` files, a
 - `server-only` modules for the API client and the session (steps 2 and 3).
 - `instrumentation.ts` with `propagateContextUrls` for the service (step 8).
 - `next.config.ts` with `output: 'standalone'`, `poweredByHeader: false` and `headers()` (steps 6 and 7).
+
+**How do I customize and test the starter?**
+
+The Pyahu Design System tokens and components used by the sample ship in `src/app/pyahu.css`. Override
+semantic tokens in `globals.css`, keep screen layout in `page.module.css` and set `data-py-theme` to
+`auto`, `light` or `dark` in the root layout. The app serves its own fonts.
+
+From `frontends/web`, run `npm ci` and `npm run verify` for ESLint, TypeScript, Vitest and Prettier.
+Install Chromium once with `npx playwright install chromium`. Run `npm run test:e2e` to build the standalone
+app and check the first action with and without JavaScript. For a local production run, use
+`npm run build` followed by `npm start`.
 
 ### In the image
 

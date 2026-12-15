@@ -4129,7 +4129,7 @@
           "version": "",
           "docVersion": "",
           "pinned": false,
-          "purpose": "Expected errors returned as values from Server Actions; uncaught ones go to the error page.",
+          "purpose": "Expected failures as values and route boundaries for unexpected errors.",
           "later": true
         },
         {
@@ -8373,6 +8373,26 @@
           "pinned": false,
           "purpose": "The generated frontend login integration.",
           "later": false
+        },
+        {
+          "id": "frontend-nextjs-error-handling",
+          "title": "Next.js: error handling",
+          "url": "https://nextjs.org/docs/app/getting-started/error-handling",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Expected failures as values and route boundaries for unexpected errors.",
+          "later": true
+        },
+        {
+          "id": "frontend-tanstack-query-ssr",
+          "title": "TanStack Query with React Server Components",
+          "url": "https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "When to add client queries and how to keep a single owner for each result.",
+          "later": true
         }
       ]
     },

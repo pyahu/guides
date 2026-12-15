@@ -113,7 +113,7 @@ rules:
     why: The generator page's own, with its commands and without the skill folder, which this repository keeps in skills/.
   - path: frontends/web/package.json
     mode: adapted
-    why: Points at start.yaml, names the Node major for builds that read engines and adds the site's fonts, Shiki for the code and Playwright.
+    why: Points at start.yaml, names the Node major for builds that read engines and uses Shiki to highlight project previews.
   - path: frontends/web/package-lock.json
     mode: adapted
     why: Written by npm from that package.json.
@@ -129,6 +129,48 @@ rules:
   - path: frontends/web/src/app/layout.tsx
     mode: adapted
     why: The Initializer's header, in the identity of the guides site.
+  - path: frontends/web/.prettierignore
+    mode: omitted
+    why: Formatting exclusions for generated clients and vendored design system CSS.
+  - path: frontends/web/eslint.config.mjs
+    mode: omitted
+    why: Lint rules for generated applications.
+  - path: frontends/web/prettier.config.mjs
+    mode: omitted
+    why: Formatting for generated applications.
+  - path: frontends/web/scripts/start.mjs
+    mode: omitted
+    why: Local standalone launcher for generated applications.
+  - path: frontends/web/src/app/shell.tsx
+    mode: omitted
+    why: The sample identity and content area.
+  - path: frontends/web/src/app/page.module.css
+    mode: omitted
+    why: Local styles for the connection page.
+  - path: frontends/web/src/app/retry.tsx
+    mode: omitted
+    why: Connection progress for the sample.
+  - path: frontends/web/src/app/error.tsx
+    mode: omitted
+    why: Retry a failed render of the sample.
+  - path: frontends/web/src/api/ping.ts
+    mode: omitted
+    why: The sample calls Ping instead of the generator.
+  - path: frontends/web/src/api/result.ts
+    mode: omitted
+    why: Connection states for the sample.
+  - path: frontends/web/tests/error.test.tsx
+    mode: omitted
+    why: Tests the sample error boundary.
+  - path: frontends/web/tests/ping.test.ts
+    mode: omitted
+    why: Tests the sample service call.
+  - path: frontends/web/e2e/home.spec.ts
+    mode: omitted
+    why: Browser checks for the sample.
+  - path: frontends/web/playwright.config.ts
+    mode: adapted
+    why: The generator runs browser tests against its own service.
   - path: frontends/web/src/app/page.tsx
     mode: adapted
     why: The form, the files it gives and the download instead of the sample page.

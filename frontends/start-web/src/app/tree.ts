@@ -18,7 +18,7 @@ export function tree(paths: string[]): Folder {
       }
       folder = next;
     });
-    folder.children.push({ kind: 'file', path, name: parts[parts.length - 1] });
+    folder.children.push({ kind: 'file', path, name: parts.at(-1) ?? path });
   }
   return { ...root, children: arrange(root.children) };
 }
@@ -32,7 +32,7 @@ function arrange(nodes: Node[]): Node[] {
 function compact(folder: Folder): Folder {
   let current = folder;
   let name = folder.name;
-  while (current.children.length === 1 && current.children[0].kind === 'folder') {
+  while (current.children.length === 1 && current.children[0]?.kind === 'folder') {
     current = current.children[0];
     name = `${name}/${current.name}`;
   }

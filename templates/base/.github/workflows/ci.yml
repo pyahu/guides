@@ -221,7 +221,7 @@ jobs:
 [[/grpc]]
         run: >-
           docker run --rm -v "$PWD:/w" -w /w/frontends/web "$NODE_IMAGE"
-          sh -c 'npm ci --no-audit --no-fund && npm audit --audit-level=high && npm run [[^grpc]]api:check[[/grpc]][[#grpc]]proto:check[[/grpc]]'
+          sh -c 'npm ci --no-audit --no-fund && npm audit --audit-level=high && npm run [[^grpc]]api:check[[/grpc]][[#grpc]]proto:check[[/grpc]] && npm run verify'
 [[/nextjs]]
       - name: Image
         run: |

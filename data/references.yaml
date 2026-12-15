@@ -3881,8 +3881,20 @@ entries:
     area: "frontend"
     url: "https://nextjs.org/docs/app/getting-started/error-handling"
     pinned: false
-    purpose: "Expected errors returned as values from Server Actions; uncaught ones go to the error page."
-    guides: [ "grpc-frontend" ]
+    purpose: "Expected failures as values and route boundaries for unexpected errors."
+    guides: [ "grpc-frontend", "nextjs" ]
+    baselines: []
+  - id: frontend-tanstack-query-ssr
+    title: "TanStack Query with React Server Components"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "frontend"
+    url: "https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr"
+    pinned: false
+    purpose: "When to add client queries and how to keep a single owner for each result."
+    guides: [ "nextjs" ]
     baselines: []
   - id: frontend-nextjs-route-handlers
     title: "Next.js: route.js"

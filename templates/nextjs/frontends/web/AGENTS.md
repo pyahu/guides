@@ -6,7 +6,10 @@ Read the root `AGENTS.md` first: its rules hold here too. This frontend follows 
 project's baseline: read the step behind a change before you make it.
 
 The starter includes Pyahu Design System styles in `src/app/pyahu.css`. Keep application styles and token overrides
-in `src/app/globals.css`. Set `data-py-theme` on the root layout to `auto`, `light` or `dark`.
+in `src/app/globals.css` and scope page styles with CSS Modules. Set `data-py-theme` on the root layout to `auto`, `light` or `dark`.
+
+Run `npm run verify` before committing. For browser tests, run `npx playwright install chromium` once,
+then `npm run test:e2e`.
 
 `next dev` keeps the block below in sync with the installed Next.js. Leave it in place and commit it when it changes.
 

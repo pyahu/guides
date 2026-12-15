@@ -235,6 +235,10 @@ Next.js hides the message of errors thrown in Server Components in production an
 For Server Actions, its docs say to return expected errors as values instead of throwing them, and to read them
 with `useActionState`.
 
+For a read, the starter maps `Unauthenticated`, `PermissionDenied` and `DeadlineExceeded` in
+`src/api/ping.ts` to the [same page states as REST](/guides/nextjs/#next-typed-client). The transport owns
+the deadline. The page decides whether to offer sign-in or a retry.
+
 ### Do this
 
 1. Generate the `google.rpc` error types once, from Buf's `googleapis` module, so `findDetails` can read them.

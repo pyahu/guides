@@ -112,7 +112,10 @@ export function Starter({
     .sort((a, b) => Number(b.id === 'layout') - Number(a.id === 'layout'));
   const byId = (id: string) => fields.find((f) => f.id === id);
   const derivedPackage = `${values.group || 'com.example'}.${(values.name || 'demo').replaceAll('-', '')}`;
-  const differs = fields.filter((f) => f.id in request && values[f.id] && values[f.id] !== (f.defaultValue ?? ''));
+  const differs = fields.flatMap(({ id, defaultValue }) => {
+    const value = values[id];
+    return id in request && value && value !== defaultValue ? [{ id, value }] : [];
+  });
   const rows = parseVerticals(values.verticals ?? '');
 
   // Every change asks for the files again once typing settles; an older answer that arrives late is dropped.
@@ -120,7 +123,7 @@ export function Starter({
     if (!touched.current) {
       return;
     }
-    const query = new URLSearchParams(differs.map((f) => [f.id, values[f.id]]));
+    const query = new URLSearchParams(differs.map((f) => [f.id, f.value]));
     window.history.replaceState(null, '', query.size ? `?${query}` : window.location.pathname);
     const ask = ++asked.current;
     setUpdating(true);
@@ -217,7 +220,7 @@ export function Starter({
   // The same request from a terminal, with only the values that differ from the defaults.
   const command = [
     'curl https://start.pyahu.io/starter.zip',
-    ...differs.map((f) => `-d ${f.id}=${quote(values[f.id])}`),
+    ...differs.map((f) => `-d ${f.id}=${quote(f.value)}`),
     `-o ${values.name || 'demo'}.zip`,
   ].join(' ');
 

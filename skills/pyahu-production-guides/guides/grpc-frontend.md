@@ -206,6 +206,10 @@ Next.js hides the message of errors thrown in Server Components in production an
 For Server Actions, its docs say to return expected errors as values instead of throwing them, and to read them
 with `useActionState`.
 
+For a read, the starter maps `Unauthenticated`, `PermissionDenied` and `DeadlineExceeded` in
+`src/api/ping.ts` to the [same page states as REST](https://initializer.pyahu.io/guides/nextjs/#next-typed-client). The transport owns
+the deadline. The page decides whether to offer sign-in or a retry.
+
 ### Do this
 
 1. Generate the `google.rpc` error types once, from Buf's `googleapis` module, so `findDetails` can read them.
@@ -416,7 +420,7 @@ one.
 - [Sam Newman: backends for frontends](https://samnewman.io/patterns/architectural/bff/) (not in the baseline yet): The original description of the backend for frontend pattern.
 - [Next.js: backend for frontend](https://nextjs.org/docs/app/guides/backend-for-frontend) (not in the baseline yet): How Next.js serves as a backend for frontend: Server Components read, Server Actions write.
 - [Next.js: data security](https://nextjs.org/docs/app/guides/data-security) (not in the baseline yet): The server-only data access layer that checks the session and returns plain data.
-- [Next.js: error handling](https://nextjs.org/docs/app/getting-started/error-handling) (not in the baseline yet): Expected errors returned as values from Server Actions; uncaught ones go to the error page.
+- [Next.js: error handling](https://nextjs.org/docs/app/getting-started/error-handling) (not in the baseline yet): Expected failures as values and route boundaries for unexpected errors.
 - [Next.js: route.js](https://nextjs.org/docs/app/api-reference/file-conventions/route) (not in the baseline yet): Route Handlers, including streaming responses.
 - [Next.js: self-hosting](https://nextjs.org/docs/app/guides/self-hosting) (not in the baseline yet): Streaming behind a proxy and the X-Accel-Buffering header.
 - [Next.js: route segment config](https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config) (not in the baseline yet): The runtime option and its Node.js default.

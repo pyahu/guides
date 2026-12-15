@@ -80,6 +80,18 @@ test('the files of the options show before any click, in a tree', async ({ page 
   await expect(page.getByText(/A binary file of \d+ bytes/)).toBeVisible();
 });
 
+test('Next.js previews the standalone Pyahu styles and the service status page', async ({ page }) => {
+  await page.goto('/?frontend=nextjs');
+  await page.getByRole('button', { name: 'Expand all' }).click();
+  const files = page.getByRole('tree', { name: 'Files' });
+  await files.getByRole('treeitem', { name: 'pyahu.css', exact: true }).click();
+  const css = page.getByLabel('Contents of frontends/web/src/app/pyahu.css');
+  await expect(css).toContainText('prefers-color-scheme');
+  await expect(css).toContainText('.py-button--primary');
+  await files.getByRole('treeitem', { name: 'page.tsx', exact: true }).click();
+  await expect(page.getByLabel('Contents of frontends/web/src/app/page.tsx')).toContainText('Service connection');
+});
+
 test('a change of option marks the files it adds and keeps the link', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('radio', { name: 'PostgreSQL' }).check();

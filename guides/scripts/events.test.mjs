@@ -28,6 +28,17 @@ test("only fixed dimensions get a countable 204", async () => {
   ]);
 });
 
+test("the ingestion check writes only a dedicated diagnostic point", async () => {
+  const points = [];
+  const result = await post("initializer/probe/check", {}, undefined, point => points.push(point));
+  assert.equal(result.status, 204);
+  assert.deepEqual(points, [
+    { indexes: ["initializer"], blobs: ["initializer", "probe", "check"] },
+  ]);
+  assert.equal((await post("initializer/probe/page_view")).status, 400);
+  assert.equal((await post("cli/probe/check", { Origin: "https://cli.pyahu.io" })).status, 400);
+});
+
 test("reject arbitrary input and respect privacy preferences", async () => {
   for (const [path, headers, body] of [
     ["initializer/home/page_view", { Origin: origin + ".example.org" }],

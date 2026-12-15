@@ -56,8 +56,12 @@ test.each([
 
 const invalid = ['{', '{}', '{"message":" "}', '{"count":42}'[[#postgres]], '{"message":"pong"}', '{"message":"pong","count":"1"}'[[/postgres]]];
 test.each(invalid)('rejects invalid data %s', async (body) => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
   vi.stubGlobal('fetch', async () => new Response(body));
   expect(await check()).toEqual({ status: 'invalid' });
+  expect(warn).toHaveBeenCalledWith('Invalid GET /ping response', {
+    field: expect.stringMatching(/^(json|message[[#postgres]]|count[[/postgres]])$/),
+  });
 });
 
 test('bounds the wait for the service', async () => {

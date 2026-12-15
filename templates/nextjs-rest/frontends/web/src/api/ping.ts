@@ -2,6 +2,12 @@ import 'server-only';
 import { api } from './client';
 import type { PingResult } from './result';
 
+function invalid(field: 'json' | 'message'[[#postgres]] | 'count'[[/postgres]]): PingResult {
+  // Log the failed check, never the body or request headers.
+  console.warn('Invalid GET /ping response', { field });
+  return { status: 'invalid' };
+}
+
 export async function getPong([[#oidc]]accessToken: string[[/oidc]]): Promise<PingResult> {
   const signal = AbortSignal.timeout(2000);
   try {
@@ -11,14 +17,14 @@ export async function getPong([[#oidc]]accessToken: string[[/oidc]]): Promise<Pi
     if (!response.ok) return { status: 'unavailable' };
 
     // The OpenAPI types check callers at build time. Check the fields we display at runtime too.
-    if (typeof data?.message !== 'string' || !data.message.trim()) return { status: 'invalid' };
+    if (typeof data?.message !== 'string' || !data.message.trim()) return invalid('message');
 [[#postgres]]
-    if (!Number.isSafeInteger(data.count) || data.count < 0) return { status: 'invalid' };
+    if (!Number.isSafeInteger(data.count) || data.count < 0) return invalid('count');
 [[/postgres]]
     return { status: 'connected', data };
   } catch (error) {
     if (signal.aborted) return { status: 'timeout' };
-    if (error instanceof SyntaxError) return { status: 'invalid' };
+    if (error instanceof SyntaxError) return invalid('json');
     if (error instanceof TypeError && error.cause) return { status: 'unavailable' };
     throw error;
   }

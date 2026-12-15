@@ -10,10 +10,14 @@ import io.pyahu.start.generation.domain.ProjectRecipe;
 import io.pyahu.start.generation.domain.ProjectRequest;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -96,7 +100,7 @@ class GenerationTest {
 
     @ParameterizedTest
     @MethodSource("combinations")
-    void everyTemplateRendersWithoutLeftovers(Map<String, String> options) {
+    void everyTemplateRendersWithoutLeftovers(Map<String, String> options) throws NoSuchAlgorithmException {
         Map<String, String> files = render(ProjectRequest.of(options));
         assertThat(files)
                 .containsKeys(
@@ -183,7 +187,15 @@ class GenerationTest {
         assertThat(files.containsKey("frontends/web/AGENTS.md")).isEqualTo(nextjs);
         assertThat(files.containsKey("frontends/web/src/app/pyahu.css")).isEqualTo(nextjs);
         if (nextjs) {
-            assertThat(files.get("frontends/web/src/app/pyahu.css"))
+            String css = files.get("frontends/web/src/app/pyahu.css");
+            Matcher checksum =
+                    Pattern.compile("/\\* SHA-256 ([0-9a-f]{64}) \\*/\\n").matcher(css);
+            assertThat(checksum.lookingAt()).isTrue();
+            byte[] body = css.substring(checksum.end()).getBytes(StandardCharsets.UTF_8);
+            assertThat(HexFormat.of()
+                            .formatHex(MessageDigest.getInstance("SHA-256").digest(body)))
+                    .isEqualTo(checksum.group(1));
+            assertThat(css)
                     .contains(".py-card", ".py-button--primary", ".py-badge--positive", "prefers-color-scheme")
                     .doesNotContain("@import", "url(");
             assertThat(files.get("frontends/web/src/app/layout.tsx"))

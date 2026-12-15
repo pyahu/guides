@@ -5,6 +5,9 @@ Read the root `AGENTS.md` first: its rules hold here too. This frontend follows 
 [gRPC behind a Next.js frontend](../../.agents/skills/pyahu-production-guides/guides/grpc-frontend.md)[[/grpc]] of the
 project's baseline: read the step behind a change before you make it.
 
+The starter includes Pyahu Design System styles in `src/app/pyahu.css`. Keep application styles and token overrides
+in `src/app/globals.css`. Set `data-py-theme` on the root layout to `auto`, `light` or `dark`.
+
 `next dev` keeps the block below in sync with the installed Next.js. Leave it in place and commit it when it changes.
 
 <!-- BEGIN:nextjs-agent-rules -->

@@ -120,6 +120,12 @@ rules:
   - path: frontends/web/src/api/schema.d.ts
     mode: adapted
     why: Generated from start.yaml with npm run api; CI checks it.
+  - path: frontends/web/src/app/globals.css
+    mode: adapted
+    why: The generator follows the guides site and has its own layout and controls.
+  - path: frontends/web/src/app/pyahu.css
+    mode: omitted
+    why: The standalone design system styles belong to the generated sample page.
   - path: frontends/web/src/app/layout.tsx
     mode: adapted
     why: The Initializer's header, in the identity of the guides site.

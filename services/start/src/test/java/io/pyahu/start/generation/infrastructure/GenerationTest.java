@@ -181,7 +181,20 @@ class GenerationTest {
         assertThat(files.containsKey("frontends/web/.gitignore")).isEqualTo(nextjs);
         // next dev writes its block for coding agents into this file; carrying it keeps the working tree clean.
         assertThat(files.containsKey("frontends/web/AGENTS.md")).isEqualTo(nextjs);
+        assertThat(files.containsKey("frontends/web/src/app/pyahu.css")).isEqualTo(nextjs);
         if (nextjs) {
+            assertThat(files.get("frontends/web/src/app/pyahu.css"))
+                    .contains(".py-card", ".py-button--primary", ".py-badge--positive", "prefers-color-scheme")
+                    .doesNotContain("@import", "url(");
+            assertThat(files.get("frontends/web/src/app/layout.tsx"))
+                    .contains("import './pyahu.css'", "import './globals.css'", "data-py-theme=\"auto\"");
+            String page = files.get("frontends/web/src/app/page.tsx");
+            assertThat(page).contains("Service connection", "Check again", "Try again", "data.message");
+            assertThat(page.contains("Sign in")).isEqualTo(options.get("auth").equals("oidc"));
+            assertThat(page.contains("Pings in PostgreSQL"))
+                    .isEqualTo(options.get("database").equals("postgres"));
+            assertThat(page.contains("gRPC · Ping"))
+                    .isEqualTo(options.get("api").contains("grpc"));
             assertThat(files.get("frontends/web/AGENTS.md"))
                     .contains("Read the root `AGENTS.md` first")
                     .contains("<!-- BEGIN:nextjs-agent-rules -->");

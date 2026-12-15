@@ -1,0 +1,232 @@
+/* Pyahu Design System · Generated starter styles. Place application overrides in globals.css. */
+[data-py-theme] {
+  --py-night: #080b14;
+  --py-background: #04080e;
+  --py-surface: #0a1321;
+  --py-cloud: #f5f7fa;
+  --py-blue: #1754ee;
+  --py-mark: #427be2;
+  --py-accent: #96c8ff;
+  --py-slate: #47566b;
+  --py-mist: #b6c6d9;
+  --py-cyan: #96c8ff;
+  --py-space-1: 4px;
+  --py-space-2: 8px;
+  --py-space-3: 12px;
+  --py-space-4: 16px;
+  --py-space-5: 24px;
+  --py-space-6: 32px;
+  --py-space-7: 48px;
+  --py-space-8: 64px;
+  --py-space-9: 96px;
+  --py-radius-control: 8px;
+  --py-radius-panel: 12px;
+  --py-duration: 180ms;
+  --py-sans: "Space Grotesk", system-ui, sans-serif;
+  --py-mono: "IBM Plex Mono", monospace;
+}
+[data-py-theme="dark"] {
+  color-scheme: dark;
+  --py-page: var(--py-background);
+  --py-panel: var(--py-surface);
+  --py-text: var(--py-cloud);
+  --py-muted: #a1b2c9;
+  --py-line: #213046;
+  --py-outline: #60738c;
+  --py-highlight: var(--py-accent);
+  --py-positive: #63e1ba;
+  --py-warning: #fac47d;
+  --py-danger: #ff9eaa;
+}
+[data-py-theme="light"] {
+  color-scheme: light;
+  --py-page: var(--py-cloud);
+  --py-panel: white;
+  --py-text: var(--py-night);
+  --py-muted: var(--py-slate);
+  --py-line: #dce2ed;
+  --py-outline: #808da1;
+  --py-highlight: var(--py-blue);
+  --py-positive: #00634c;
+  --py-warning: #884700;
+  --py-danger: #b42238;
+}
+[data-py-theme] {
+  --py-action: var(--py-blue);
+  --py-on-action: white;
+  --py-corner: var(--py-radius-control);
+}
+[data-py-theme][data-py-accent="teal"] {
+  --py-action: #007362;
+  --py-highlight: light-dark(#006857, #5bdfc3);
+}
+[data-py-theme][data-py-radius="square"] {
+  --py-corner: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-py-theme] {
+    --py-duration: 0ms;
+  }
+}
+[data-py-theme] {
+  --py-indicator: var(--py-highlight);
+  --py-tint: color-mix(in srgb, var(--py-highlight) 9%, transparent);
+  --py-subtle: color-mix(in srgb, var(--py-text) 4%, var(--py-panel));
+  --py-info: light-dark(#075d78, #71d4fb);
+  --py-critical: light-dark(#a51932, #b51e39);
+  --py-control-height: 42px;
+  --py-cell-padding: 16px;
+}
+[data-py-theme][data-py-density="compact"] {
+  --py-control-height: 36px;
+  --py-cell-padding: 10px;
+}
+
+[data-py-theme] {
+  --py-gradient: radial-gradient(
+    ellipse 85% 440px at 85% 0%,
+    color-mix(in srgb, var(--py-action) 8%, transparent),
+    transparent
+  );
+  --py-page-image: var(--py-gradient);
+}
+[data-py-theme="auto"] {
+  color-scheme: light;
+  --py-page: var(--py-cloud);
+  --py-panel: white;
+  --py-text: var(--py-night);
+  --py-muted: var(--py-slate);
+  --py-line: #dce2ed;
+  --py-outline: #808da1;
+  --py-highlight: var(--py-blue);
+  --py-positive: #00634c;
+  --py-warning: #884700;
+  --py-danger: #b42238;
+}
+@media (prefers-color-scheme: dark) {
+  [data-py-theme="auto"] {
+    color-scheme: dark;
+    --py-page: var(--py-background);
+    --py-panel: var(--py-surface);
+    --py-text: var(--py-cloud);
+    --py-muted: #a1b2c9;
+    --py-line: #213046;
+    --py-outline: #60738c;
+    --py-highlight: var(--py-accent);
+    --py-positive: #63e1ba;
+    --py-warning: #fac47d;
+    --py-danger: #ff9eaa;
+  }
+}
+.py-card {
+  box-sizing: border-box;
+  font: 400 0.9375rem/1.5 var(--py-sans);
+  color: var(--py-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.py-card {
+  padding: var(--py-space-5);
+  background: var(--py-panel);
+  border-radius: var(--py-radius-panel);
+  border: 1px solid var(--py-line);
+}
+.py-button.py-button--danger {
+  background: var(--py-critical);
+  color: white;
+  border-color: transparent;
+}
+.py-button.py-button--danger:enabled:hover {
+  background: color-mix(in srgb, var(--py-critical) 85%, black);
+}
+.py-badge.py-badge--danger {
+  color: var(--py-danger);
+}
+.py-badge.py-badge--info {
+  color: var(--py-info);
+}
+@media (max-width: 500px) {
+  .py-card {
+    padding: 16px;
+  }
+}
+.py-button,
+.py-badge {
+  box-sizing: border-box;
+  font: 500 0.9375rem/1.45 var(--py-sans);
+  color: var(--py-text);
+}
+.py-button {
+  border: 1px solid var(--py-outline);
+  background: var(--py-panel);
+  border-radius: var(--py-corner);
+  padding: var(--py-space-2) var(--py-space-3);
+  min-height: var(--py-control-height);
+  padding-block: calc((var(--py-control-height) - 24px) / 2);
+}
+.py-button:focus-visible {
+  outline: 2px solid var(--py-highlight);
+  outline-offset: 3px;
+}
+.py-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--py-space-2);
+  cursor: pointer;
+  font-weight: 600;
+  padding-inline: var(--py-space-4);
+}
+.py-button--primary {
+  transition: box-shadow var(--py-duration);
+  background: var(--py-action);
+  border-color: transparent;
+  color: var(--py-on-action);
+}
+.py-button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.py-button:enabled:hover {
+  background: color-mix(in srgb, var(--py-text) 8%, var(--py-panel));
+}
+.py-button--primary:enabled:hover {
+  background: var(--py-action);
+  box-shadow:
+    0 0 0 2px var(--py-panel),
+    0 0 0 3px var(--py-highlight);
+}
+.py-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.py-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  padding: 4px 10px;
+  color: var(--py-muted);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+.py-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.py-badge--positive {
+  color: var(--py-positive);
+}
+.py-badge--warning {
+  color: var(--py-warning);
+}
+.py-canvas {
+  background-color: var(--py-page);
+  background-image: var(--py-page-image);
+  background-repeat: no-repeat;
+  color: var(--py-text);
+}

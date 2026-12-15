@@ -24,12 +24,13 @@ export default async function Home() {
   const session = await auth().api.getSession({ headers: requestHeaders });
   if (!session) {
     return (
-      <main>
-        <h1>[[name]]</h1>
-        <form action={signIn}>
-          <button type="submit">Sign in</button>
+      <section className="py-card" aria-labelledby="access">
+        <h2 id="access">Sign in to continue</h2>
+        <p>Use your account to check the connection to this service.</p>
+        <form action={signIn} className="action">
+          <button className="py-button py-button--primary" type="submit">Sign in</button>
         </form>
-      </main>
+      </section>
     );
   }
   const { accessToken } = await auth().api.getAccessToken({
@@ -57,20 +58,38 @@ export default async function Home() {
 [[/grpc]]
 [[/oidc]]
   return (
-    <main>
-      <h1>[[name]]</h1>
+    <section className="py-card" aria-labelledby="connection">
+      <div className="heading">
+        <h2 id="connection">Service connection</h2>
+        {data ? (
+          <span className="py-badge py-badge--positive">Connected</span>
+        ) : (
+          <span className="py-badge py-badge--danger">Unavailable</span>
+        )}
+      </div>
 [[#oidc]]
       <p>Signed in as {session.user.email}</p>
 [[/oidc]]
-      <p>The service says: {data ? data.message : 'nothing, it is unavailable'}</p>
+      <dl>
+        <div>
+          <dt>Request</dt>
+          <dd>[[#grpc]]gRPC · Ping[[/grpc]][[^grpc]]GET /ping[[/grpc]]</dd>
+        </div>
+        {data && <div><dt>Response</dt><dd>{data.message}</dd></div>}
 [[#postgres]]
-[[^grpc]]
-      {data && <p>Pings counted in the database: {data.count}</p>}
-[[/grpc]]
-[[#grpc]]
-      {data && <p>Pings counted in the database: {data.count.toString()}</p>}
-[[/grpc]]
+        {data && <div><dt>Pings in PostgreSQL</dt><dd>{data.count.toString()}</dd></div>}
 [[/postgres]]
-    </main>
+      </dl>
+      {!data && <p>Check that the service is running and the frontend can reach it. Then try again.</p>}
+      <form className="action" method="get">
+        <button className="py-button py-button--primary" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 10a8 8 0 1 0-1.6 7M20 4v6h-6" />
+          </svg>
+          {data ? 'Check again' : 'Try again'}
+        </button>
+      </form>
+    </section>
   );
 }

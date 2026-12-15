@@ -18,7 +18,7 @@ projects get.
 
 ## Unreleased, on start.pyahu.io now
 
-A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree.
+A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System and follows the system theme. Its styles ship with the project and need no package registry credentials.
 
 ### Upgrade a project generated on v0.1-b10
 

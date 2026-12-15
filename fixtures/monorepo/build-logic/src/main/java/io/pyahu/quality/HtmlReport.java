@@ -250,26 +250,19 @@ final class HtmlReport {
             + "stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"
             + "<path d=\"M7 17L17 7M9 7h8v8\"/></svg>";
 
-    private static final String MARK = "<svg class=\"mark\" width=\"36\" height=\"36\" viewBox=\"0 0 120 120\" fill=\"none\" "
-            + "role=\"img\" aria-label=\"Pyahu\"><defs><linearGradient id=\"pb\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">"
-            + "<stop stop-color=\"#042DE8\"/><stop offset=\"1\" stop-color=\"#064FFF\"/></linearGradient>"
-            + "<linearGradient id=\"pt\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#0874FF\"/>"
-            + "<stop offset=\"1\" stop-color=\"#0060FF\"/></linearGradient></defs><g transform=\"translate(20.695 8) scale(0.122066)\">"
-            + "<path d=\"M110 0H385C536 0 644 126 644 272V394C644 489 606 551 522 600L218 734V754C218 816 164 852 91 852C31 852 0 815 0 "
-            + "758V575C0 514 25 475 78 444L218 362V532C233 519 251 508 282 493L422 421C454 404 470 380 470 345V278L380 222C358 203 334 "
-            + "190 305 190H108C47 190 4 157 4 103C4 45 46 0 110 0Z\" fill=\"url(#pb)\"/><path d=\"M110 0H385C536 0 644 126 644 272V432C634 "
-            + "367 599 332 549 300L380 222C358 203 334 190 305 190H108C47 190 4 157 4 103C4 45 46 0 110 0Z\" fill=\"url(#pt)\"/>"
-            + "<path d=\"M218 362V754C218 816 164 852 91 852C31 852 0 815 0 758V575C0 514 25 475 78 444Z\" fill=\"#0736E8\"/>"
-            + "<circle cx=\"334\" cy=\"326\" r=\"91\" fill=\"#0067FF\"/></g></svg>";
+    private static final String MARK = """
+            <svg class="mark" width="36" height="36" viewBox="0 0 32 32" fill="currentColor" role="img" aria-label="Pyahu">
+              <path d="M4 8 10 2h9a9 9 0 0 1 0 18h-6v-6h6a3 3 0 0 0 0-6ZM4 16l6-6v14l-6 6Z"/>
+            </svg>""";
 
     private static final String CSS = """
-            :root{--bg:#f5f6fb;--surface:#fff;--surface-2:#f1f3f9;--border:#e2e6f0;--text:#0f172a;--muted:#586174;
-            --accent:#4051b5;--accent-soft:#e0e7ff;--pass:#0e8a5f;--pass-soft:#e2f5ec;--fail:#c42f3a;--fail-soft:#fde9ea;
-            --idle:#8b94a6;--idle-soft:#eceff5;--brand:#064fff;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
+            :root{--bg:#f5f7fa;--surface:#fff;--surface-2:#f1f3f9;--border:#e2e6f0;--text:#080b14;--muted:#47566b;
+            --accent:#1754ee;--accent-soft:#e0e7ff;--pass:#0e8a5f;--pass-soft:#e2f5ec;--fail:#c42f3a;--fail-soft:#fde9ea;
+            --idle:#8b94a6;--idle-soft:#eceff5;--shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06);
             --sans:"Space Grotesk","Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
             --mono:"IBM Plex Mono",ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;color-scheme:light dark}
-            @media (prefers-color-scheme:dark){:root{--bg:#070b16;--surface:#0e1424;--surface-2:#141b2e;--border:#222b41;
-            --text:#eef2f8;--muted:#98a3b8;--accent:#a5b4fc;--accent-soft:#1e2452;--pass:#3ccf91;--pass-soft:rgba(60,207,145,.12);
+            @media (prefers-color-scheme:dark){:root{--bg:#04080e;--surface:#0a1321;--surface-2:#141b2e;--border:#222b41;
+            --text:#f5f7fa;--muted:#b6c6d9;--accent:#96c8ff;--accent-soft:#1e2452;--pass:#3ccf91;--pass-soft:rgba(60,207,145,.12);
             --fail:#f47c7c;--fail-soft:rgba(244,124,124,.12);--idle:#6b768c;--idle-soft:rgba(148,163,184,.1);
             --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35)}}
             *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}

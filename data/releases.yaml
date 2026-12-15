@@ -64,6 +64,7 @@ releases:
         verify: "grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile"
         guide: nextjs
     changes:
+      - The offline quality report uses the new Pyahu logo and colors in light and dark mode.
       - >-
         A project with the Next.js frontend gets `frontends/web/AGENTS.md`, which points to the root `AGENTS.md` and
         the Next.js guides of its baseline and carries the `nextjs-agent-rules` block of Next.js 16.4, the one

@@ -8,44 +8,6 @@ const isDraft = (href: string) => guides[href.replace(/^\/guides\/|\/$/g, "")]?.
 const draftCount = Object.values(guides).filter((g) => g.draft).length;
 const guideCount = Object.keys(guides).length;
 
-const parts = [
-  {
-    icon: "layers",
-    status: "Public preview",
-    title: "A knowledge base",
-    text: `${guideCount} guides with the practices Pyahu follows for Java services with Spring Boot, from the first build to Kubernetes. Each step answers one question: the failure it prevents, the fix and when to choose differently.`,
-    href: "#guides",
-    link: "See the guides",
-  },
-  {
-    icon: "terminal",
-    status: "Public preview",
-    title: "A project generator",
-    text: "Generate a hexagonal or DDD layered service that serves gRPC, REST or both, with optional PostgreSQL, OIDC login and a Next.js frontend, plus observability, Kubernetes manifests with Kustomize or Helm and CI on GitHub Actions or Azure Pipelines. All 16 supported combinations are built and smoke-tested with gRPC, three more with REST and five with Helm or Azure Pipelines.",
-    href: "https://start.pyahu.io/",
-    link: "Open the generator",
-  },
-] as const;
-
-// What a generated project gives a coding agent (AI coding agents page, ADR 0009).
-const agentPoints = [
-  {
-    icon: "code",
-    title: "The guides, in the repository",
-    text: "Every project carries the guides of its baseline and an AGENTS.md that sends Claude Code, Codex and other agents to the step behind each change.",
-  },
-  {
-    icon: "shield",
-    title: "The same checks for every change",
-    text: "The quality checks run on code a person wrote and code an agent wrote, and the first failure names the guide step that explains the fix.",
-  },
-  {
-    icon: "check",
-    title: "Results from three tasks",
-    text: "In an exploratory, file-only evaluation (no builds, nine items we chose, 12 runs per condition, two model judges), Claude Code and Codex met 35 of 36 selected checklist-item assessments with the guides and 14 of 36 without them.",
-  },
-] as const;
-
 const modules = [
   {
     title: "1. Foundations",
@@ -110,173 +72,60 @@ const modules = [
     ],
   },
 ];
-
-const anatomy = [
-  { title: "Questions first", text: "The top of each guide lists the questions it answers. Click one and you land on the answer." },
-  { title: "One step per question", text: "Each step starts with the answer in short, then what goes wrong, what to do and when the advice is not for you." },
-  { title: "Put it all together", text: "Files to copy, each with a short explanation and one way to check it works. Most come from a service that CI builds and tests; the rest rely on the official documentation." },
-  { title: "Checklist", text: "Short items with stable IDs, to review a service against the guide." },
-];
-
-const proof = [
-  { title: "Exact versions", text: "Every guide is written for one list of exact versions, the baseline. The reference page lists it with the official documentation for each version." },
-  { title: "A real service behind the code", text: "The code excerpts in the guides come from a service that CI builds, starts and tests. The 16 project combinations of the generator are built and started too." },
-  { title: "Tests where they matter", text: "Claims about roles, migrations, startup and failure handling name the test CI runs on every change. A guide with no tested step yet is marked Draft." },
-  { title: "Kept current", text: "Renovate watches the dependencies. A version update lands only when the tests behind the claims still pass." },
-  { title: "Honest about the rest", text: `${draftCount} guides have no tested step yet and are marked Draft. A green build proves only the checks that ran.` },
-];
-
-const roadmap = [
-  { when: "Now", text: `${guideCount} guides in six parts and a generator preview at start.pyahu.io, on baseline ${guideData.active}.` },
-  { when: "Next", text: "Two or three teams take the recommended path with a real service. Their reports decide what we test next and what we cut." },
-  { when: "Later", text: "New generator options, such as Kafka, gRPC or JPA, when teams ask for them. Each one arrives with its guide and its tests." },
-];
 ---
 
-<LandingLayout title="Spring Boot production guides and generator | Pyahu Initializer" description="Build a Spring Boot service with PostgreSQL, secure its APIs and deploy it to Kubernetes. Follow the guides or generate a starter project.">
-  <section class="hero">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <p class="eyebrow"><span class="signal"></span>Java · Spring Boot · Kubernetes</p>
-        <h1>Spring Boot in production. <span>Start with a working service.</span></h1>
-        <p class="hero-copy">Follow one service from the first build to Kubernetes. Learn how to test it, secure its APIs and trace requests. Or generate a project with the open source Initializer.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="/start-here/">Follow the example <Icon name="arrow" size={18} /></a>
-          <a class="button quiet" href="https://start.pyahu.io/">Generate a project</a>
-        </div>
-      </div>
-      <div class="setup-panel" aria-label="The two parts of the Initializer">
-        <div class="panel-bar"><span></span><span></span><span></span><code>initializer</code></div>
-        <div class="setup-body">
-          <p class="setup-label">1. Learn why each decision is made</p>
-          <pre><code>{modules.map((m, i) => (
-  <>{i > 0 && "\n"}<span class="prompt">{i + 1}</span> {m.title.replace(/^\d+\. /, "").padEnd(20)}<span class="comment">{m.guides.length} guides</span></>
-))}</code></pre>
-          <p class="setup-label panel-gap">2. Start a project that already follows them</p>
-          <pre><code><span class="prompt">$</span> curl https://start.pyahu.io/starter.zip -d name=orders -o orders.zip
-<span class="comment">  or open <a href="https://start.pyahu.io/">start.pyahu.io</a></span></code></pre>
-        </div>
+<LandingLayout
+  title="Pyahu Initializer | Spring Boot guides and project generator"
+  description="Generate a Spring Boot project or follow a working example from PostgreSQL tests to Kubernetes deployment. Browse the production guides by topic."
+>
+  <section class="hero" id="what">
+    <div>
+      <p class="eyebrow">Open source · Pyahu Initializer</p>
+      <h1>Build a service <span>with Spring Boot.</span></h1>
+      <p class="lead">Follow one Java service from its first database test to a Kubernetes rollout. Generate a project with the same setup or use the guides in your own codebase.</p>
+      <div class="actions">
+        <a class="button primary" href="/start-here/">Follow the example</a>
+        <a class="button" href="https://start.pyahu.io/">Generate a project</a>
       </div>
     </div>
+    <div class="panel" id="inside">
+      <h2>Working on an existing service?</h2>
+      <a class="row" href="/guides/testing/#test-real-database">Test against PostgreSQL <span aria-hidden="true">→</span></a>
+      <a class="row" href="/guides/database/#db-connection-budget">Size your connection pool <span aria-hidden="true">→</span></a>
+      <a class="row" href="/guides/kubernetes-deployment/#kube-graceful-shutdown">Drain requests during a rollout <span aria-hidden="true">→</span></a>
+    </div>
   </section>
 
-  <section class="section" id="what" aria-labelledby="what-title">
-    <div class="section-heading">
-      <p class="eyebrow">What it is</p>
-      <h2 id="what-title">Two parts, one standard.</h2>
-      <p class="section-lead">Working on an existing service? Pick a guide for the problem you have. Starting from scratch? Choose your project settings in the generator.</p>
+  <section class="section" id="guides">
+    <div>
+      <h2>Browse {guideCount} guides</h2>
+      <p class="lead">Each guide answers specific questions and ends with a checklist. {draftCount > 0 && `${draftCount} are still in draft.`}</p>
+      <div class="links">
+        <a href="/guides/">Full guide index</a>
+        <a id="agents" href="/agents/">Use with a coding agent</a>
+      </div>
     </div>
-    <div class="part-grid">
-      {parts.map((p) => (
-        <article class="benefit-card part-card">
-          <div class="part-head"><Icon name={p.icon} size={25} /><span class="pill">{p.status}</span></div>
-          <h3>{p.title}</h3>
-          <p>{p.text}</p>
-          <a class="text-link" href={p.href}>{p.link} <Icon name="arrow" size={15} /></a>
-        </article>
-      ))}
-    </div>
-    <a class="text-link" href="/why/">Why it exists <Icon name="arrow" size={15} /></a>
-    <a class="text-link" href="/quality/">The quality checks <Icon name="arrow" size={15} /></a>
-  </section>
-
-  <section class="section" id="agents" aria-labelledby="agents-title">
-    <div class="section-heading">
-      <p class="eyebrow">With AI coding agents</p>
-      <h2 id="agents-title">Production guides for AI coding agents.</h2>
-      <p class="section-lead">A Pyahu project puts the production guides of its exact versions and instructions to follow them in the repository, where the agent works, and runs the same quality checks on every change.</p>
-    </div>
-    <div class="part-grid agent-grid">
-      {agentPoints.map((p) => (
-        <article class="benefit-card part-card">
-          <div class="part-head"><Icon name={p.icon} size={25} /></div>
-          <h3>{p.title}</h3>
-          <p>{p.text}</p>
-        </article>
-      ))}
-    </div>
-    <a class="text-link" href="/agents/#set-up-claude-code">Set up Claude Code <Icon name="arrow" size={15} /></a>
-  </section>
-
-  <section class="section" id="guides" aria-labelledby="guides-title">
-    <div class="section-heading">
-      <p class="eyebrow">The guides</p>
-      <h2 id="guides-title">Six parts, one service.</h2>
-      <p class="section-lead">Follow them in order to build a service from the first commit to production or jump straight to the question you have today. A guide marked Draft has no tested step yet.</p>
-    </div>
-    <div class="profile-grid module-grid">
-      {modules.map((m) => (
-        <article class="profile-card module-card">
-          <h3>{m.title}</h3>
-          <p>{m.text}</p>
+    <div>
+      {modules.map((part) => (
+        <details>
+          <summary>{part.title}</summary>
+          <p>{part.text}</p>
           <ul>
-            {m.guides.map((g) => (
-              <li><a href={g.href}>{g.title}</a>{isDraft(g.href) && <span class="pill draft-pill">Draft</span>}</li>
+            {part.guides.map((guide) => (
+              <li><a href={guide.href}>{guide.title}</a>{isDraft(guide.href) && <small> Draft</small>}</li>
             ))}
           </ul>
-        </article>
-      ))}
-    </div>
-    <a class="text-link" href="/guides/">All guides <Icon name="arrow" size={15} /></a>
-  </section>
-
-  <section class="section proof-section" id="inside" aria-labelledby="inside-title">
-    <div class="section-heading">
-      <p class="eyebrow">Inside a guide</p>
-      <h2 id="inside-title">Built to be read fast.</h2>
-      <p class="section-lead">Read the questions, jump to the answer, copy the file. The detail is there when you need it.</p>
-    </div>
-    <div class="proof-grid">
-      {anatomy.map((a) => (
-        <article><strong>{a.title}</strong><p>{a.text}</p></article>
+        </details>
       ))}
     </div>
   </section>
-
-  <section class="section proof-section" id="proof" aria-labelledby="proof-title">
-    <div class="section-heading">
-      <p class="eyebrow">How the guides are proven</p>
-      <h2 id="proof-title">Advice you can check.</h2>
-      <p class="section-lead">Most production advice is copied from somewhere. Here each guide says which steps a test proves and which rest on the official documentation.</p>
-    </div>
-    <div class="proof-grid">
-      {proof.map((p) => (
-        <article><strong>{p.title}</strong><p>{p.text}</p></article>
-      ))}
-    </div>
-    <a class="text-link" href="/maintenance/">How we keep it current <Icon name="arrow" size={15} /></a>
-  </section>
-
-  <section class="section" id="community" aria-labelledby="community-title">
-    <div class="section-heading">
-      <p class="eyebrow">Pyahu Community</p>
-      <h2 id="community-title">From the laptop to the cluster.</h2>
-      <p class="section-lead"><a href="https://toolchain.pyahu.io/docs/profiles/">Choose your development tools</a> with Toolchain.
-        <a href="https://cli.pyahu.io/docs/">Start local dependencies</a> with Pyahu CLI.
-        For a new cluster, <a href="https://ocf.pyahu.io/docs/">review an OCI Kubernetes plan</a> with Open Cluster Foundation.</p>
-    </div>
-    <a class="text-link" href="https://pyahu.io/docs#problems">Find a solution by problem <Icon name="arrow" size={15} /></a>
-  </section>
-
-  <section class="section proof-section" id="roadmap" aria-labelledby="roadmap-title">
-    <div class="section-heading">
-      <p class="eyebrow">Roadmap</p>
-      <h2 id="roadmap-title">Guides first, then the generator.</h2>
-      <p class="section-lead">The generator keeps its current options while teams try the recommended path. No dates are promised.</p>
-    </div>
-    <div class="proof-grid">
-      {roadmap.map((r) => (
-        <article><strong>{r.when}</strong><p>{r.text}</p></article>
-      ))}
-    </div>
-  </section>
-
-  <section class="final-cta">
-    <p class="eyebrow center">Start reading</p>
-    <h2>Take one service to production.</h2>
-    <div class="hero-actions center">
-      <a class="button primary" href="/start-here/">Follow the example <Icon name="arrow" size={18} /></a>
-      <a class="button quiet" href="/guides/">All guides</a>
-    </div>
+  <section class="section" id="proof">
+    <h2>How we check the guides</h2>
+    <nav aria-label="Project details">
+      <a href="/quality/">Quality checks</a>
+      <a href="/reference/docs/">References</a>
+      <a id="roadmap" href="/maintenance/">Updates</a>
+      <a href="/why/">Why Initializer exists</a>
+    </nav>
   </section>
 </LandingLayout>

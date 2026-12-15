@@ -44,7 +44,7 @@ export default defineConfig({
         { tag: "meta", attrs: { property: "og:image:alt", content: "Pyahu Initializer: production Java, explained, then generated" } },
       ],
       logo: { src: "./src/assets/mark.svg", alt: "Pyahu Initializer", replacesTitle: false },
-      favicon: "/assets/mark.svg",
+      favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/pyahu/initializer" }],
       // The header also links the hub of every Pyahu Community project's docs, as visible text.
       components: { SocialIcons: "./src/components/SocialIcons.astro", SiteTitle: "./src/components/SiteTitle.astro" },

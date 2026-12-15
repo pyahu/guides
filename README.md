@@ -1,5 +1,7 @@
 # Pyahu Initializer
 
+<img src="guides/public/assets/mark.svg" alt="Pyahu" width="48" height="48" />
+
 Guides with the production practices Pyahu follows for Java services with Spring Boot, shared with the community.
 A preview generator implements the supported starting projects. Each guide step answers one question with the failure it prevents.
 The guides are a public preview: each guide shows which steps are tested here and names the test of each tested

@@ -1,0 +1,26 @@
+apiVersion: cli.pyahu.io/v1alpha1
+kind: Stack
+metadata:
+  name: portal
+services:
+  postgres:
+    image: postgres:18.7@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+    ports:
+      primary: 15438
+    databases:
+      - name: portal
+  zitadel:
+    version: v4.15.2
+    projects:
+      - id: portal
+        apps:
+          - name: portal-web
+            redirectURIs:
+              - https://localhost:3443/api/auth/callback/oidc
+            envFile: .env.oidc.local
+          - name: portal-cli
+            redirectURIs:
+              - http://localhost/callback
+    users:
+      - username: developer
+        password: Developer1!

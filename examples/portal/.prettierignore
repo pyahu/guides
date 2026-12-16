@@ -1,0 +1,7 @@
+package-lock.json
+src/api/schema.d.ts
+.pyahu/
+next-env.d.ts
+.next/
+playwright-report/
+test-results/

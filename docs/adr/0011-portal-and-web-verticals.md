@@ -12,7 +12,9 @@ per vertical, but the [request format](../../services/start/src/main/openapi/sta
 
 For a service with one UI, use the [single-service Next.js starter](https://initializer.pyahu.io/guides/nextjs/).
 It includes standalone Pyahu CSS and can use Better Auth with OIDC. That combination remains independent.
-Everything below describes the proposed monorepo fixture. **No new generator option is available yet.**
+The [reference portal](../../examples/portal/) implements the identity flow in this proposal.
+Run it locally to test sign-in and session renewal across two instances. The multi-zone routing and
+generator changes below remain proposed. **No new generator option is available yet.**
 
 ## When to split a UI
 

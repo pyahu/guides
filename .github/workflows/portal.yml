@@ -1,0 +1,67 @@
+name: Reference portal
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - examples/portal/**
+      - docs/contracts/portal-session.openapi.yaml
+      - data/versions.yaml
+      - .github/workflows/portal.yml
+  pull_request:
+    paths:
+      - examples/portal/**
+      - docs/contracts/portal-session.openapi.yaml
+      - data/versions.yaml
+      - .github/workflows/portal.yml
+
+permissions:
+  contents: read
+
+jobs:
+  portal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: examples/portal
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: examples/portal/.node-version
+          cache: npm
+          cache-dependency-path: examples/portal/package-lock.json
+      - name: Check the session contract, types and tests
+        run: |
+          npm ci --no-fund --no-audit
+          npm run api:check
+          npm run verify
+          npm run build
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Install the pinned CLI and k3d
+        working-directory: .
+        run: |
+          version=$(awk '/^      pyahu-cli:$/ { getline; gsub(/[^0-9.]/, ""); print; exit }' data/versions.yaml)
+          test -n "$version"
+          base="https://github.com/pyahu/cli/releases/download/v$version"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$base/pyahu_Linux_x86_64.tar.gz"
+          curl -fsSLO "$base/checksums.txt"
+          grep ' pyahu_Linux_x86_64.tar.gz$' checksums.txt | sha256sum -c -
+          tar -xzf pyahu_Linux_x86_64.tar.gz pyahu
+          sudo install pyahu /usr/local/bin/pyahu
+          go install github.com/k3d-io/k3d/v5@v5.9.0
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          echo '127.0.0.1 zitadel.localhost' | sudo tee -a /etc/hosts
+      - name: Exercise local ZITADEL and two Next.js replicas
+        run: |
+          npx playwright install --with-deps chromium
+          pyahu up --no-global-config --no-input
+          npm run setup
+          npm run test:e2e

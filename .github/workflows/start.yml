@@ -608,7 +608,8 @@ jobs:
           cd out && unzip -q post.zip
           test -x "$NAME/gradlew"
           test -x "$NAME/verticals/orders/service/ci/smoke.sh"
-      - name: Gradle dependencies
+      - &monorepo-gradle-cache
+        name: Gradle dependencies
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -692,10 +693,13 @@ jobs:
           go-version-file: go.mod
           cache: false
       - run: bash .github/scripts/portal-tools.sh
+      - *monorepo-gradle-cache
       - name: Run the generated Spring services and sign in through the portal
         working-directory: out/store
         run: |
-          docker run --rm -v "$PWD:/w" -w /w "$JDK_IMAGE" ./gradlew --no-daemon :orders:bootJar :billing:bootJar :inventory:bootJar
+          bash .github/scripts/gradle-ci.sh docker run --rm -v "$PWD:/w" -w /w \
+            -v "$HOME/.cache/pyahu-gradle:/gradle-cache" -e GRADLE_USER_HOME=/gradle-cache \
+            "$JDK_IMAGE" ./gradlew --no-daemon :orders:bootJar :billing:bootJar :inventory:bootJar
           pyahu up --no-global-config --no-input
           npm run setup
           for pair in orders:8110 billing:8120; do

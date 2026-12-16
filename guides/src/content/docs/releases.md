@@ -57,21 +57,22 @@ RUN apt-get update \
 
 <a id="v0-1-b11-frontend-glibc-openssl"></a>
 
-**3. Take the fixed glibc and OpenSSL in the frontend's runtime image** (required)
+**3. Update glibc, OpenSSL and shadow in the frontend runtime image** (required)
 
 - Applies when: frontend is nextjs.
 - Files: `frontends/web/Dockerfile`
-- Needed when: `test -f frontends/web/Dockerfile && ! grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile`
-- Check: `grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile`
+- Needed when: `test -f frontends/web/Dockerfile && ! grep -q 'passwd=1:4.17.5-0+deb13u1' frontends/web/Dockerfile`
+- Check: `grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile && grep -q 'login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1' frontends/web/Dockerfile`
 - Why: [Next.js next to the service](/guides/nextjs/)
 
-The Node image of the frontend carries glibc and OpenSSL with fixed high vulnerabilities (CVE-2026-136270,
-CVE-2026-107494, CVE-2026-124709), so the image scan fails. In `frontends/web/Dockerfile`, add these packages
+The runtime needs fixes for glibc, OpenSSL and shadow (CVE-2026-136270, CVE-2026-107494,
+CVE-2026-124709, CVE-2026-150246). In `frontends/web/Dockerfile`, add these packages
 to the `apt-get install` line of the runtime stage, after `libzstd1`:
 
 ```dockerfile
        libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
        libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
+       login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1 \
 ```
 
 ### Other changes

@@ -11,6 +11,7 @@ import {
   ArrowRight,
   House,
   UserRound,
+  UsersRound,
   LogOut,
   Moon,
   Sun,
@@ -27,7 +28,8 @@ const labels = {
   en: {
     home: 'Overview',
     profile: 'Account',
-    none: 'No applications assigned. Ask your organization for access.',
+    members: 'Users and access',
+    none: 'No applications assigned. Ask a portal administrator for access.',
     restricted: 'Ask an administrator for access to this page.',
     viewer: 'Viewer',
     operator: 'Operator',
@@ -55,7 +57,7 @@ const labels = {
     logoutError: 'Sign-out could not be confirmed',
     session: 'Active session',
     provider: 'Identity provider',
-    id: 'Local user ID',
+    id: 'ZITADEL user ID',
     name: 'Display name',
     title: 'Your workspace',
     subtitle: 'Choose an application or manage your account.',
@@ -68,7 +70,8 @@ const labels = {
   pt: {
     home: 'Visão geral',
     profile: 'Conta',
-    none: 'Nenhum aplicativo atribuído. Solicite acesso à sua organização.',
+    members: 'Usuários e acessos',
+    none: 'Nenhum aplicativo atribuído. Solicite acesso a um administrador do portal.',
     restricted: 'Solicite acesso a esta página a um administrador.',
     viewer: 'Leitor',
     operator: 'Operador',
@@ -96,7 +99,7 @@ const labels = {
     logoutError: 'Não foi possível confirmar a saída',
     session: 'Sessão ativa',
     provider: 'Provedor de identidade',
-    id: 'ID de usuário local',
+    id: 'ID de usuário no ZITADEL',
     name: 'Nome de exibição',
     title: 'Seu espaço',
     subtitle: 'Escolha um aplicativo ou gerencie sua conta.',
@@ -141,6 +144,7 @@ export default function Portal({
     light = theme === 'light';
   const t = pt ? labels.pt : labels.en;
   const session = typeof state === 'object' ? state : undefined;
+  const managing = path === '/account/access';
   const zone = zones.find((z) => path === z.href || path.startsWith(z.href + '/'));
   const applications = zones
     .filter((zone) => session && permits(session.access, zone.id, 'view'))
@@ -153,12 +157,13 @@ export default function Portal({
   const current = applications.find((app) => path === app.href || path.startsWith(app.href + '/'));
   // Next Link adds the current basePath. Crossing to the portal needs document navigation.
   const HomeLink = zone ? 'a' : Link;
-  const denied = !!zone && !current;
-  const title = denied ? t.denied : (current?.label ?? (path === '/' ? t.home : t.profile));
+  const denied = managing ? !session?.access.administrator : !!zone && !current;
+  const title = denied ? t.denied : (current?.label ?? (path === '/' ? t.home : managing ? t.members : t.profile));
   const role = session?.access.applications.find((entry) => entry.app === current?.id)?.role;
   const links = [
     { href: '/', label: t.home, icon: <House /> },
     ...applications,
+    ...(session?.access.administrator ? [{ href: '/account/access', label: t.members, icon: <UsersRound /> }] : []),
     { href: '/account', label: t.profile, icon: <UserRound /> },
   ];
   useEffect(() => {
@@ -318,10 +323,6 @@ export default function Portal({
                           { label: t.name, value: state.displayName },
                           { label: t.id, value: state.userId },
                           { label: t.provider, value: 'ZITADEL' },
-                          ...applications.map((app) => ({
-                            label: app.label,
-                            value: t[state.access.applications.find((entry) => entry.app === app.id)!.role],
-                          })),
                         ]}
                       />
                     )}

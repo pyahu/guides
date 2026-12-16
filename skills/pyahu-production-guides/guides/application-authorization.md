@@ -20,7 +20,7 @@ Use ZITADEL project roles to explain each result and verify the decision with a 
 
 ## 1. Where do I give a user access to an app?
 
-**In short:** Manage the user's project authorization in the ZITADEL console.
+**In short:** Open **Users and access** in the portal to change an application role directly in ZITADEL.
 
 ### What's going on
 
@@ -28,18 +28,23 @@ Authentication identifies a person. Authorization decides what that person may d
 In the [portal example](https://initializer.pyahu.io/guides/frontend-portal/#zone-split), `orders.viewer` opens Orders and
 `orders.operator` also enables its service operation. Neither role opens Billing.
 
+The portal has no permission database. It calls ZITADEL as the signed-in project owner.
+A separate verification grants the editor up to ten minutes of access. The portal keeps that
+token on the server and never sends it to Orders or Billing.
+
 ### Do this
 
-1. In ZITADEL, open the project used by the web client. Add the role keys for each selected app
-   and enable role assertions. Use the same keys as the generated `pyahu.yaml`.
-2. With project administration rights, open Authorizations, choose the user, project and granting
-   organization, then assign `orders.viewer`. Add an operator role only when needed.
-3. Reload the portal. Account shows the effective application roles. An account with no matching grant
-   has no application access. The local CLI seeds `initialGrants` once for the example accounts.
+1. For local development, sign in as `developer`. For deployment, configure project role assertions
+   in ZITADEL and create the keys listed in `pyahu.yaml`. Assign `portal.manage` to show the editor
+   only to trusted `PROJECT_OWNER` administrators. This ZITADEL role can manage the entire project.
+2. Open **Users and access**, then **Verify with ZITADEL**. Choose **Edit access** beside another user.
+   For a first grant, choose **Assign access** and enter the ZITADEL user ID shown on their Account page.
+3. Choose **Viewer** for Orders and save. In a separate window, reload the user's Account page.
+   Only assigned apps appear. The same grant is visible in the ZITADEL console.
 
 ### When this is not for you
 
-- An application operator does not need ZITADEL administration rights.
+- Manage identities, passwords, MFA and project owners in ZITADEL. An operator needs no administration rights.
 - Keep checks that depend on the order itself, such as ownership, in the service that owns the record.
 
 ## 2. What stops someone calling the service directly?
@@ -123,3 +128,5 @@ For gRPC, the equivalent denied call returns `PERMISSION_DENIED`.
 
 - [Retrieve user roles in ZITADEL](https://zitadel.com/docs/guides/integrate/retrieve-user-roles) (not in the baseline yet): Project-specific role claims and granting organizations.
 - [Manage ZITADEL projects](https://zitadel.com/docs/guides/manage/console/projects-overview) (not in the baseline yet): Project roles, authorizations and applications.
+- [ZITADEL administrator roles](https://zitadel.com/docs/guides/manage/console/administrators) (not in the baseline yet): Project owner privileges and the difference between administrators and project roles.
+- [Access the ZITADEL APIs](https://zitadel.com/docs/guides/integrate/zitadel-apis/access-zitadel-apis) (not in the baseline yet): Audience and permission checks for calling ZITADEL as a user.

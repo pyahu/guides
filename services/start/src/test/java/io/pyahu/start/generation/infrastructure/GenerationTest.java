@@ -626,18 +626,17 @@ class GenerationTest {
                 .containsKeys(
                         "packages/platform-ui/portal.tsx",
                         "portal/src/server/auth.ts",
+                        "portal/src/app/account/access/page.tsx",
+                        "portal/src/app/api/platform/members/route.ts",
+                        "portal/src/server/management.ts",
+                        "portal/src/app/api/platform/management/route.ts",
                         "portal/src/server/access.ts",
                         "e2e/access.spec.ts",
                         "verticals/order-history/web/src/app/page.tsx",
                         "verticals/billing/web/src/app/page.tsx",
                         "portal/src/app/api/platform/services/order-history/route.ts",
                         "verticals/stock/service/build.gradle.kts")
-                .doesNotContainKeys(
-                        "portal/src/app/account/access/page.tsx",
-                        "portal/src/app/api/platform/members/route.ts",
-                        "verticals/stock/web/package.json",
-                        "scripts/resources.ts",
-                        ".env.oidc.local");
+                .doesNotContainKeys("verticals/stock/web/package.json", "scripts/resources.ts", ".env.oidc.local");
         assertThat(files.get("package-lock.json"))
                 .contains("@example/web-order-history")
                 .doesNotContain("@example/orders");
@@ -656,6 +655,8 @@ class GenerationTest {
                         "shop-web",
                         "shop-cli",
                         "order_history",
+                        "initialProjectOwners: [developer]",
+                        "portal.manage",
                         "reviewer: [ order-history.viewer ]",
                         "billing.operator",
                         "billing.viewer")

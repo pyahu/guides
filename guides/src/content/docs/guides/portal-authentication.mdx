@@ -41,7 +41,7 @@ PKCE binds the code to its verifier. State binds the response to the login attem
 ### Do this
 
 1. Start the [portal workspace](/guides/frontend-portal/#zone-split) with the generated README.
-   Use Pyahu CLI 0.20.0 or later locally. The web client returns to `https://localhost:3443/api/auth/callback/oidc`.
+   Use Pyahu CLI 0.21.0 or later locally. The web client returns to `https://localhost:3443/api/auth/callback/oidc`.
 2. For deployment, register the exact public HTTPS callback, set `BETTER_AUTH_URL` to the portal origin
    and keep the client secret on the portal server. Use a separate client for each environment.
 3. Accept a return path only from the known routes. Match the user by issuer and subject.

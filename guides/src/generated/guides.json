@@ -113,6 +113,26 @@
           "pinned": false,
           "purpose": "Project roles, authorizations and applications.",
           "later": true
+        },
+        {
+          "id": "grant-zitadel-admins",
+          "title": "ZITADEL administrator roles",
+          "url": "https://zitadel.com/docs/guides/manage/console/administrators",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Project owner privileges and the difference between administrators and project roles.",
+          "later": true
+        },
+        {
+          "id": "grant-zitadel-api",
+          "title": "Access the ZITADEL APIs",
+          "url": "https://zitadel.com/docs/guides/integrate/zitadel-apis/access-zitadel-apis",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Audience and permission checks for calling ZITADEL as a user.",
+          "later": true
         }
       ]
     },

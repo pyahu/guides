@@ -47,7 +47,7 @@ async function signIn(page: Page, path = '/account') {
   await page.getByRole('button', { name: 'Sign in with ZITADEL' }).click();
   const loginCookie = await completeLogin(page);
   await page.waitForURL(origin + path);
-  if (path === '/account') await expect(page.getByText('Local user ID')).toBeVisible();
+  if (path === '/account') await expect(page.getByText('ZITADEL user ID')).toBeVisible();
   const cookies = await context.cookies(origin);
   const credentials = cookies.filter((c) => c.httpOnly);
   expect(credentials.map((c) => c.name)).toEqual([cookie]);
@@ -77,14 +77,14 @@ test('protects the grant, consumes the callback once and renews across replicas'
   const profile = await response.json();
   expect(Object.keys(profile).sort()).toEqual(['access', 'displayName', 'userId']);
   const account = await db.query(
-    'SELECT "idToken" IS NULL AND "accessToken" IS NULL AND "refreshToken" IS NULL AS clean FROM account WHERE "userId"=$1',
-    [profile.userId],
+    'SELECT "idToken" IS NULL AND "accessToken" IS NULL AND "refreshToken" IS NULL AS clean FROM account WHERE "accountId"=$1',
+    [JSON.stringify(['https://zitadel.localhost', profile.userId])],
   );
   expect(account.rows.map((r) => r.clean)).toEqual([true]);
   await page.setViewportSize({ width: 360, height: 800 });
   await page.getByRole('button', { name: 'Português' }).click();
   await page.getByRole('button', { name: 'Alternar tema' }).click();
-  await expect(page.getByText('ID de usuário local')).toBeVisible();
+  await expect(page.getByText('ID de usuário no ZITADEL')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.getByRole('button', { name: 'English' }).click();
   const previous = await db.query(
@@ -101,11 +101,11 @@ test('protects the grant, consumes the callback once and renews across replicas'
   const other = await context.newPage();
   await other.goto('/');
   await other.getByRole('link', { name: 'View account' }).click();
-  await expect(other.getByText('Local user ID')).toBeVisible();
+  await expect(other.getByText('ZITADEL user ID')).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   for (const tab of [other, page]) {
     await expect(tab.getByText('Signed out', { exact: true })).toBeVisible();
-    await expect(tab.getByText('Local user ID')).toHaveCount(0);
+    await expect(tab.getByText('ZITADEL user ID')).toHaveCount(0);
   }
   await other.goBack();
   await expect(other.getByRole('button', { name: 'Sign in with ZITADEL' })).toBeVisible();
@@ -127,17 +127,17 @@ test('clears private details on denial, failure and expiration', async ({ page }
   await page.route('**' + session, (route) => route.fulfill({ status: 503 }));
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText('Connection unavailable')).toBeVisible();
-  await expect(page.getByText('Local user ID')).toHaveCount(0);
+  await expect(page.getByText('ZITADEL user ID')).toHaveCount(0);
   await page.unroute('**' + session);
   await page.getByRole('button', { name: 'Try again' }).click();
-  await expect(page.getByText('Local user ID')).toBeVisible();
+  await expect(page.getByText('ZITADEL user ID')).toBeVisible();
   await db.query(
     'UPDATE "session" SET "expiresAt"=now() WHERE id=(SELECT session_id FROM portal_session WHERE digest=$1)',
     [digest],
   );
   await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await expect(page.getByText('Session expired')).toBeVisible();
-  await expect(page.getByText('Local user ID')).toHaveCount(0);
+  await expect(page.getByText('ZITADEL user ID')).toHaveCount(0);
 });
 
 test('logout queued behind refresh cannot restore the session or end a second login', async ({

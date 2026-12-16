@@ -1,6 +1,6 @@
 import 'server-only';
 import zones from '@example/session-client/zones';
-import { zitadelRole } from './access';
+import { zitadelRole, hasRole } from './access';
 import * as oidc from 'openid-client';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { config } from './config';
@@ -55,6 +55,7 @@ export async function currentAccess(grant: Grant) {
   const { audience, organization } = config();
   const claims = await oidc.fetchUserInfo((await provider()).client, grant.access, grant.subject);
   return {
+    administrator: hasRole(claims, audience, organization, 'portal.manage'),
     applications: zones.flatMap(({ id }) => {
       const role = zitadelRole(claims, audience, organization, id);
       return role ? [{ app: id, role }] : [];

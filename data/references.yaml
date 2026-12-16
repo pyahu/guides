@@ -5278,3 +5278,27 @@ entries:
     purpose: "Project roles, authorizations and applications."
     guides: [ "application-authorization" ]
     baselines: []
+  - id: grant-zitadel-admins
+    title: "ZITADEL administrator roles"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "identity"
+    url: "https://zitadel.com/docs/guides/manage/console/administrators"
+    pinned: false
+    purpose: "Project owner privileges and the difference between administrators and project roles."
+    guides: [ "application-authorization" ]
+    baselines: []
+  - id: grant-zitadel-api
+    title: "Access the ZITADEL APIs"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "identity"
+    url: "https://zitadel.com/docs/guides/integrate/zitadel-apis/access-zitadel-apis"
+    pinned: false
+    purpose: "Audience and permission checks for calling ZITADEL as a user."
+    guides: [ "application-authorization" ]
+    baselines: []

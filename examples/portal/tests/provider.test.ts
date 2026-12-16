@@ -1,3 +1,4 @@
+import { mergeRoles } from '../portal/src/server/members';
 import zones from '@example/session-client/zones';
 import { it, expect, vi, beforeAll } from 'vitest';
 import { generateKeyPair, SignJWT, createRemoteJWKSet } from 'jose';
@@ -77,7 +78,18 @@ it('rechecks the same grant and never reuses a stale role', async () => {
     .mockRejectedValueOnce(new Error('offline'));
   const first = await currentAccess(grant);
   expect(first.applications).toEqual([{ app: zones[0]!.id, role: 'operator' }]);
-  await expect(currentAccess(grant)).resolves.toEqual({ applications: [] });
+  await expect(currentAccess(grant)).resolves.toEqual({ administrator: false, applications: [] });
   await expect(currentAccess(grant)).rejects.toThrow();
   await expect(currentAccess(grant)).rejects.toThrow();
+});
+
+it('keeps management and unrelated role assignments when replacing app permissions', () => {
+  const app = zones[0]!.id;
+  const current = ['portal.manage', 'custom.reports', app + '.viewer'];
+  expect(mergeRoles(current, [{ app, role: 'operator' }])).toEqual([
+    'portal.manage',
+    'custom.reports',
+    app + '.operator',
+  ]);
+  expect(mergeRoles(current, [])).toEqual(['portal.manage', 'custom.reports']);
 });

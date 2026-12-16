@@ -120,7 +120,17 @@ check the credential boundary between the portal and the web servers.
 ## Application access
 
 ZITADEL owns users and project authorizations. Only the local CLI seeds example grants.
-The portal has no management credentials, grant editor or local administrator role.
+The portal exposes `Users and access` to users with `portal.manage`. Before showing assignments or
+saving changes it verifies `PROJECT_OWNER` membership for the exact project and organization in
+ZITADEL. The editor uses a separate authorization code flow with PKCE and the ZITADEL API audience.
+The subject must match the portal session. The encrypted token is usable in the editor for at most
+ten minutes, has no refresh grant and is never forwarded to business services. Logout removes it.
+
+The directory lists project assignments, not the whole organization. A first grant uses the user ID
+from Account. Clients cannot supply a project, organization or assignment ID. The server reads the
+current assignment before writing. It refuses self-edits and stale forms, preserves unrelated roles
+and removes an assignment only when no keys remain. ZITADEL records the acting user. A simultaneous
+external edit between the read and write is still possible because the API replaces the role list.
 PostgreSQL stores sessions and encrypted tokens. It cannot grant access.
 
 The provider adapter reads UserInfo for the signed-in subject, exact project and granting

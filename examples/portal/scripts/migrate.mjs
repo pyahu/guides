@@ -19,6 +19,11 @@ try {
    grant_ciphertext text NOT NULL,
    refresh_at timestamptz NOT NULL
  );
+ CREATE TABLE IF NOT EXISTS portal_management (
+   session_id text PRIMARY KEY REFERENCES portal_session(session_id) ON DELETE CASCADE,
+   grant_ciphertext text NOT NULL,
+   expires_at timestamptz NOT NULL
+ );
  `);
 } finally {
   await database.end();

@@ -13,9 +13,10 @@ services:
     version: v4.15.2
     projects:
       - id: portal
-        roles: [orders.viewer, orders.operator, billing.viewer, billing.operator]
+        roles: [portal.manage, orders.viewer, orders.operator, billing.viewer, billing.operator]
+        initialProjectOwners: [developer]
         initialGrants:
-          developer: [orders.operator, billing.operator]
+          developer: [portal.manage, orders.operator, billing.operator]
           reviewer: [orders.viewer]
         apps:
           - name: portal-web

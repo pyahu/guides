@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Pyahu monorepo portal session
-  version: 0.3.0
+  version: 0.4.0
   description: |
     Browser contract for the generated portal and the reference workspace in ADR 0011.
     The portal owns the provider callback and refresh. Neither is a zone API.
@@ -37,13 +37,87 @@ paths:
               example:
                 userId: user-42
                 displayName: Jordan
-                access: { applications: [{ app: orders, role: viewer }] }
+                access: { administrator: false, applications: [{ app: orders, role: viewer }] }
         '401':
           $ref: '#/components/responses/SignedOut'
         '403':
           $ref: '#/components/responses/Denied'
         '503':
           $ref: '#/components/responses/Unavailable'
+  /api/platform/management:
+    post:
+      operationId: verifyProjectOwner
+      summary: Start a separate ZITADEL grant for managing project access
+      security: [{portalSession: []}]
+      parameters:
+        - $ref: '#/components/parameters/Mutation'
+      responses:
+        '200':
+          description: Continue verification in the same browser
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [authorizationUrl]
+                properties:
+                  authorizationUrl: { type: string, format: uri }
+        '401': { $ref: '#/components/responses/SignedOut' }
+        '403': { $ref: '#/components/responses/Denied' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/platform/members:
+    get:
+      operationId: listMembers
+      summary: List project authorizations from ZITADEL
+      security: [{portalSession: []}]
+      parameters:
+        - name: after
+          in: query
+          schema: { type: string, minLength: 1, maxLength: 128 }
+      responses:
+        '200':
+          description: Up to 25 users with project authorizations
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/Private'
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [members]
+                properties:
+                  members:
+                    type: array
+                    items: { $ref: '#/components/schemas/Member' }
+                  next: { type: string }
+        '400': { description: Invalid cursor }
+        '401': { $ref: '#/components/responses/SignedOut' }
+        '403': { $ref: '#/components/responses/Denied' }
+        '428': { description: Verify management access with ZITADEL }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    post:
+      operationId: updateMember
+      summary: Replace another member's portal access if its revision is current
+      security: [{portalSession: []}]
+      parameters:
+        - $ref: '#/components/parameters/Mutation'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Change'
+      responses:
+        '204':
+          description: Project authorization saved in ZITADEL
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/Private'
+        '400': { description: Invalid member, role or application }
+        '401': { $ref: '#/components/responses/SignedOut' }
+        '403': { $ref: '#/components/responses/Denied' }
+        '409': { description: Reload the member before editing again }
+        '428': { description: Verify management access with ZITADEL }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/platform/login:
     post:
       operationId: startPortalLogin
@@ -141,11 +215,14 @@ components:
     Access:
       type: object
       additionalProperties: false
-      required: [applications]
+      required: [administrator, applications]
       properties:
+        administrator:
+          type: boolean
+          description: The portal.manage role enables the editor. ZITADEL verifies project ownership separately.
         applications:
           type: array
-          description: Current provider grants for registered applications. An absent app has no access.
+          description: One entry per granted app. An absent app has no access.
           items:
             type: object
             additionalProperties: false
@@ -153,6 +230,30 @@ components:
             properties:
               app: { type: string }
               role: { type: string, enum: [viewer, operator] }
+    Member:
+      type: object
+      required: [userId, displayName, access]
+      properties:
+        userId: { type: string }
+        displayName: { type: string }
+        disabled: { type: boolean }
+        access: { $ref: '#/components/schemas/Assignment' }
+    Assignment:
+      type: object
+      additionalProperties: false
+      required: [applications, revision]
+      properties:
+        revision:
+          type: string
+          description: Opaque snapshot of the assignment. Use new for the first grant.
+        applications: { $ref: '#/components/schemas/Access/properties/applications' }
+    Change:
+      type: object
+      additionalProperties: false
+      required: [userId, access]
+      properties:
+        userId: { type: string, minLength: 1, maxLength: 128 }
+        access: { $ref: '#/components/schemas/Assignment' }
     Session:
       type: object
       additionalProperties: false
@@ -162,7 +263,7 @@ components:
         userId:
           type: string
           minLength: 1
-          description: Stable local identifier mapped to the issuer and subject.
+          description: Subject of the signed-in user at the configured issuer.
         displayName:
           type: string
           minLength: 1

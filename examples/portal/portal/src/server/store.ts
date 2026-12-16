@@ -7,12 +7,12 @@ import { type Grant, renew, revoke, currentAccess } from './provider';
 import type { components } from '@example/session-client/schema';
 
 const key = (id: string) => new Uint8Array(hkdfSync('sha256', config().secret, id, 'portal-grant-v1', 32));
-async function seal(id: string, grant: Grant) {
+export async function seal(id: string, grant: Grant) {
   return new CompactEncrypt(new TextEncoder().encode(JSON.stringify(grant)))
     .setProtectedHeader({ alg: 'dir', enc: 'A256GCM' })
     .encrypt(key(id));
 }
-async function open(id: string, ciphertext: string): Promise<Grant> {
+export async function open(id: string, ciphertext: string): Promise<Grant> {
   const { plaintext } = await compactDecrypt(ciphertext, key(id), {
     keyManagementAlgorithms: ['dir'],
     contentEncryptionAlgorithms: ['A256GCM'],
@@ -34,7 +34,7 @@ export async function bind(sessionId: string, grant: Grant) {
   return handle;
 }
 
-type Row = Omit<components['schemas']['Session'], 'access'> & {
+type Row = Pick<components['schemas']['Session'], 'displayName'> & {
   session_id: string;
   grant_ciphertext: string;
   due: boolean;
@@ -43,7 +43,11 @@ type Row = Omit<components['schemas']['Session'], 'access'> & {
 export async function read(handle: string) {
   const result = await resolveSession(handle);
   if (!result) return null;
-  return { ...result.profile, access: await currentAccess(result.grant) };
+  return {
+    userId: result.grant.subject,
+    displayName: result.profile.displayName,
+    access: await currentAccess(result.grant),
+  };
 }
 export async function authorize(handle: string, app: string, action: 'view' | 'operate') {
   const result = await resolveSession(handle);
@@ -52,6 +56,13 @@ export async function authorize(handle: string, app: string, action: 'view' | 'o
   if (!permits(access, app, action)) return { status: 403 } as const;
   return { status: 200, token: result.grant.access } as const;
 }
+export async function managerSession(handle: string | undefined) {
+  const result = handle && (await resolveSession(handle));
+  if (!result) return { status: 401 } as const;
+  if (!(await currentAccess(result.grant)).administrator) return { status: 403 } as const;
+  return { status: 200, sessionId: result.sessionId, subject: result.grant.subject } as const;
+}
+
 async function resolveSession(handle: string) {
   const client = await db().connect();
   try {
@@ -62,7 +73,7 @@ async function resolveSession(handle: string) {
     } = await client.query<Row>(
       `
     SELECT p.session_id,p.grant_ciphertext,p.refresh_at<=now() AS due,
-      s."expiresAt"<=now() AS expired,u.id AS "userId",u.name AS "displayName"
+      s."expiresAt"<=now() AS expired,u.name AS "displayName"
     FROM portal_session p JOIN "session" s ON s.id=p.session_id JOIN "user" u ON u.id=s."userId"
     WHERE p.digest=$1 FOR UPDATE OF p`,
       [digest(handle)],
@@ -85,7 +96,7 @@ async function resolveSession(handle: string) {
         refreshAt(refreshed),
       ]);
     await client.query('COMMIT');
-    return { profile: { userId: row.userId, displayName: row.displayName }, grant: refreshed ?? grant };
+    return { sessionId: row.session_id, profile: { displayName: row.displayName }, grant: refreshed ?? grant };
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

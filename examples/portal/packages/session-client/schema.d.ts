@@ -21,6 +21,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/management": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a separate ZITADEL grant for managing project access */
+        post: operations["verifyProjectOwner"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/platform/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List project authorizations from ZITADEL */
+        get: operations["listMembers"];
+        put?: never;
+        /** Replace another member's portal access if its revision is current */
+        post: operations["updateMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/login": {
         parameters: {
             query?: never;
@@ -70,16 +105,33 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         Access: {
-            /** @description Current provider grants for registered applications. An absent app has no access. */
+            /** @description The portal.manage role enables the editor. ZITADEL verifies project ownership separately. */
+            administrator: boolean;
+            /** @description One entry per granted app. An absent app has no access. */
             applications: {
                 app: string;
                 /** @enum {string} */
                 role: "viewer" | "operator";
             }[];
         };
+        Member: {
+            userId: string;
+            displayName: string;
+            disabled?: boolean;
+            access: components["schemas"]["Assignment"];
+        };
+        Assignment: {
+            /** @description Opaque snapshot of the assignment. Use new for the first grant. */
+            revision: string;
+            applications: components["schemas"]["Access"]["applications"];
+        };
+        Change: {
+            userId: string;
+            access: components["schemas"]["Assignment"];
+        };
         Session: {
             access: components["schemas"]["Access"];
-            /** @description Stable local identifier mapped to the issuer and subject. */
+            /** @description Subject of the signed-in user at the configured issuer. */
             userId: string;
             /** @description Plain text for display only. */
             displayName: string;
@@ -148,6 +200,7 @@ export interface operations {
                      *       "userId": "user-42",
                      *       "displayName": "Jordan",
                      *       "access": {
+                     *         "administrator": false,
                      *         "applications": [
                      *           {
                      *             "app": "orders",
@@ -162,6 +215,128 @@ export interface operations {
             };
             401: components["responses"]["SignedOut"];
             403: components["responses"]["Denied"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    verifyProjectOwner: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on same-origin mutations. This fixed marker is public. */
+                "X-Pyahu-Request": components["parameters"]["Mutation"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Continue verification in the same browser */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        authorizationUrl: string;
+                    };
+                };
+            };
+            401: components["responses"]["SignedOut"];
+            403: components["responses"]["Denied"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMembers: {
+        parameters: {
+            query?: {
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Up to 25 users with project authorizations */
+            200: {
+                headers: {
+                    "Cache-Control": components["headers"]["Private"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        members: components["schemas"]["Member"][];
+                        next?: string;
+                    };
+                };
+            };
+            /** @description Invalid cursor */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["SignedOut"];
+            403: components["responses"]["Denied"];
+            /** @description Verify management access with ZITADEL */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    updateMember: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on same-origin mutations. This fixed marker is public. */
+                "X-Pyahu-Request": components["parameters"]["Mutation"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Change"];
+            };
+        };
+        responses: {
+            /** @description Project authorization saved in ZITADEL */
+            204: {
+                headers: {
+                    "Cache-Control": components["headers"]["Private"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid member */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["SignedOut"];
+            403: components["responses"]["Denied"];
+            /** @description Reload the member before editing again */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Verify management access with ZITADEL */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             503: components["responses"]["Unavailable"];
         };
     };

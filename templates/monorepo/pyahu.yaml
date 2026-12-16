@@ -55,14 +55,17 @@ services:
       - id: [[name]]
 [[#portalEnabled]]
         roles:
+          - portal.manage
 [[#verticals]]
 [[#web]]
           - [[name]].viewer
           - [[name]].operator
 [[/web]]
 [[/verticals]]
+        initialProjectOwners: [developer]
         initialGrants:
           developer:
+            - portal.manage
 [[#verticals]]
 [[#web]]
             - [[name]].operator

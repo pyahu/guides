@@ -1,7 +1,11 @@
 import zones from './zones.json';
 import type { components } from './schema';
 
-export function permits(access: components['schemas']['Access'], app: string, action: 'view' | 'operate') {
+export function permits(
+  access: Pick<components['schemas']['Access'], 'applications'>,
+  app: string,
+  action: 'view' | 'operate',
+) {
   if (!zones.some((zone) => zone.id === app)) return false;
   const role = access.applications.find((entry) => entry.app === app)?.role;
   return (
@@ -12,6 +16,7 @@ export function permits(access: components['schemas']['Access'], app: string, ac
 export const routes = [
   '/',
   '/account',
+  '/account/access',
   ...zones.flatMap((zone) => [zone.href, ...zone.pages.map((page) => zone.href + '/' + page)]),
 ];
 export function destination(value: unknown) {

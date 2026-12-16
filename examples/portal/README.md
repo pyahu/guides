@@ -58,8 +58,12 @@ rules and protected network connections before deploying.
 
 Open a private window as the reviewer using [pyahu.yaml](pyahu.yaml).
 Orders opens in read-only mode. Billing stays hidden and its API denies access.
-The developer can also export JSON. Use the ZITADEL console to change project authorizations.
-The CLI seeds both accounts once. Restore their initial grants before running browser tests.
+The developer can also export JSON. In the developer window, open [Users and access](https://localhost:3443/account/access)
+and verify with ZITADEL. Give the reviewer Operator for Orders and reload their window.
+Restore Viewer for Orders before running browser tests. The editor writes directly to ZITADEL.
+
+The CLI seeds grants and project owners once. On an existing stack, add the `portal.manage` role
+to the developer in ZITADEL if it is missing, then run `npm run setup` to apply the session migration.
 
 See [the access policy](../../docs/adr/0011-portal-and-web-verticals.md#application-access).
 

@@ -63,7 +63,8 @@ val engineResources = tasks.register<Sync>("engineResources") {
     from(rootProject.file("examples/portal")) {
         include(
             "portal/public/*.svg", "portal/src/server/*.ts", "portal/src/app/*.tsx",
-            "portal/src/app/account/page.tsx",
+            "portal/src/app/account/page.tsx", "portal/src/app/account/access/*.tsx",
+            "portal/src/app/api/platform/members/route.ts", "portal/src/app/api/platform/management/route.ts",
             "portal/src/app/api/auth/callback/oidc/route.ts",
             "portal/src/app/api/platform/login/route.ts", "portal/src/app/api/platform/logout/route.ts",
             "portal/src/app/api/platform/session/route.ts", "portal/tsconfig.json", "portal/next.config.mjs",

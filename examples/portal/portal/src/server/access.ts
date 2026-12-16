@@ -5,21 +5,24 @@ export function zitadelRole(
   organization: string,
   application: string,
 ) {
-  if (!project || !organization || !application) return;
-  const roles = claims['urn:zitadel:iam:org:project:' + project + ':roles'];
-  if (!roles || typeof roles !== 'object' || Array.isArray(roles)) return;
+  if (!application) return;
   for (const role of ['operator', 'viewer'] as const) {
-    const key = application + '.' + role;
-    if (!Object.hasOwn(roles, key)) continue;
-    const organizations = (roles as Record<string, unknown>)[key];
-    if (
-      !organizations ||
-      typeof organizations !== 'object' ||
-      Array.isArray(organizations) ||
-      !Object.hasOwn(organizations, organization)
-    )
-      continue;
-    const domain = (organizations as Record<string, unknown>)[organization];
-    if (typeof domain === 'string' && domain.trim()) return role;
+    if (hasRole(claims, project, organization, application + '.' + role)) return role;
   }
+}
+
+export function hasRole(claims: Record<string, unknown>, project: string, organization: string, key: string) {
+  if (!project || !organization || !key) return false;
+  const roles = claims['urn:zitadel:iam:org:project:' + project + ':roles'];
+  if (!roles || typeof roles !== 'object' || Array.isArray(roles) || !Object.hasOwn(roles, key)) return false;
+  const organizations = (roles as Record<string, unknown>)[key];
+  if (
+    !organizations ||
+    typeof organizations !== 'object' ||
+    Array.isArray(organizations) ||
+    !Object.hasOwn(organizations, organization)
+  )
+    return false;
+  const domain = (organizations as Record<string, unknown>)[organization];
+  return typeof domain === 'string' && domain.trim().length > 0;
 }

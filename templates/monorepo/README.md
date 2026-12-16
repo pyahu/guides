@@ -62,8 +62,13 @@ otherwise. The browser never receives an access token.
 1. Sign in as `developer` and run the service test in any app.
 2. In a private window, sign in as `reviewer` using [pyahu.yaml](pyahu.yaml).
    Only `[[reviewApp]]` opens. Running its service test requires the operator role.
-3. Manage project authorizations in ZITADEL. Reload the page after a change.
-   The CLI seeds these two accounts once. New users start without application access.
+3. As the developer, open [Users and access](https://localhost:3443/account/access).
+   Verify with ZITADEL, edit the reviewer's access and reload the other window.
+   Restore the initial roles before running browser tests. The CLI seeds them once.
+
+The editor calls ZITADEL directly through the portal server. Only a project owner with
+the `portal.manage` role can edit another user's application access. Manage identities,
+passwords and administrator privileges in ZITADEL.
 
 See [application authorization](https://initializer.pyahu.io/guides/application-authorization/)
 for role keys and a revocation test.

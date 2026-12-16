@@ -397,10 +397,8 @@ frontend calls it over gRPC instead: it has `src/gen` from the `.proto` files, a
 
 **How do I customize and test the starter?**
 
-The starter includes [Pyahu Design System](https://design.pyahu.io/docs/) styles in `src/app/pyahu.css`.
-Try the [live components](https://design.pyahu.io/lab/#components) before adding a package. Override
-semantic tokens in `globals.css`, keep screen layout in `page.module.css` and set `data-py-theme` to
-`auto`, `light` or `dark` in the root layout. The app serves its own fonts.
+For component choices and theme overrides, see [Build with the Pyahu Design System](/guides/frontend-design-system/).
+For apps with separate release cycles, see [One portal with Next.js applications](/guides/frontend-portal/).
 
 From `frontends/web`, run `npm ci` and `npm run verify` for ESLint, TypeScript, Vitest and Prettier.
 Install Chromium once with `npx playwright install chromium`. Run `npm run test:e2e` to build the standalone

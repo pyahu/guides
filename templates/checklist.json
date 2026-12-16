@@ -1971,140 +1971,6 @@
               "appliesWhen": {}
             }
           ]
-        },
-        {
-          "id": "security",
-          "title": "Security hardening",
-          "items": [
-            {
-              "id": "SEC-01",
-              "card": "sec-token-audience",
-              "step": 1,
-              "type": "generated-config",
-              "text": "issuer-uri and audiences set; jws-algorithms explicit.",
-              "appliesWhen": {
-                "auth": [
-                  true
-                ]
-              }
-            },
-            {
-              "id": "SEC-02",
-              "card": "sec-authorities",
-              "step": 2,
-              "type": "generated-config",
-              "text": "scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens.",
-              "appliesWhen": {
-                "auth": [
-                  true
-                ]
-              }
-            },
-            {
-              "id": "SEC-03",
-              "card": "sec-deny-default",
-              "step": 3,
-              "type": "generated-config",
-              "text": "The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions.",
-              "appliesWhen": {
-                "auth": [
-                  true
-                ]
-              }
-            },
-            {
-              "id": "SEC-04",
-              "card": "sec-csrf-cors",
-              "step": 4,
-              "type": "generated-config",
-              "text": "Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none.",
-              "appliesWhen": {
-                "auth": [
-                  true
-                ]
-              }
-            },
-            {
-              "id": "SEC-05",
-              "card": "sec-headers",
-              "step": 5,
-              "type": "verified-behaviour",
-              "text": "Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-06",
-              "card": "sec-headers",
-              "step": 5,
-              "type": "deployment-prerequisite",
-              "text": "server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-07",
-              "card": "sec-errors",
-              "step": 6,
-              "type": "generated-config",
-              "text": "spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-08",
-              "card": "sec-errors",
-              "step": 6,
-              "type": "generated-config",
-              "text": "Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-09",
-              "card": "sec-ssrf",
-              "step": 7,
-              "type": "generated-config",
-              "text": "URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-10",
-              "card": "sec-pod-hardening",
-              "step": 8,
-              "type": "generated-config",
-              "text": "Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-11",
-              "card": "sec-pod-hardening",
-              "step": 8,
-              "type": "deployment-prerequisite",
-              "text": "The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-12",
-              "card": "sec-tls",
-              "step": 9,
-              "type": "deployment-prerequisite",
-              "text": "Where TLS ends is written down: at the ingress, in the pod or in a mesh.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-13",
-              "card": "sec-tls",
-              "step": 9,
-              "type": "generated-config",
-              "text": "TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true.",
-              "appliesWhen": {}
-            },
-            {
-              "id": "SEC-14",
-              "card": "sec-tls",
-              "step": 9,
-              "type": "operator-task",
-              "text": "Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed.",
-              "appliesWhen": {}
-            }
-          ]
         }
       ]
     },
@@ -3061,7 +2927,12 @@
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "title": "Frontend",
+      "guides": [
         {
           "id": "nextjs",
           "title": "Next.js next to the service",
@@ -3341,6 +3212,340 @@
                   "nextjs"
                 ]
               }
+            }
+          ]
+        },
+        {
+          "id": "frontend-design-system",
+          "title": "Build with the Pyahu Design System",
+          "items": [
+            {
+              "id": "UI-01",
+              "card": "ui-components",
+              "step": 1,
+              "type": "operator-task",
+              "text": "Check labels, focus and keyboard behavior of the selected components with real data.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ]
+              }
+            },
+            {
+              "id": "UI-02",
+              "card": "ui-theme",
+              "step": 2,
+              "type": "operator-task",
+              "text": "Verify text, interactive states and focus contrast in both themes and with the system preference.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ]
+              }
+            },
+            {
+              "id": "UI-03",
+              "card": "ui-review",
+              "step": 3,
+              "type": "operator-task",
+              "text": "Exercise a real task on a narrow screen, including empty, denied and unavailable responses.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "frontend-portal",
+          "title": "One portal with Next.js applications",
+          "items": [
+            {
+              "id": "ZONE-01",
+              "card": "zone-split",
+              "step": 1,
+              "type": "operator-task",
+              "text": "Record who deploys each path and test whether a release really needs separate applications.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "ZONE-02",
+              "card": "zone-routes",
+              "step": 2,
+              "type": "operator-task",
+              "text": "Check deep links and static assets through the production router, including similar path prefixes.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "ZONE-03",
+              "card": "zone-release",
+              "step": 3,
+              "type": "operator-task",
+              "text": "Test old and new clients together and confirm that losing one zone leaves the others usable.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Security",
+      "guides": [
+        {
+          "id": "portal-authentication",
+          "title": "Sign in once with OIDC",
+          "items": [
+            {
+              "id": "LOGIN-01",
+              "card": "login-callback",
+              "step": 1,
+              "type": "operator-task",
+              "text": "Register the exact HTTPS callback for each environment and test an invalid return path.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "LOGIN-02",
+              "card": "login-session",
+              "step": 2,
+              "type": "operator-task",
+              "text": "Inspect browser storage, session responses, caches and logs for leaked credentials.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "LOGIN-03",
+              "card": "login-logout",
+              "step": 3,
+              "type": "operator-task",
+              "text": "Test expiry and sign-out from a second tab without assuming global provider logout.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "application-authorization",
+          "title": "Manage application access in ZITADEL",
+          "items": [
+            {
+              "id": "GRANT-01",
+              "card": "grant-roles",
+              "step": 1,
+              "type": "operator-task",
+              "text": "Review project authorizations by user and granting organization. Verify that a new account has no apps.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "GRANT-02",
+              "card": "grant-enforcement",
+              "step": 2,
+              "type": "operator-task",
+              "text": "Try a direct API call with a valid token from a user who lacks the required role.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            },
+            {
+              "id": "GRANT-03",
+              "card": "grant-revoke",
+              "step": 3,
+              "type": "operator-task",
+              "text": "Revoke the operator role and retry with the same token. Check both the app and the service.",
+              "appliesWhen": {
+                "frontend": [
+                  "nextjs"
+                ],
+                "layout": [
+                  "monorepo"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security hardening",
+          "items": [
+            {
+              "id": "SEC-01",
+              "card": "sec-token-audience",
+              "step": 1,
+              "type": "generated-config",
+              "text": "issuer-uri and audiences set; jws-algorithms explicit.",
+              "appliesWhen": {
+                "auth": [
+                  true
+                ]
+              }
+            },
+            {
+              "id": "SEC-02",
+              "card": "sec-authorities",
+              "step": 2,
+              "type": "generated-config",
+              "text": "scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens.",
+              "appliesWhen": {
+                "auth": [
+                  true
+                ]
+              }
+            },
+            {
+              "id": "SEC-03",
+              "card": "sec-deny-default",
+              "step": 3,
+              "type": "generated-config",
+              "text": "The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions.",
+              "appliesWhen": {
+                "auth": [
+                  true
+                ]
+              }
+            },
+            {
+              "id": "SEC-04",
+              "card": "sec-csrf-cors",
+              "step": 4,
+              "type": "generated-config",
+              "text": "Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none.",
+              "appliesWhen": {
+                "auth": [
+                  true
+                ]
+              }
+            },
+            {
+              "id": "SEC-05",
+              "card": "sec-headers",
+              "step": 5,
+              "type": "verified-behaviour",
+              "text": "Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-06",
+              "card": "sec-headers",
+              "step": 5,
+              "type": "deployment-prerequisite",
+              "text": "server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-07",
+              "card": "sec-errors",
+              "step": 6,
+              "type": "generated-config",
+              "text": "spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-08",
+              "card": "sec-errors",
+              "step": 6,
+              "type": "generated-config",
+              "text": "Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-09",
+              "card": "sec-ssrf",
+              "step": 7,
+              "type": "generated-config",
+              "text": "URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-10",
+              "card": "sec-pod-hardening",
+              "step": 8,
+              "type": "generated-config",
+              "text": "Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-11",
+              "card": "sec-pod-hardening",
+              "step": 8,
+              "type": "deployment-prerequisite",
+              "text": "The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-12",
+              "card": "sec-tls",
+              "step": 9,
+              "type": "deployment-prerequisite",
+              "text": "Where TLS ends is written down: at the ingress, in the pod or in a mesh.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-13",
+              "card": "sec-tls",
+              "step": 9,
+              "type": "generated-config",
+              "text": "TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true.",
+              "appliesWhen": {}
+            },
+            {
+              "id": "SEC-14",
+              "card": "sec-tls",
+              "step": 9,
+              "type": "operator-task",
+              "text": "Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed.",
+              "appliesWhen": {}
             }
           ]
         }

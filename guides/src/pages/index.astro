@@ -48,7 +48,6 @@ const modules = [
       { href: "/guides/jvm-in-containers/", title: "The JVM in containers" },
       { href: "/guides/configuration/", title: "Configuration and secrets" },
       { href: "/guides/observability/", title: "Observability" },
-      { href: "/guides/security/", title: "Security hardening" },
     ],
   },
   {
@@ -63,35 +62,53 @@ const modules = [
   },
   {
     title: "6. Grow",
-    text: "Work fast locally, add services and put a frontend next to them.",
+    text: "Develop locally and organize services in a monorepo.",
     guides: [
       { href: "/guides/local-development/", title: "Local development" },
       { href: "/guides/monorepo/", title: "Monorepos with services and web apps" },
+    ],
+  },
+  {
+    title: "7. Frontend",
+    text: "Build a screen, share a theme and deploy Next.js apps independently.",
+    guides: [
       { href: "/guides/nextjs/", title: "Next.js next to the service" },
       { href: "/guides/grpc-frontend/", title: "gRPC behind a Next.js frontend" },
+      { href: "/guides/frontend-design-system/", title: "Build with the Pyahu Design System" },
+      { href: "/guides/frontend-portal/", title: "One portal with Next.js applications" },
+    ],
+  },
+  {
+    title: "8. Security",
+    text: "Sign in with OIDC and enforce application access in each service.",
+    guides: [
+      { href: "/guides/portal-authentication/", title: "Sign in once with OIDC" },
+      { href: "/guides/application-authorization/", title: "Manage application access in ZITADEL" },
+      { href: "/guides/security/", title: "Security hardening" },
     ],
   },
 ];
 ---
 
 <LandingLayout
-  title="Pyahu Initializer | Spring Boot guides and project generator"
-  description="Generate a Spring Boot project or follow a working example from PostgreSQL tests to Kubernetes deployment. Browse the production guides by topic."
+  title="Pyahu Initializer | Spring Boot, Next.js and security guides"
+  description="Generate a Spring Boot service or a Next.js portal. Browse guides on frontend development, authentication, authorization and deployment."
 >
   <section class="hero" id="what">
     <div>
       <p class="eyebrow">Open source · Pyahu Initializer</p>
-      <h1>Build a service <span>with Spring Boot.</span></h1>
-      <p class="lead">Follow one Java service from its first database test to a Kubernetes rollout. Generate a project with the same setup or use the guides in your own codebase.</p>
+      <h1>Spring Boot <span>and Next.js.</span></h1>
+      <p class="lead">Build a Spring Boot service, add a Next.js frontend and manage access with ZITADEL. Generate a project or follow the guides in your own codebase.</p>
       <div class="actions">
         <a class="button primary" href="/start-here/">Follow the example</a>
         <a class="button" href="https://start.pyahu.io/">Generate a project</a>
       </div>
     </div>
     <div class="panel" id="inside">
-      <h2>Working on an existing service?</h2>
+      <h2>Working on an existing project?</h2>
       <a class="row" href="/guides/testing/#test-real-database">Test against PostgreSQL <span aria-hidden="true">→</span></a>
-      <a class="row" href="/guides/database/#db-connection-budget">Size your connection pool <span aria-hidden="true">→</span></a>
+      <a class="row" href="/guides/frontend-portal/">Share a portal across apps <span aria-hidden="true">→</span></a>
+      <a class="row" href="/guides/application-authorization/">Check access in ZITADEL <span aria-hidden="true">→</span></a>
       <a class="row" href="/guides/kubernetes-deployment/#kube-graceful-shutdown">Drain requests during a rollout <span aria-hidden="true">→</span></a>
     </div>
   </section>

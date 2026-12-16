@@ -62,7 +62,7 @@ export const PingService: GenService<{
   /**
    * Answers with pong.
 [[#oidc]]
-   * Errors: UNAUTHENTICATED (no valid token).
+   * Errors: UNAUTHENTICATED (no valid token)[[#webService]], PERMISSION_DENIED (missing operator access)[[/webService]].
 [[/oidc]]
    *
    * @generated from rpc [[packageName]].v1.PingService.Ping

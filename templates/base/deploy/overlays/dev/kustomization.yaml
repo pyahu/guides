@@ -22,6 +22,9 @@ configMapGenerator:
 [[#oidc]]
       - OIDC_ISSUER_URI=https://login.example.com/your-tenant
       - OIDC_AUDIENCE=[[audience]]
+[[#webService]]
+      - OIDC_ORGANIZATION_ID=your-organization-id
+[[/webService]]
 [[/oidc]]
 [[#nextjs]]
   - name: [[name]]-web-config

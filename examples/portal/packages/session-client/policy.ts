@@ -12,7 +12,6 @@ export function permits(access: components['schemas']['Access'], app: string, ac
 export const routes = [
   '/',
   '/account',
-  '/account/access',
   ...zones.flatMap((zone) => [zone.href, ...zone.pages.map((page) => zone.href + '/' + page)]),
 ];
 export function destination(value: unknown) {

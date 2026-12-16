@@ -6,6 +6,8 @@ import ts from 'typescript-eslint';
 export default defineConfig([
   globalIgnores([
     '**/.next/**',
+    '**/build/**',
+    '**/.gradle/**',
     '.pyahu/**',
     '**/next-env.d.ts',
     'packages/session-client/schema.d.ts',

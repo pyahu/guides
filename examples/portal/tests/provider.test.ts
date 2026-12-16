@@ -1,6 +1,7 @@
+import zones from '@example/session-client/zones';
 import { it, expect, vi, beforeAll } from 'vitest';
 import { generateKeyPair, SignJWT, createRemoteJWKSet } from 'jose';
-import { verifiedGrant, renew } from '../portal/src/server/provider';
+import { verifiedGrant, renew, currentAccess } from '../portal/src/server/provider';
 import * as oidc from 'openid-client';
 vi.mock('server-only', () => ({}));
 vi.mock('jose', async (importOriginal) => ({
@@ -13,7 +14,7 @@ vi.mock('openid-client', async (importOriginal) => ({
 }));
 const issuer = 'https://issuer.example';
 vi.mock('../portal/src/server/config', () => ({
-  config: () => ({ issuer, audience: 'portal', clientSecret: 'test', clientId: 'test' }),
+  config: () => ({ issuer, audience: 'portal', organization: 'org', clientSecret: 'test', clientId: 'test' }),
 }));
 const send = vi.fn<() => Promise<Response>>();
 beforeAll(() => {
@@ -64,4 +65,19 @@ it('ends revoked grants and propagates outages so the store can retry', async ()
   await expect(renew(grant)).resolves.toBeNull();
   send.mockResolvedValueOnce(new Response(null, { status: 503 }));
   await expect(renew(grant)).rejects.toThrow();
+});
+
+it('rechecks the same grant and never reuses a stale role', async () => {
+  const grant = { subject: 'alice', access: 'token', refresh: 'refresh', expires: Date.now() + 60000 };
+  const roles = { 'urn:zitadel:iam:org:project:portal:roles': { [zones[0]!.id + '.operator']: { org: 'acme.test' } } };
+  send
+    .mockResolvedValueOnce(Response.json({ sub: 'alice', ...roles }))
+    .mockResolvedValueOnce(Response.json({ sub: 'alice' }))
+    .mockResolvedValueOnce(Response.json({ sub: 'bob', ...roles }))
+    .mockRejectedValueOnce(new Error('offline'));
+  const first = await currentAccess(grant);
+  expect(first.applications).toEqual([{ app: zones[0]!.id, role: 'operator' }]);
+  await expect(currentAccess(grant)).resolves.toEqual({ applications: [] });
+  await expect(currentAccess(grant)).rejects.toThrow();
+  await expect(currentAccess(grant)).rejects.toThrow();
 });

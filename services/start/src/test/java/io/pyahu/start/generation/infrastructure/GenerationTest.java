@@ -627,14 +627,17 @@ class GenerationTest {
                         "packages/platform-ui/portal.tsx",
                         "portal/src/server/auth.ts",
                         "portal/src/server/access.ts",
-                        "portal/src/app/account/access/page.tsx",
-                        "portal/src/app/api/platform/members/route.ts",
                         "e2e/access.spec.ts",
                         "verticals/order-history/web/src/app/page.tsx",
                         "verticals/billing/web/src/app/page.tsx",
                         "portal/src/app/api/platform/services/order-history/route.ts",
                         "verticals/stock/service/build.gradle.kts")
-                .doesNotContainKeys("verticals/stock/web/package.json", "scripts/resources.ts", ".env.oidc.local");
+                .doesNotContainKeys(
+                        "portal/src/app/account/access/page.tsx",
+                        "portal/src/app/api/platform/members/route.ts",
+                        "verticals/stock/web/package.json",
+                        "scripts/resources.ts",
+                        ".env.oidc.local");
         assertThat(files.get("package-lock.json"))
                 .contains("@example/web-order-history")
                 .doesNotContain("@example/orders");
@@ -647,7 +650,16 @@ class GenerationTest {
         assertThat(files.get("portal/src/app/api/platform/services/order-history/route.ts"))
                 .contains("operation('order-history', ping)");
         assertThat(files.get("pyahu.yaml"))
-                .contains("username: reviewer", "portal_sessions", "shop-web", "shop-cli", "order_history");
+                .contains(
+                        "username: reviewer",
+                        "portal_sessions",
+                        "shop-web",
+                        "shop-cli",
+                        "order_history",
+                        "reviewer: [ order-history.viewer ]",
+                        "billing.operator",
+                        "billing.viewer")
+                .doesNotContain("stock.viewer", "stock.operator");
         assertThat(files.get("scripts/settings.mjs")).contains("audience = 'shop'");
         assertThat(files.get(".github/workflows/ci.yml")).contains("needs: [build, vertical, web]");
         var plain = recipe.describe(MonorepoRequest.of(Map.of("auth", "oidc", "verticals", "orders")), baseline);

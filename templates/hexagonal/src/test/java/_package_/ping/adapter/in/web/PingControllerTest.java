@@ -16,6 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 [[#oidc]]
 import org.springframework.context.annotation.Import;
+[[#webService]]
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+[[/webService]]
 [[/oidc]]
 [[^oidc]]
 import org.springframework.http.MediaType;
@@ -39,7 +42,16 @@ class PingControllerTest {
     void answersPong() {
         given(ping.ping()).willReturn(new Pong("pong"[[#postgres]], 1[[/postgres]]));
         String body = "{\"message\":\"pong\"[[#postgres]],\"count\":1[[/postgres]]}";
+[[#webService]]
+        assertThat(mvc.get().uri("/ping").with(jwt())).hasStatus(403);
+        assertThat(mvc.get().uri("/ping").with(jwt().authorities(new SimpleGrantedAuthority("app.operator"))))
+                .hasStatusOk()
+                .bodyJson()
+                .isLenientlyEqualTo(body);
+[[/webService]]
+[[^webService]]
         assertThat(mvc.get().uri("/ping")[[#oidc]].with(jwt())[[/oidc]]).hasStatusOk().bodyJson().isLenientlyEqualTo(body);
+[[/webService]]
     }
 [[^oidc]]
 

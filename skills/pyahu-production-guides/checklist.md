@@ -253,23 +253,6 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **OBS-11** Actuator on port 8081, exposure limited to health and info (plus prometheus when scraped), health details hidden. (step 8)
 - [ ] **OBS-12** No NetworkPolicy rule admits port 8081. (step 8)
 
-### [Security hardening](guides/security.md)
-
-- [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. (step 1; when auth: true)
-- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. (step 2; when auth: true)
-- [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. (step 3; when auth: true)
-- [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. (step 4; when auth: true)
-- [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. (step 5)
-- [ ] **SEC-06** server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses. (step 5)
-- [ ] **SEC-07** spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text. (step 6)
-- [ ] **SEC-08** Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose. (step 6)
-- [ ] **SEC-09** URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only. (step 7)
-- [ ] **SEC-10** Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token. (step 8)
-- [ ] **SEC-11** The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254. (step 8)
-- [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. (step 9)
-- [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. (step 9)
-- [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. (step 9)
-
 ## Part 5: Ship
 
 ### [The container image and supply chain](guides/container-image.md)
@@ -386,6 +369,8 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **MONO-16** The configuration cache, the build cache and parallel execution are on, and only builds of main save the CI build cache. (step 7; when layout: monorepo)
 - [ ] **MONO-17** Each vertical has its own AGENTS.md; one pyahu.yaml at the root starts every vertical's dependencies, with a database per vertical that has one. (step 8; when layout: monorepo)
 
+## Part 7: Frontend
+
 ### [Next.js next to the service](guides/nextjs.md)
 
 - [ ] **NEXT-01** Data fetching and service calls live in server components; modules that hold secrets or call the service start with import 'server-only'. (step 1; when frontend: nextjs)
@@ -411,3 +396,46 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **GWEB-06** Server streams reach the browser as server-sent events with the request signal passed, a heartbeat and a longer route timeout on the gateway. (step 6; when api: grpc; frontend: nextjs)
 - [ ] **GWEB-07** Frontend calls are balanced per request by a mesh, or the services set keepalive.connection.max-age. (step 7; when api: grpc; frontend: nextjs)
 - [ ] **GWEB-08** Every transport has an interceptor that injects the trace context into the call headers. (step 8; when api: grpc; frontend: nextjs)
+
+### [Build with the Pyahu Design System](guides/frontend-design-system.md)
+
+- [ ] **UI-01** Check labels, focus and keyboard behavior of the selected components with real data. (step 1; when frontend: nextjs)
+- [ ] **UI-02** Verify text, interactive states and focus contrast in both themes and with the system preference. (step 2; when frontend: nextjs)
+- [ ] **UI-03** Exercise a real task on a narrow screen, including empty, denied and unavailable responses. (step 3; when frontend: nextjs)
+
+### [One portal with Next.js applications](guides/frontend-portal.md)
+
+- [ ] **ZONE-01** Record who deploys each path and test whether a release really needs separate applications. (step 1; when frontend: nextjs; layout: monorepo)
+- [ ] **ZONE-02** Check deep links and static assets through the production router, including similar path prefixes. (step 2; when frontend: nextjs; layout: monorepo)
+- [ ] **ZONE-03** Test old and new clients together and confirm that losing one zone leaves the others usable. (step 3; when frontend: nextjs; layout: monorepo)
+
+## Part 8: Security
+
+### [Sign in once with OIDC](guides/portal-authentication.md)
+
+- [ ] **LOGIN-01** Register the exact HTTPS callback for each environment and test an invalid return path. (step 1; when frontend: nextjs; layout: monorepo)
+- [ ] **LOGIN-02** Inspect browser storage, session responses, caches and logs for leaked credentials. (step 2; when frontend: nextjs; layout: monorepo)
+- [ ] **LOGIN-03** Test expiry and sign-out from a second tab without assuming global provider logout. (step 3; when frontend: nextjs; layout: monorepo)
+
+### [Manage application access in ZITADEL](guides/application-authorization.md)
+
+- [ ] **GRANT-01** Review project authorizations by user and granting organization. Verify that a new account has no apps. (step 1; when frontend: nextjs; layout: monorepo)
+- [ ] **GRANT-02** Try a direct API call with a valid token from a user who lacks the required role. (step 2; when frontend: nextjs; layout: monorepo)
+- [ ] **GRANT-03** Revoke the operator role and retry with the same token. Check both the app and the service. (step 3; when frontend: nextjs; layout: monorepo)
+
+### [Security hardening](guides/security.md)
+
+- [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. (step 1; when auth: true)
+- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. (step 2; when auth: true)
+- [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. (step 3; when auth: true)
+- [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. (step 4; when auth: true)
+- [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. (step 5)
+- [ ] **SEC-06** server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses. (step 5)
+- [ ] **SEC-07** spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text. (step 6)
+- [ ] **SEC-08** Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose. (step 6)
+- [ ] **SEC-09** URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only. (step 7)
+- [ ] **SEC-10** Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token. (step 8)
+- [ ] **SEC-11** The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254. (step 8)
+- [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. (step 9)
+- [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. (step 9)
+- [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. (step 9)

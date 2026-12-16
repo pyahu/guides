@@ -53,6 +53,23 @@ services:
     version: [[zitadelVersion]]
     projects:
       - id: [[name]]
+[[#portalEnabled]]
+        roles:
+[[#verticals]]
+[[#web]]
+          - [[name]].viewer
+          - [[name]].operator
+[[/web]]
+[[/verticals]]
+        initialGrants:
+          developer:
+[[#verticals]]
+[[#web]]
+            - [[name]].operator
+[[/web]]
+[[/verticals]]
+          reviewer: [ [[reviewApp]].viewer ]
+[[/portalEnabled]]
         apps:
 [[#portalEnabled]]
           - name: [[name]]-web

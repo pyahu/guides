@@ -1,15 +1,13 @@
 ---
-title: Spring Boot production guides
-description: Pyahu's production practices for Java services with Spring Boot in six parts, from the first build to a frontend next to the service.
+title: Spring Boot, frontend and security guides
+description: Pyahu's production practices for Spring Boot, Next.js and security, from the first build to operating a portal.
 tableOfContents: { maxHeadingLevel: 2 }
 ---
 
-Building a Spring Boot service is quick. Running it in production for years is where most teams learn the hard
-way: pods killed for memory, slow rollouts, telemetry nobody can follow, a database that runs out of connections.
+Build and operate Spring Boot services and Next.js applications. Start with one question, follow the
+steps and use each guide's checklist to review your project.
 
-These guides collect those lessons. They are the practices Pyahu follows in every project it generates, shared
-with the community. Each guide answers a handful of questions with one step per question and ends with
-examples and a checklist to review your own service.
+For web applications, jump to [Frontend](#part-7-frontend) or [Security](#part-8-security).
 
 **Public preview.** Steps without a tested claim rest on the official documentation the guide lists and on our
 practice; the tested claims are in [`data/evidence`](https://github.com/pyahu/initializer/tree/main/data/evidence).
@@ -75,7 +73,6 @@ Size it, configure it, see inside it and lock it down.
 - [The JVM in containers](/guides/jvm-in-containers/): memory, CPU, garbage collector and startup in a pod.
 - [Configuration and secrets](/guides/configuration/): settings that fail fast and secrets that never leak.
 - [Observability](/guides/observability/): traces, metrics and logs over OTLP joined by one trace ID.
-- [Security hardening](/guides/security/): tokens, permissions, headers, errors and a locked pod.
 
 ## Part 5: Ship
 
@@ -88,9 +85,24 @@ Turn a commit into a running pod you can trust.
 
 ## Part 6: Grow
 
-Work fast locally, add services and put a frontend next to them.
+Develop locally and organize several services in one repository.
 
 - [Local development](/guides/local-development/): a fast loop with the real database and telemetry next to it.
 - [Monorepos with several services](/guides/monorepo/): many services in one repository without a distributed monolith.
+
+## Part 7: Frontend
+
+Choose one Next.js application or a portal of independently deployed applications.
+
 - [Next.js next to the service](/guides/nextjs/): a production frontend with its own image and Deployment.
 - [gRPC behind a Next.js frontend](/guides/grpc-frontend/): the Next.js server calls gRPC, the browser never does.
+- [Build with the Pyahu Design System](/guides/frontend-design-system/) covers components, themes and keyboard checks.
+- [One portal with Next.js applications](/guides/frontend-portal/) covers path routing, contracts and releases.
+
+## Part 8: Security
+
+Follow a request from sign-in to the service that enforces access.
+
+- [Sign in once with OIDC](/guides/portal-authentication/) covers login, shared sessions and logout.
+- [Manage application access in ZITADEL](/guides/application-authorization/) covers project roles and revocation tests.
+- [Security hardening](/guides/security/): tokens, permissions, headers, errors and a locked pod.

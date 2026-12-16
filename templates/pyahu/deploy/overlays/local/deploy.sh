@@ -26,6 +26,14 @@ done
 
 # A copy of deploy/ names the new image, so the repository stays as it is.
 cp -R "$deploy" "$work/deploy"
+[[#webService]]
+# Read only the non-secret organization ID from the local CLI configuration.
+org=$(sed -n "s/^OIDC_ORGANIZATION_ID='\\([a-zA-Z0-9_-]*\\)'$/\\1/p" .env.oidc.local)
+test -n "$org" || { echo "Run pyahu up to configure the local organization." >&2; exit 1; }
+file="$work/deploy/overlays/local/kustomization.yaml"
+sed "s/OIDC_ORGANIZATION_ID=local-organization-id/OIDC_ORGANIZATION_ID=$org/" "$file" > "$file.tmp"
+mv "$file.tmp" "$file"
+[[/webService]]
 (cd "$work/deploy/overlays/local" && kustomize edit set image "[[name]]=$image")
 [[#postgres]]
 # A Job's pod template cannot change: the migration of the last deploy makes way for this one.

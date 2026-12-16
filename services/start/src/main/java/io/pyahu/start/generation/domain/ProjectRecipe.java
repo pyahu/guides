@@ -193,6 +193,7 @@ public final class ProjectRecipe {
         });
         if (platform.webVerticals().contains(vertical.name())) {
             d.add(new Value("serviceEnv", vertical.name().replace('-', '_').toUpperCase(java.util.Locale.ROOT)));
+            files(d, "web-security", prefix, ProjectRecipe::inService);
             files(d, "web-vertical", prefix, file -> file);
             String endpoint = "portal/src/app/api/platform/services/" + vertical.name() + "/";
             files(d, "web-operation", endpoint, file -> file);
@@ -337,6 +338,12 @@ public final class ProjectRecipe {
         files(d, "monorepo", "", file -> file);
         if (!request.webVerticals().isEmpty()) {
             files(d, "portal");
+            String reviewApp = request.verticals().stream()
+                    .map(Vertical::name)
+                    .filter(request.webVerticals()::contains)
+                    .findFirst()
+                    .orElseThrow();
+            d.add(new Value("reviewApp", reviewApp));
         }
         files(d, AGENTS);
         files(d, BASE, "", ProjectRecipe::atPlatformRoot);

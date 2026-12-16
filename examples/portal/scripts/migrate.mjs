@@ -7,21 +7,6 @@ try {
   const migration = await getMigrations({ database }, { throwOnUnsafe: true });
   await migration.runMigrations();
   await database.query(`
- CREATE TABLE IF NOT EXISTS portal_member (
-   user_id text PRIMARY KEY REFERENCES "user"(id) ON DELETE CASCADE,
-   administrator boolean NOT NULL DEFAULT false,
-   applications jsonb NOT NULL DEFAULT '[]' CHECK (jsonb_typeof(applications)='array'),
-   revision integer NOT NULL DEFAULT 0
- );
- CREATE TABLE IF NOT EXISTS portal_access_log (
-   actor text NOT NULL,
-   member text NOT NULL,
-   revision integer NOT NULL,
-   changed_at timestamptz NOT NULL DEFAULT now(),
-   previous_access jsonb NOT NULL,
-   new_access jsonb NOT NULL,
-   PRIMARY KEY(member,revision)
- );
  CREATE TABLE IF NOT EXISTS portal_login (
    digest bytea PRIMARY KEY,
    destination text NOT NULL,

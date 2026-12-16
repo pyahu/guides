@@ -88,7 +88,6 @@ export default defineConfig({
             { label: "The JVM in containers", slug: "guides/jvm-in-containers" },
             { label: "Configuration and secrets", slug: "guides/configuration" },
             { label: "Observability", slug: "guides/observability" },
-            { label: "Security hardening", slug: "guides/security" },
           ],
         },
         {
@@ -105,8 +104,23 @@ export default defineConfig({
           items: [
             { label: "Local development", slug: "guides/local-development" },
             { label: "Monorepos with several services", slug: "guides/monorepo" },
+          ],
+        },
+        {
+          label: "7. Frontend",
+          items: [
             { label: "Next.js next to the service", slug: "guides/nextjs" },
             { label: "gRPC behind a Next.js frontend", slug: "guides/grpc-frontend" },
+            { label: "Build with the Pyahu Design System", slug: "guides/frontend-design-system" },
+            { label: "One portal with Next.js applications", slug: "guides/frontend-portal" },
+          ],
+        },
+        {
+          label: "8. Security",
+          items: [
+            { label: "Sign in once with OIDC", slug: "guides/portal-authentication" },
+            { label: "Manage application access in ZITADEL", slug: "guides/application-authorization" },
+            { label: "Security hardening", slug: "guides/security" },
           ],
         },
         {
@@ -122,7 +136,7 @@ export default defineConfig({
       plugins: [
         starlightLlmsTxt({
           details: [
-            `- [The guides](${site}/guides/): Pyahu's production practices for Spring Boot, Java and Next.js in six parts, one step per question.`,
+            `- [The guides](${site}/guides/): Pyahu's production practices for Spring Boot, Java and Next.js in eight parts, one step per question.`,
             `- [Question index](${site}/questions.md): find the exact step for a production problem and the Markdown source of its guide.`,
             `- [Agent Skill](https://github.com/pyahu/initializer/tree/main/skills): the same guides as plain Markdown, one file per guide, with the full checklist.`,
             `- [Reference docs](${site}/reference/docs/): official documentation for the exact versions of the baseline.`,

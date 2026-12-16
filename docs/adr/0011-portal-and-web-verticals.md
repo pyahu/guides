@@ -119,28 +119,21 @@ check the credential boundary between the portal and the web servers.
 
 ## Application access
 
-ZITADEL verifies identity. The portal stores permissions by local user ID, linked to one verified
-issuer and subject. A first login creates an account without grants. The local launcher pins the
-developer from the local issuer. In a deployed portal the operator explicitly names the initial
-issuer and subject. Bootstrap applies once per user. Subsequent sign-ins preserve edits.
+ZITADEL owns users and project authorizations. Only the local CLI seeds example grants.
+The portal has no management credentials, grant editor or local administrator role.
+PostgreSQL stores sessions and encrypted tokens. It cannot grant access.
 
-| Permission | Effect |
-| --- | --- |
-| No grant | The app is absent from navigation. Its portal operations return 403. |
-| Viewer | Open the assigned app and read the reference records. |
-| Operator | Viewer access plus JSON export in the reference or a service test in a generated app. |
-| Portal administrator | List accounts and change other users' roles at `/account/access`. |
+The provider adapter reads UserInfo for the signed-in subject, exact project and granting
+organization on each protected request. A viewer can open the assigned application.
+An operator can also export the sample data or call a generated service operation.
+Unrecognized roles grant nothing. Spring validates its own bearer token and checks the
+current operator grant even when a caller bypasses the portal. Backend-only services
+retain their original policy. Keep domain checks such as order ownership in the service.
 
-The browser uses the [session contract](../contracts/portal-session.openapi.yaml) to display choices.
-The server reads current grants before forwarding each operation. Revocation affects the next request.
-Reload to update an open view immediately. Member updates use a revision check and lock both accounts
-in a consistent order. The change and audit record commit together. The portal has no endpoint for
-password management. Services remain responsible for their own direct callers and resource ownership.
+A provider outage can block access. This cost avoids relying on stale token claims after
+revocation. The session contract exposes only application IDs and normalized roles.
+A future provider must supply and test its own mapping and revocation semantics.
 
-## How the generator is tested
-
-The generator reuses the portal, shared UI and lockfile from the example. It replaces the example's
-data with clients generated from each selected Spring service's contract. The
-[Start workflow](../../.github/workflows/start.yml) generates a fresh ZIP, builds the three services,
-then tests one login, REST and gRPC calls and logout in Chromium. The backend-only fixture stays
-separate. These integration checks do not count as evidence for individual guide claims.
+For upgrades, recreate the approved grants in ZITADEL first. Remove the old bootstrap
+settings and review retention of historical audit records separately. Existing local grants
+are ignored. No migration drops user data.

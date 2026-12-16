@@ -80,6 +80,15 @@ export interface operations {
                 };
                 content?: never;
             };
+[[#webService]]
+            /** @description Missing operator access for this application. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+[[/webService]]
 [[/oidc]]
             /** @description Any error, as an RFC 9457 problem detail. */
             default: {

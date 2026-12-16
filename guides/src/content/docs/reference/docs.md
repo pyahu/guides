@@ -411,6 +411,10 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 
 ## By guide
 
+### [Manage application access in ZITADEL](/guides/application-authorization/)
+
+- None yet.
+
 ### [Architecture styles compared](/guides/architecture-styles/)
 
 - [Fundamentals](https://docs.spring.io/spring-modulith/reference/2.2/fundamentals.html)
@@ -536,6 +540,14 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Community 5.0.4 release notes](https://docs.liquibase.com/community/release-notes/liquibase-community-5-0-4-release-notes)
 - [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/)
 - [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/)
+
+### [Build with the Pyahu Design System](/guides/frontend-design-system/)
+
+- None yet.
+
+### [One portal with Next.js applications](/guides/frontend-portal/)
+
+- None yet.
 
 ### [gRPC behind a Next.js frontend](/guides/grpc-frontend/)
 
@@ -733,6 +745,10 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Micrometer OTLP registry](https://docs.micrometer.io/micrometer/reference/1.18/implementations/otlp.html)
 - [Micrometer Observation](https://docs.micrometer.io/micrometer/reference/observation.html)
 - [Micrometer Tracing reference](https://docs.micrometer.io/tracing/reference/1.8/index.html)
+
+### [Sign in once with OIDC](/guides/portal-authentication/)
+
+- [Better Auth generic OAuth plugin](https://www.better-auth.com/docs/plugins/generic-oauth)
 
 ### [Protobuf contracts](/guides/protobuf-contracts/)
 

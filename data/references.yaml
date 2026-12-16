@@ -3894,7 +3894,7 @@ entries:
     url: "https://design.pyahu.io/docs/"
     pinned: false
     purpose: "Standalone starter styles, semantic tokens and optional React integrations."
-    guides: [ "nextjs" ]
+    guides: [ "nextjs", "frontend-design-system" ]
     baselines: []
   - id: frontend-tanstack-query-ssr
     title: "TanStack Query with React Server Components"
@@ -4877,6 +4877,7 @@ entries:
     purpose: The generated frontend login integration.
     guides:
       - nextjs
+      - portal-authentication
     appliesWhen:
       frontend:
         - nextjs
@@ -5217,3 +5218,63 @@ entries:
     guides: [ "ci-pipelines" ]
     appliesWhen: {ci: [azure-devops]}
     baselines: [ v0.1-b10 ]
+  - id: ui-focus-visible
+    title: "WCAG 2.2 focus visible"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "frontend"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html"
+    pinned: false
+    purpose: "How keyboard users identify the current control."
+    guides: [ "frontend-design-system" ]
+    baselines: []
+  - id: frontend-next-zones
+    title: "Next.js Multi-Zones"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "frontend"
+    url: "https://nextjs.org/docs/app/guides/multi-zones"
+    pinned: false
+    purpose: "Route static assets and navigate between independent applications."
+    guides: [ "frontend-portal" ]
+    baselines: []
+  - id: login-better-session
+    title: "Better Auth session management"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "identity"
+    url: "https://better-auth.com/docs/concepts/session-management"
+    pinned: false
+    purpose: "Session cookies, expiration and invalidation."
+    guides: [ "portal-authentication" ]
+    baselines: []
+  - id: grant-zitadel-roles
+    title: "Retrieve user roles in ZITADEL"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "identity"
+    url: "https://zitadel.com/docs/guides/integrate/retrieve-user-roles"
+    pinned: false
+    purpose: "Project-specific role claims and granting organizations."
+    guides: [ "application-authorization" ]
+    baselines: []
+  - id: grant-zitadel-projects
+    title: "Manage ZITADEL projects"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "identity"
+    url: "https://zitadel.com/docs/guides/manage/console/projects-overview"
+    pinned: false
+    purpose: "Project roles, authorizations and applications."
+    guides: [ "application-authorization" ]
+    baselines: []

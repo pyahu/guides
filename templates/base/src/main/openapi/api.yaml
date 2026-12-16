@@ -25,6 +25,10 @@ paths:
 [[#oidc]]
         "401":
           description: No valid token for this API.
+[[#webService]]
+        "403":
+          description: Missing operator access for this application.
+[[/webService]]
 [[/oidc]]
         default:
           description: Any error, as an RFC 9457 problem detail.

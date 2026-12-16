@@ -9,7 +9,7 @@ Node.js resource servers. It does not access real orders, process payments or re
 
 ## Run locally
 
-Use Node.js from [.node-version](.node-version), Docker, k3d and the [Pyahu CLI](https://cli.pyahu.io).
+Use Node.js from [.node-version](.node-version), Docker, k3d and the [Pyahu CLI](https://cli.pyahu.io) at or above [the minimum version](.pyahu-version).
 From this directory, run the following commands.
 
 ```sh
@@ -56,15 +56,12 @@ rules and protected network connections before deploying.
 
 ## Try a second account
 
-Keep `developer` signed in. Open the portal in a private window as `reviewer` using the
-local credentials in [pyahu.yaml](pyahu.yaml). This registers the account without application access.
-In the first window open [Users and access](https://localhost:3443/account/access), confirm the
-reviewer's local ID and grant **Viewer** for Orders. Reload the private window. Orders appears,
-Billing stays hidden and its API denies access. **Operator** also enables the JSON export.
-Portal administrators manage other accounts independently of their own application roles.
+Open a private window as the reviewer using [pyahu.yaml](pyahu.yaml).
+Orders opens in read-only mode. Billing stays hidden and its API denies access.
+The developer can also export JSON. Use the ZITADEL console to change project authorizations.
+The CLI seeds both accounts once. Restore their initial grants before running browser tests.
 
-See [the access policy](../../docs/adr/0011-portal-and-web-verticals.md#application-access)
-for bootstrap, enforcement and revocation. Browser tests use the dedicated local reviewer account.
+See [the access policy](../../docs/adr/0011-portal-and-web-verticals.md#application-access).
 
 ## Build and verify
 

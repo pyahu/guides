@@ -10,8 +10,19 @@
 # and the other images set by the workflow.
 set -euo pipefail
 : "${IMAGE:?}"[[#postgres]] "${POSTGRES_IMAGE:?}"[[/postgres]][[#oidc]] "${OIDC_IMAGE:?}"[[/oidc]][[#grpc]] "${GRPCURL_IMAGE:?}"[[/grpc]]
-trap 'code=$?; set +e; if [ $code -ne 0 ]; then for c in app[[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]]; do docker logs $c 2>&1 | tail -40; done; fi
-  docker rm -f app[[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]] > /dev/null 2>&1; docker network rm smoke > /dev/null 2>&1; exit $code' EXIT
+cleanup() {
+  local code=$? container
+  set +e
+  if [ "$code" -ne 0 ]; then
+    for container in app[[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]]; do
+      docker logs "$container" 2>&1 | tail -40
+    done
+  fi
+  docker rm -f app[[#postgres]] db[[/postgres]][[#oidc]] oidc[[/oidc]] > /dev/null 2>&1
+  docker network rm smoke > /dev/null 2>&1
+  exit "$code"
+}
+trap cleanup EXIT
 ready() { for _ in $(seq 1 90); do curl -sf "$1" > /dev/null && return 0; sleep 1; done; return 1; }
 status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 docker network create smoke > /dev/null
@@ -31,7 +42,8 @@ docker exec -i db psql -h 127.0.0.1 -U postgres -d [[dbName]] -v ON_ERROR_STOP=1
 # A mock identity provider whose tokens carry the platform's audience, as production's do.
 docker run -d --name oidc --network smoke -p 8090:8080 -e JSON_CONFIG='{"tokenCallbacks": [{"issuerId":
   "default", "tokenExpiry": 3600, "requestMappings": [{"requestParam": "client_id", "match": "*", "claims":
-  {"sub": "ci-user", "email": "ci@localhost", "aud": ["[[audience]]"]}}]}]}' "$OIDC_IMAGE"
+  {"sub": "ci-user", "email": "ci@localhost", "aud": ["[[audience]]"][[#webService]],
+   "urn:zitadel:iam:org:project:[[audience]]:roles": {"[[name]].operator": {"org": "example.org"}}[[/webService]]}}]}]}' "$OIDC_IMAGE"
 ready localhost:8090/default/.well-known/openid-configuration
 [[/oidc]]
 
@@ -42,6 +54,9 @@ docker run -d --name app --network smoke -p 8080:8080 --read-only --tmpfs /tmp -
   -e SPRING_DATASOURCE_USERNAME=[[dbName]]_app -e SPRING_DATASOURCE_PASSWORD=app \
 [[/postgres]]
 [[#oidc]]
+[[#webService]]
+  -e OIDC_ORGANIZATION_ID=org -e OIDC_USERINFO_URI=http://oidc:8080/default/userinfo \
+[[/webService]]
   -e OIDC_ISSUER_URI=http://oidc:8080/default \
 [[/oidc]]
   "$IMAGE"
@@ -68,12 +83,14 @@ test "$(status localhost:8080/ping)" = 401
 token=$(curl -sf -H 'Host: oidc:8080' localhost:8090/default/token \
   -d grant_type=client_credentials -d client_id=ci -d client_secret=ci -d scope=[[audience]] \
   | tr -d '\n' | sed -E 's/.*"access_token" *: *"([^"]+)".*/\1/')
+[[/oidc]]
+[[#rest]]
+[[#oidc]]
 auth=(-H "Authorization: Bearer $token")
 [[/oidc]]
 [[^oidc]]
 auth=()
 [[/oidc]]
-[[#rest]]
 curl -sf ${auth[@]+"${auth[@]}"} localhost:8080/ping | grep -q '"message":"pong"'
 [[#postgres]]
 

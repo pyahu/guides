@@ -5,8 +5,19 @@
 # and the other images set by the workflow.
 set -euo pipefail
 : "${IMAGE:?}" "${OIDC_IMAGE:?}" "${GRPCURL_IMAGE:?}"
-trap 'code=$?; set +e; if [ $code -ne 0 ]; then for c in app oidc; do docker logs $c 2>&1 | tail -40; done; fi
-  docker rm -f app oidc > /dev/null 2>&1; docker network rm smoke > /dev/null 2>&1; exit $code' EXIT
+cleanup() {
+  local code=$? container
+  set +e
+  if [ "$code" -ne 0 ]; then
+    for container in app oidc; do
+      docker logs "$container" 2>&1 | tail -40
+    done
+  fi
+  docker rm -f app oidc > /dev/null 2>&1
+  docker network rm smoke > /dev/null 2>&1
+  exit "$code"
+}
+trap cleanup EXIT
 ready() { for _ in $(seq 1 90); do curl -sf "$1" > /dev/null && return 0; sleep 1; done; return 1; }
 status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 docker network create smoke > /dev/null
@@ -29,7 +40,6 @@ ready localhost:8080/readyz
 token=$(curl -sf -H 'Host: oidc:8080' localhost:8090/default/token \
   -d grant_type=client_credentials -d client_id=ci -d client_secret=ci -d scope=monorepo \
   | tr -d '\n' | sed -E 's/.*"access_token" *: *"([^"]+)".*/\1/')
-auth=(-H "Authorization: Bearer $token")
 
 # The gRPC API on port 9090, called with the contract's .proto files: reflection is off, as in production (gRPC
 # services guide, steps 4 and 8).

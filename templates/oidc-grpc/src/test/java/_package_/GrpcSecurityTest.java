@@ -7,6 +7,9 @@ import static org.mockito.BDDMockito.given;
 import [[grpcPackage]].PingRequest;
 import [[grpcPackage]].PingServiceGrpc;
 import [[packageName]].config.GrpcSecurityConfig;
+[[#webService]]
+import [[packageName]].config.ProjectAccess;
+[[/webService]]
 import io.grpc.Metadata;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
@@ -50,6 +53,11 @@ class GrpcSecurityTest {
 
     @MockitoBean
     JwtDecoder tokens;
+[[#webService]]
+
+    @MockitoBean
+    ProjectAccess access;
+[[/webService]]
 
     @Test
     void theHealthCheckNeedsNoToken() {
@@ -75,6 +83,14 @@ class GrpcSecurityTest {
         Metadata headers = new Metadata();
         headers.put(Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER), "Bearer valid");
 
+[[#webService]]
+        assertThatThrownBy(() -> ping.withInterceptors(MetadataUtils.newAttachHeadersInterceptor(headers))
+                        .ping(PingRequest.getDefaultInstance()))
+                .isInstanceOfSatisfying(
+                        StatusRuntimeException.class,
+                        e -> assertThat(e.getStatus().getCode()).isEqualTo(Status.Code.PERMISSION_DENIED));
+        given(access.permits(org.mockito.ArgumentMatchers.any(Jwt.class))).willReturn(true);
+[[/webService]]
         String message = ping.withInterceptors(MetadataUtils.newAttachHeadersInterceptor(headers))
                 .ping(PingRequest.getDefaultInstance())
                 .getMessage();

@@ -1895,3 +1895,75 @@
   type: generated-config
   text: JaCoCo gates domain and application at 80% of lines and 70% of branches; PIT runs on them with a mutation threshold of 70; both are part of check.
   appliesWhen: {}
+- id: UI-01
+  guide: frontend-design-system
+  card: ui-components
+  type: operator-task
+  text: "Check labels, focus and keyboard behavior of the selected components with real data."
+  appliesWhen: {frontend: [nextjs]}
+- id: UI-02
+  guide: frontend-design-system
+  card: ui-theme
+  type: operator-task
+  text: "Verify text, interactive states and focus contrast in both themes and with the system preference."
+  appliesWhen: {frontend: [nextjs]}
+- id: UI-03
+  guide: frontend-design-system
+  card: ui-review
+  type: operator-task
+  text: "Exercise a real task on a narrow screen, including empty, denied and unavailable responses."
+  appliesWhen: {frontend: [nextjs]}
+- id: ZONE-01
+  guide: frontend-portal
+  card: zone-split
+  type: operator-task
+  text: "Record who deploys each path and test whether a release really needs separate applications."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: ZONE-02
+  guide: frontend-portal
+  card: zone-routes
+  type: operator-task
+  text: "Check deep links and static assets through the production router, including similar path prefixes."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: ZONE-03
+  guide: frontend-portal
+  card: zone-release
+  type: operator-task
+  text: "Test old and new clients together and confirm that losing one zone leaves the others usable."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: LOGIN-01
+  guide: portal-authentication
+  card: login-callback
+  type: operator-task
+  text: "Register the exact HTTPS callback for each environment and test an invalid return path."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: LOGIN-02
+  guide: portal-authentication
+  card: login-session
+  type: operator-task
+  text: "Inspect browser storage, session responses, caches and logs for leaked credentials."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: LOGIN-03
+  guide: portal-authentication
+  card: login-logout
+  type: operator-task
+  text: "Test expiry and sign-out from a second tab without assuming global provider logout."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: GRANT-01
+  guide: application-authorization
+  card: grant-roles
+  type: operator-task
+  text: "Review project authorizations by user and granting organization. Verify that a new account has no apps."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: GRANT-02
+  guide: application-authorization
+  card: grant-enforcement
+  type: operator-task
+  text: "Try a direct API call with a valid token from a user who lacks the required role."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: GRANT-03
+  guide: application-authorization
+  card: grant-revoke
+  type: operator-task
+  text: "Revoke the operator role and retry with the same token. Check both the app and the service."
+  appliesWhen: {layout: [monorepo], frontend: [nextjs]}

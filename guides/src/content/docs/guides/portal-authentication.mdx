@@ -1,0 +1,121 @@
+---
+title: Sign in once with OIDC
+description: Follow an OpenID Connect sign-in from ZITADEL to a server-side portal session and test logout across Next.js apps.
+tableOfContents: { maxHeadingLevel: 2 }
+guide:
+  id: portal-authentication
+  prefix: LOGIN
+  state: draft
+  questions:
+    - id: LOGIN-Q1
+      text: "Who handles the OIDC callback?"
+      answeredIn: login-callback
+    - id: LOGIN-Q2
+      text: "Where do tokens live when several apps share a session?"
+      answeredIn: login-session
+    - id: LOGIN-Q3
+      text: "What happens on refresh and sign-out?"
+      answeredIn: login-logout
+---
+import GuideStatus from '../../../components/GuideStatus.astro';
+import Checklist from '../../../components/Checklist.astro';
+import GuideReferences from '../../../components/GuideReferences.astro';
+
+A user opens a saved Orders link, signs in and switches to Billing. A second login prompt usually means two apps are managing the same session.
+
+Follow the browser, the portal and ZITADEL through a single sign-in. Then test what happens when the user leaves.
+
+<GuideStatus guide="portal-authentication" />
+
+<a id="login-callback"></a>
+
+## 1. Who handles the OIDC callback?
+
+**In short:** Register one confidential web client for the portal and let ZITADEL handle credentials.
+
+### What's going on
+
+OpenID Connect (OIDC) tells the portal who signed in. Better Auth coordinates the authorization code flow.
+PKCE binds the code to its verifier. State binds the response to the login attempt and the nonce binds the ID token to it.
+
+### Do this
+
+1. Start the [portal workspace](/guides/frontend-portal/#zone-split) with the generated README.
+   Use Pyahu CLI 0.20.0 or later locally. The web client returns to `https://localhost:3443/api/auth/callback/oidc`.
+2. For deployment, register the exact public HTTPS callback, set `BETTER_AUTH_URL` to the portal origin
+   and keep the client secret on the portal server. Use a separate client for each environment.
+3. Accept a return path only from the known routes. Match the user by issuer and subject.
+   The starter also requires a verified email.
+
+### When this is not for you
+
+- For a single Next.js service, follow [the single-app flow](/guides/nextjs/#next-auth).
+- A machine calling an API needs a workload identity. It has no interactive browser callback.
+
+<a id="login-session"></a>
+
+## 2. Where do tokens live when several apps share a session?
+
+**In short:** Keep provider tokens encrypted on the portal server and give the browser an opaque session cookie.
+
+### What's going on
+
+The browser sends the cookie to the common origin. A zone asks `/api/platform/session` for the profile
+and allowed applications. The portal uses the access token only when a server operation needs it.
+All zones on this origin must be trusted.
+
+### Do this
+
+1. Provision the tables in `scripts/migrate.mjs`. Give portal replicas the same private session database
+   and a high-entropy `BETTER_AUTH_SECRET` from your secret manager.
+2. Keep the session cookie Secure, HttpOnly and host-only. Forward it only where needed.
+   Preserve the public origin through the proxy so the portal can check POST requests.
+3. Keep session responses private with `Cache-Control: private, no-store`. Exclude cookies, authorization
+   headers, callback codes and tokens from logs and analytics.
+
+### When this is not for you
+
+- Never host untrusted tenant scripts on this origin. HttpOnly still lets the browser send authenticated requests.
+- A public page that needs no personal data can be served without loading the session.
+
+<a id="login-logout"></a>
+
+## 3. What happens on refresh and sign-out?
+
+**In short:** Refresh on the server and invalidate the shared portal session when the user signs out.
+
+### What's going on
+
+A portal session, an access token and a ZITADEL browser session have different lifetimes.
+Signing out of this application can leave the identity provider ready to sign the same person in again.
+
+### Do this
+
+1. Serialize renewal of a grant so two tabs cannot race to use the same refresh token.
+2. On sign-out, invalidate the local session, clear the cookie and request revocation of the refresh token.
+3. On the next protected request, handle a missing session with sign-in, a denied action with
+   [an access explanation](/guides/application-authorization/) and a temporary outage with a retry.
+
+### When this is not for you
+
+- Global sign-out across unrelated clients needs the provider's end-session flow and its own test.
+- To remove access to just one application, change its authorization in ZITADEL.
+
+## Put it all together
+
+Check the browser boundary with two tabs on the same origin.
+
+### Trace one session
+
+1. Open Orders and Billing as the local developer. Inspect the response from `/api/platform/session`.
+2. Sign out in one tab. Reload a protected route in the other.
+
+**Check it:** the response contains no provider token and the old session no longer opens protected data.
+
+## Checklist
+
+<Checklist guide="portal-authentication" />
+
+## References
+
+<GuideReferences guide="portal-authentication" />

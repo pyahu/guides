@@ -13,6 +13,10 @@ services:
     version: v4.15.2
     projects:
       - id: portal
+        roles: [orders.viewer, orders.operator, billing.viewer, billing.operator]
+        initialGrants:
+          developer: [orders.operator, billing.operator]
+          reviewer: [orders.viewer]
         apps:
           - name: portal-web
             redirectURIs:

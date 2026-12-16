@@ -57,6 +57,11 @@ class MustacheProjectWriter implements ProjectWriter {
     @Override
     public List<ProjectFile> files(ProjectDescription description) {
         Map<String, Object> model = model(description);
+        if (Boolean.TRUE.equals(model.get("portalEnabled"))) {
+            model.put(
+                    "portalCliVersion",
+                    new String(templates.read("portal-kit/.pyahu-version"), StandardCharsets.UTF_8).trim());
+        }
         return description.all(Contribution.File.class).stream()
                 .map(file -> new ProjectFile(file.path(), render(file, model), file.executable()))
                 .sorted(Comparator.comparing(ProjectFile::path))
@@ -136,7 +141,9 @@ class MustacheProjectWriter implements ProjectWriter {
         model.put("vertical", vertical);
         model.put("monorepo", vertical || !verticals.isEmpty());
         model.put("verticals", verticals);
-        model.put("portalEnabled", verticals.stream().anyMatch(PlatformVertical::web));
+        boolean portalEnabled = verticals.stream().anyMatch(PlatformVertical::web);
+        model.put("portalEnabled", portalEnabled);
+        model.put("webService", d.hasValue("serviceEnv"));
         for (Value v : d.all(Value.class)) {
             model.put(v.name(), v.value());
         }

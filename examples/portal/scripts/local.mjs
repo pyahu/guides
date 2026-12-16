@@ -19,9 +19,6 @@ const server = createServer({
 const settings = {
   ...parseEnv(readFileSync('.env.oidc.local', 'utf8')),
   ...parseEnv(readFileSync('.env.portal.local', 'utf8')),
-  // The local CLI provisions this fixed subject in the local realm only.
-  PORTAL_BOOTSTRAP_ISSUER: 'https://zitadel.localhost',
-  PORTAL_BOOTSTRAP_SUBJECT: 'developer',
 };
 const runtime = {
   PATH: process.env.PATH,
@@ -53,8 +50,10 @@ for (const event of ['SIGINT', 'SIGTERM']) process.on(event, stop);
 mount(server, targets, 'localhost:' + port, dev);
 server.listen(port, '127.0.0.1', () => {
   if (!replica && demoServices) {
-    const { OIDC_ISSUER_URI, OIDC_CLIENT_ID, OIDC_AUDIENCE, SSL_CERT_FILE, NODE_OPTIONS } = settings;
+    const { OIDC_ORGANIZATION_ID, OIDC_ISSUER_URI, OIDC_CLIENT_ID, OIDC_AUDIENCE, SSL_CERT_FILE, NODE_OPTIONS } =
+      settings;
     launch('resources', ['scripts/resources.ts'], {
+      OIDC_ORGANIZATION_ID,
       OIDC_ISSUER_URI,
       OIDC_CLIENT_ID,
       OIDC_AUDIENCE,

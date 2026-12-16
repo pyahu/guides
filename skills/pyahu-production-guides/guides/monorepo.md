@@ -141,11 +141,7 @@ recommend flat names mapped to their folders instead: `:orders` lives in `vertic
 
 ### When this is not for you
 
-- For a shared home page and login, select Next.js on the verticals that need a UI in the
-  [Starter](https://start.pyahu.io/?layout=monorepo&verticals=orders,billing,inventory&auth=oidc&webVerticals=orders,billing).
-  In this example, `webVerticals=orders,billing` creates a shared `portal/` and a `web/` folder in
-  each selected vertical. Inventory stays backend-only. Follow the generated README to sign in with OIDC
-  and assign Viewer or Operator access per application in **Users and access**.
+- For a shared home page and login, see [One portal with Next.js applications](frontend-portal.md).
 - Configuring the build stays slow even with the configuration cache (step 7), or several organisations share the
   repository: split it into one build per product, joined with `includeBuild`.
 

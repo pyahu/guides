@@ -20,6 +20,7 @@ export function config() {
     secret,
     origin: origin('BETTER_AUTH_URL'),
     issuer: origin('OIDC_ISSUER_URI'),
+    organization: required('OIDC_ORGANIZATION_ID'),
     clientId: required('OIDC_CLIENT_ID'),
     clientSecret: required('OIDC_CLIENT_SECRET'),
     audience: required('OIDC_AUDIENCE'),

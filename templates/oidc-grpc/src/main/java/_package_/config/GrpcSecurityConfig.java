@@ -20,17 +20,30 @@ public class GrpcSecurityConfig {
 
     @Bean
     @GlobalServerInterceptor
-    AuthenticationProcessInterceptor grpcAuthorization(GrpcSecurity grpc) throws Exception {
+    AuthenticationProcessInterceptor grpcAuthorization(GrpcSecurity grpc[[#webService]], ProjectAccess access[[/webService]]) throws Exception {
         return grpc.authorizeRequests(requests -> {
+[[^webService]]
                     // Any valid token may ping. Check a scope or a role on real methods.
+[[/webService]]
                     // The generated stub knows the full method name, so a renamed method cannot slip past the rule.
                     requests.methods(PingServiceGrpc.getPingMethod().getFullMethodName())
+[[#webService]]
+                            .hasAuthority("app.operator");
+[[/webService]]
+[[^webService]]
                             .authenticated();
+[[/webService]]
                     requests.methods("grpc.*/*").permitAll();
                     requests.allRequests().denyAll();
                 })
+[[#webService]]
+                .oauth2ResourceServer(server ->
+                        server.jwt(jwt -> jwt.jwtAuthenticationConverter(SecurityConfig.authentication(access))))
+[[/webService]]
+[[^webService]]
                 .oauth2ResourceServer(
                         server -> server.jwt(jwt -> jwt.jwtAuthenticationConverter(SecurityConfig.authentication())))
+[[/webService]]
                 .build();
     }
 }

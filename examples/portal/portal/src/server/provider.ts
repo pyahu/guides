@@ -1,4 +1,6 @@
 import 'server-only';
+import zones from '@example/session-client/zones';
+import { zitadelRole } from './access';
 import * as oidc from 'openid-client';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { config } from './config';
@@ -46,6 +48,18 @@ export async function verifiedGrant(subject: string, access: string, refresh: st
   });
   if (!payload.exp) throw new Error('Missing expiration');
   return { subject, access, refresh, expires: payload.exp * 1000 };
+}
+
+// UserInfo reflects role changes even when the signed JWT still contains older grants.
+export async function currentAccess(grant: Grant) {
+  const { audience, organization } = config();
+  const claims = await oidc.fetchUserInfo((await provider()).client, grant.access, grant.subject);
+  return {
+    applications: zones.flatMap(({ id }) => {
+      const role = zitadelRole(claims, audience, organization, id);
+      return role ? [{ app: id, role }] : [];
+    }),
+  };
 }
 
 export async function renew(grant: Grant) {

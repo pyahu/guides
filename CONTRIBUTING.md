@@ -331,7 +331,7 @@ the diff.
 For an OIDC monorepo, `webVerticals` selects the verticals with a Next.js app. The Gradle allowlist in
 `services/start/build.gradle.kts` shares the portal, packages and lockfile with `examples/portal/`.
 `PortalWorkspace` adapts the npm workspaces. Keep generator-specific code in `templates/portal/`,
-`templates/web-vertical/` and `templates/web-operation/`. Run the [reference tests](examples/portal/)
+`templates/web-vertical/`, `templates/web-security/` and `templates/web-operation/`. The portal uses the CLI\nminimum in `examples/portal/.pyahu-version` for ZITADEL role provisioning. Run the [reference tests](examples/portal/)
 when changing shared code. Only selected verticals get a browser route and a service adapter.
 
 ## The Initializer's own files

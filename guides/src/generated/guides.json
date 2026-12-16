@@ -2,6 +2,120 @@
   "active": "v0.1-b10",
   "generatedBy": "guidekit generate",
   "guides": {
+    "application-authorization": {
+      "id": "application-authorization",
+      "title": "Manage application access in ZITADEL",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 3 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "GRANT-Q1",
+          "text": "Where do I give a user access to an app?",
+          "answeredIn": "grant-roles",
+          "cardTitle": "1. Where do I give a user access to an app?"
+        },
+        {
+          "id": "GRANT-Q2",
+          "text": "What stops someone calling the service directly?",
+          "answeredIn": "grant-enforcement",
+          "cardTitle": "2. What stops someone calling the service directly?"
+        },
+        {
+          "id": "GRANT-Q3",
+          "text": "How do I check that removing a role works?",
+          "answeredIn": "grant-revoke",
+          "cardTitle": "3. How do I check that removing a role works?"
+        }
+      ],
+      "cards": {
+        "grant-enforcement": {
+          "title": "2. What stops someone calling the service directly?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "grant-revoke": {
+          "title": "3. How do I check that removing a role works?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "grant-roles": {
+          "title": "1. Where do I give a user access to an app?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "grant-roles",
+          "title": "1. Where do I give a user access to an app?"
+        },
+        {
+          "id": "grant-enforcement",
+          "title": "2. What stops someone calling the service directly?"
+        },
+        {
+          "id": "grant-revoke",
+          "title": "3. How do I check that removing a role works?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "GRANT-01",
+          "type": "operator-task",
+          "card": "grant-roles",
+          "text": "Review project authorizations by user and granting organization. Verify that a new account has no apps.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "GRANT-02",
+          "type": "operator-task",
+          "card": "grant-enforcement",
+          "text": "Try a direct API call with a valid token from a user who lacks the required role.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "GRANT-03",
+          "type": "operator-task",
+          "card": "grant-revoke",
+          "text": "Revoke the operator role and retry with the same token. Check both the app and the service.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "grant-zitadel-roles",
+          "title": "Retrieve user roles in ZITADEL",
+          "url": "https://zitadel.com/docs/guides/integrate/retrieve-user-roles",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Project-specific role claims and granting organizations.",
+          "later": true
+        },
+        {
+          "id": "grant-zitadel-projects",
+          "title": "Manage ZITADEL projects",
+          "url": "https://zitadel.com/docs/guides/manage/console/projects-overview",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Project roles, authorizations and applications.",
+          "later": true
+        }
+      ]
+    },
     "architecture": {
       "id": "architecture",
       "title": "Architecture: hexagonal and DDD layered",
@@ -3149,6 +3263,221 @@
           "pinned": false,
           "purpose": "helm upgrade --install with --wait, --timeout and --rollback-on-failure.",
           "later": false
+        }
+      ]
+    },
+    "frontend-design-system": {
+      "id": "frontend-design-system",
+      "title": "Build with the Pyahu Design System",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 3 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "UI-Q1",
+          "text": "Which parts of a screen should I reuse?",
+          "answeredIn": "ui-components",
+          "cardTitle": "1. Which parts of a screen should I reuse?"
+        },
+        {
+          "id": "UI-Q2",
+          "text": "How do I use my team's colors in light and dark mode?",
+          "answeredIn": "ui-theme",
+          "cardTitle": "2. How do I use my team's colors in light and dark mode?"
+        },
+        {
+          "id": "UI-Q3",
+          "text": "What should I test before shipping a screen?",
+          "answeredIn": "ui-review",
+          "cardTitle": "3. What should I test before shipping a screen?"
+        }
+      ],
+      "cards": {
+        "ui-components": {
+          "title": "1. Which parts of a screen should I reuse?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "ui-review": {
+          "title": "3. What should I test before shipping a screen?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "ui-theme": {
+          "title": "2. How do I use my team's colors in light and dark mode?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "ui-components",
+          "title": "1. Which parts of a screen should I reuse?"
+        },
+        {
+          "id": "ui-theme",
+          "title": "2. How do I use my team's colors in light and dark mode?"
+        },
+        {
+          "id": "ui-review",
+          "title": "3. What should I test before shipping a screen?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "UI-01",
+          "type": "operator-task",
+          "card": "ui-components",
+          "text": "Check labels, focus and keyboard behavior of the selected components with real data.",
+          "tags": [
+            "frontend: nextjs"
+          ]
+        },
+        {
+          "id": "UI-02",
+          "type": "operator-task",
+          "card": "ui-theme",
+          "text": "Verify text, interactive states and focus contrast in both themes and with the system preference.",
+          "tags": [
+            "frontend: nextjs"
+          ]
+        },
+        {
+          "id": "UI-03",
+          "type": "operator-task",
+          "card": "ui-review",
+          "text": "Exercise a real task on a narrow screen, including empty, denied and unavailable responses.",
+          "tags": [
+            "frontend: nextjs"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "frontend-pyahu-design",
+          "title": "Pyahu Design System",
+          "url": "https://design.pyahu.io/docs/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Standalone starter styles, semantic tokens and optional React integrations.",
+          "later": true
+        },
+        {
+          "id": "ui-focus-visible",
+          "title": "WCAG 2.2 focus visible",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How keyboard users identify the current control.",
+          "later": true
+        }
+      ]
+    },
+    "frontend-portal": {
+      "id": "frontend-portal",
+      "title": "One portal with Next.js applications",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 3 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "ZONE-Q1",
+          "text": "When is a microfrontend worth the extra build?",
+          "answeredIn": "zone-split",
+          "cardTitle": "1. When is a microfrontend worth the extra build?"
+        },
+        {
+          "id": "ZONE-Q2",
+          "text": "How do the apps share one domain and navigation?",
+          "answeredIn": "zone-routes",
+          "cardTitle": "2. How do the apps share one domain and navigation?"
+        },
+        {
+          "id": "ZONE-Q3",
+          "text": "How do I deploy Orders without breaking Billing?",
+          "answeredIn": "zone-release",
+          "cardTitle": "3. How do I deploy Orders without breaking Billing?"
+        }
+      ],
+      "cards": {
+        "zone-release": {
+          "title": "3. How do I deploy Orders without breaking Billing?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "zone-routes": {
+          "title": "2. How do the apps share one domain and navigation?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "zone-split": {
+          "title": "1. When is a microfrontend worth the extra build?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "zone-split",
+          "title": "1. When is a microfrontend worth the extra build?"
+        },
+        {
+          "id": "zone-routes",
+          "title": "2. How do the apps share one domain and navigation?"
+        },
+        {
+          "id": "zone-release",
+          "title": "3. How do I deploy Orders without breaking Billing?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "ZONE-01",
+          "type": "operator-task",
+          "card": "zone-split",
+          "text": "Record who deploys each path and test whether a release really needs separate applications.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "ZONE-02",
+          "type": "operator-task",
+          "card": "zone-routes",
+          "text": "Check deep links and static assets through the production router, including similar path prefixes.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "ZONE-03",
+          "type": "operator-task",
+          "card": "zone-release",
+          "text": "Test old and new clients together and confirm that losing one zone leaves the others usable.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "frontend-next-zones",
+          "title": "Next.js Multi-Zones",
+          "url": "https://nextjs.org/docs/app/guides/multi-zones",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Route static assets and navigate between independent applications.",
+          "later": true
         }
       ]
     },
@@ -8923,6 +9252,120 @@
           "docVersion": "",
           "pinned": false,
           "purpose": "Semconv messaging spans.",
+          "later": true
+        }
+      ]
+    },
+    "portal-authentication": {
+      "id": "portal-authentication",
+      "title": "Sign in once with OIDC",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 3 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "LOGIN-Q1",
+          "text": "Who handles the OIDC callback?",
+          "answeredIn": "login-callback",
+          "cardTitle": "1. Who handles the OIDC callback?"
+        },
+        {
+          "id": "LOGIN-Q2",
+          "text": "Where do tokens live when several apps share a session?",
+          "answeredIn": "login-session",
+          "cardTitle": "2. Where do tokens live when several apps share a session?"
+        },
+        {
+          "id": "LOGIN-Q3",
+          "text": "What happens on refresh and sign-out?",
+          "answeredIn": "login-logout",
+          "cardTitle": "3. What happens on refresh and sign-out?"
+        }
+      ],
+      "cards": {
+        "login-callback": {
+          "title": "1. Who handles the OIDC callback?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "login-logout": {
+          "title": "3. What happens on refresh and sign-out?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "login-session": {
+          "title": "2. Where do tokens live when several apps share a session?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "login-callback",
+          "title": "1. Who handles the OIDC callback?"
+        },
+        {
+          "id": "login-session",
+          "title": "2. Where do tokens live when several apps share a session?"
+        },
+        {
+          "id": "login-logout",
+          "title": "3. What happens on refresh and sign-out?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "LOGIN-01",
+          "type": "operator-task",
+          "card": "login-callback",
+          "text": "Register the exact HTTPS callback for each environment and test an invalid return path.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "LOGIN-02",
+          "type": "operator-task",
+          "card": "login-session",
+          "text": "Inspect browser storage, session responses, caches and logs for leaked credentials.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        },
+        {
+          "id": "LOGIN-03",
+          "type": "operator-task",
+          "card": "login-logout",
+          "text": "Test expiry and sign-out from a second tab without assuming global provider logout.",
+          "tags": [
+            "frontend: nextjs",
+            "layout: monorepo"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "id": "better-auth-generic-oauth",
+          "title": "Better Auth generic OAuth plugin",
+          "url": "https://www.better-auth.com/docs/plugins/generic-oauth",
+          "version": "unversioned",
+          "docVersion": "unversioned",
+          "pinned": false,
+          "purpose": "The generated frontend login integration.",
+          "later": false
+        },
+        {
+          "id": "login-better-session",
+          "title": "Better Auth session management",
+          "url": "https://better-auth.com/docs/concepts/session-management",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Session cookies, expiration and invalidation.",
           "later": true
         }
       ]

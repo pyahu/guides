@@ -24,6 +24,9 @@ configMapGenerator:
       # The same issuer as on the laptop: pyahu up makes zitadel.localhost resolve to the cluster's ingress.
       - OIDC_ISSUER_URI=https://zitadel.localhost
       - OIDC_AUDIENCE=[[audience]]
+[[#webService]]
+      - OIDC_ORGANIZATION_ID=local-organization-id
+[[/webService]]
       # The local CA and the public roots, from the ConfigMap pyahu up writes, mounted below.
       - JDK_JAVA_OPTIONS=-Djavax.net.ssl.trustStore=/etc/pyahu/truststore.p12 -Djavax.net.ssl.trustStorePassword=pyahu-local
 [[/oidc]]

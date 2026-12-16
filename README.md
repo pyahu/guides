@@ -9,8 +9,8 @@ claim. The other steps rest on the official documentation the guide lists.
 
 - Site: https://initializer.pyahu.io
 - Generator: https://start.pyahu.io (public preview)
-- [The guides](https://initializer.pyahu.io/guides/): 26 guides in six parts (foundations, build the service,
-  events and data, run in production, ship, grow)
+- [The guides](https://initializer.pyahu.io/guides/): 30 guides in eight parts, including
+  [Frontend](https://initializer.pyahu.io/guides/#part-7-frontend) and [Security](https://initializer.pyahu.io/guides/#part-8-security)
 - [Generate a Next.js portal](https://start.pyahu.io/?layout=monorepo&verticals=orders,billing,inventory&auth=oidc&webVerticals=orders,billing) with one ZITADEL login and the Pyahu Design System, or try the [local example](examples/portal/)
 - [Agent Skill](skills/): the same guides as plain Markdown for AI coding tools and team reviews
 - [AI coding agents](https://initializer.pyahu.io/agents/): how a generated project sets up Claude Code and other

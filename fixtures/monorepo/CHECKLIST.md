@@ -205,23 +205,6 @@ explains why it matters. Much of the generated configuration already passes; the
 - [ ] **OBS-11** Actuator on port 8081, exposure limited to health and info (plus prometheus when scraped), health details hidden. ([step](https://initializer.pyahu.io/guides/observability/#obs-actuator))
 - [ ] **OBS-12** No NetworkPolicy rule admits port 8081. ([step](https://initializer.pyahu.io/guides/observability/#obs-actuator))
 
-### [Security hardening](https://initializer.pyahu.io/guides/security/)
-
-- [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. ([step](https://initializer.pyahu.io/guides/security/#sec-token-audience))
-- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. ([step](https://initializer.pyahu.io/guides/security/#sec-authorities))
-- [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. ([step](https://initializer.pyahu.io/guides/security/#sec-deny-default))
-- [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. ([step](https://initializer.pyahu.io/guides/security/#sec-csrf-cors))
-- [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. ([step](https://initializer.pyahu.io/guides/security/#sec-headers))
-- [ ] **SEC-06** server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses. ([step](https://initializer.pyahu.io/guides/security/#sec-headers))
-- [ ] **SEC-07** spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text. ([step](https://initializer.pyahu.io/guides/security/#sec-errors))
-- [ ] **SEC-08** Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose. ([step](https://initializer.pyahu.io/guides/security/#sec-errors))
-- [ ] **SEC-09** URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only. ([step](https://initializer.pyahu.io/guides/security/#sec-ssrf))
-- [ ] **SEC-10** Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token. ([step](https://initializer.pyahu.io/guides/security/#sec-pod-hardening))
-- [ ] **SEC-11** The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254. ([step](https://initializer.pyahu.io/guides/security/#sec-pod-hardening))
-- [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))
-- [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))
-- [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))
-
 ## Part 5: Ship
 
 ### [The container image and supply chain](https://initializer.pyahu.io/guides/container-image/)
@@ -328,3 +311,22 @@ explains why it matters. Much of the generated configuration already passes; the
 - [ ] **MONO-15** Every project, libraries and api projects included, applies one convention plugin. ([step](https://initializer.pyahu.io/guides/monorepo/#mono-build-logic))
 - [ ] **MONO-16** The configuration cache, the build cache and parallel execution are on, and only builds of main save the CI build cache. ([step](https://initializer.pyahu.io/guides/monorepo/#mono-fast-build))
 - [ ] **MONO-17** Each vertical has its own AGENTS.md; one pyahu.yaml at the root starts every vertical's dependencies, with a database per vertical that has one. ([step](https://initializer.pyahu.io/guides/monorepo/#mono-one-service))
+
+## Part 8: Security
+
+### [Security hardening](https://initializer.pyahu.io/guides/security/)
+
+- [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. ([step](https://initializer.pyahu.io/guides/security/#sec-token-audience))
+- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. ([step](https://initializer.pyahu.io/guides/security/#sec-authorities))
+- [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. ([step](https://initializer.pyahu.io/guides/security/#sec-deny-default))
+- [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. ([step](https://initializer.pyahu.io/guides/security/#sec-csrf-cors))
+- [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. ([step](https://initializer.pyahu.io/guides/security/#sec-headers))
+- [ ] **SEC-06** server.request.header.forwarded.strategy pinned; server.tomcat.remoteip.internal-proxies narrowed to the ingress addresses. ([step](https://initializer.pyahu.io/guides/security/#sec-headers))
+- [ ] **SEC-07** spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text. ([step](https://initializer.pyahu.io/guides/security/#sec-errors))
+- [ ] **SEC-08** Validation 400s carry errors with field and message, never the rejected value; request sizes bounded on purpose. ([step](https://initializer.pyahu.io/guides/security/#sec-errors))
+- [ ] **SEC-09** URLs that users supply go through a client with InetAddressFilter.externalAddresses(), no redirects and https only. ([step](https://initializer.pyahu.io/guides/security/#sec-ssrf))
+- [ ] **SEC-10** Pod runs non-root with a read-only root filesystem and /tmp emptyDir, drops ALL capabilities, uses RuntimeDefault and mounts no service account token. ([step](https://initializer.pyahu.io/guides/security/#sec-pod-hardening))
+- [ ] **SEC-11** The namespace enforces Pod Security restricted; a NetworkPolicy denies by default with explicit allows and blocks 169.254.169.254. ([step](https://initializer.pyahu.io/guides/security/#sec-pod-hardening))
+- [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))
+- [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))
+- [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. ([step](https://initializer.pyahu.io/guides/security/#sec-tls))

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=$(awk '/^      pyahu-cli:$/ { getline; gsub(/[^0-9.]/, ""); print; exit }' data/versions.yaml)
+version=$(cat examples/portal/.pyahu-version)
 test -n "$version"
 base="https://github.com/pyahu/cli/releases/download/v$version"
 cd "$RUNNER_TEMP"

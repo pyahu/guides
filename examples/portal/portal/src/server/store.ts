@@ -1,10 +1,9 @@
 import 'server-only';
-import { initialAccess, profileColumns } from './access';
 import { permits } from '@example/session-client/policy';
 import { hkdfSync } from 'node:crypto';
 import { CompactEncrypt, compactDecrypt } from 'jose';
 import { db, config, digest, opaque } from './config';
-import { type Grant, renew, revoke } from './provider';
+import { type Grant, renew, revoke, currentAccess } from './provider';
 import type { components } from '@example/session-client/schema';
 
 const key = (id: string) => new Uint8Array(hkdfSync('sha256', config().secret, id, 'portal-grant-v1', 32));
@@ -26,25 +25,16 @@ function refreshAt(grant: Grant) {
 
 export async function bind(sessionId: string, grant: Grant) {
   const handle = opaque();
-  const access = initialAccess(grant.subject);
-  await db().query(
-    `WITH member AS (
-    INSERT INTO portal_member(user_id,administrator,applications)
-    SELECT "userId",$5,$6 FROM "session" WHERE id=$2 ON CONFLICT (user_id) DO NOTHING
-  ) INSERT INTO portal_session (digest,session_id,grant_ciphertext,refresh_at) VALUES ($1,$2,$3,$4)`,
-    [
-      digest(handle),
-      sessionId,
-      await seal(sessionId, grant),
-      refreshAt(grant),
-      access.administrator,
-      JSON.stringify(access.applications),
-    ],
-  );
+  await db().query('INSERT INTO portal_session (digest,session_id,grant_ciphertext,refresh_at) VALUES ($1,$2,$3,$4)', [
+    digest(handle),
+    sessionId,
+    await seal(sessionId, grant),
+    refreshAt(grant),
+  ]);
   return handle;
 }
 
-type Row = components['schemas']['Session'] & {
+type Row = Omit<components['schemas']['Session'], 'access'> & {
   session_id: string;
   grant_ciphertext: string;
   due: boolean;
@@ -52,15 +42,17 @@ type Row = components['schemas']['Session'] & {
 };
 export async function read(handle: string) {
   const result = await resolveSession(handle);
-  return result?.profile ?? null;
+  if (!result) return null;
+  return { ...result.profile, access: await currentAccess(result.grant) };
 }
 export async function authorize(handle: string, app: string, action: 'view' | 'operate') {
-  const result = await resolveSession(handle, { app, action });
+  const result = await resolveSession(handle);
   if (!result) return { status: 401 } as const;
-  if (!result.token) return { status: 403 } as const;
-  return { status: 200, token: result.token } as const;
+  const access = await currentAccess(result.grant);
+  if (!permits(access, app, action)) return { status: 403 } as const;
+  return { status: 200, token: result.grant.access } as const;
 }
-async function resolveSession(handle: string, operation?: { app: string; action: 'view' | 'operate' }) {
+async function resolveSession(handle: string) {
   const client = await db().connect();
   try {
     await client.query('BEGIN');
@@ -70,9 +62,8 @@ async function resolveSession(handle: string, operation?: { app: string; action:
     } = await client.query<Row>(
       `
     SELECT p.session_id,p.grant_ciphertext,p.refresh_at<=now() AS due,
-      s."expiresAt"<=now() AS expired,${profileColumns}
+      s."expiresAt"<=now() AS expired,u.id AS "userId",u.name AS "displayName"
     FROM portal_session p JOIN "session" s ON s.id=p.session_id JOIN "user" u ON u.id=s."userId"
-    JOIN portal_member m ON m.user_id=u.id
     WHERE p.digest=$1 FOR UPDATE OF p`,
       [digest(handle)],
     );
@@ -80,11 +71,9 @@ async function resolveSession(handle: string, operation?: { app: string; action:
       await client.query('COMMIT');
       return null;
     }
-    const withAccess = operation && permits(row.access, operation.app, operation.action);
-    const grant =
-      !row.expired && (row.due || withAccess) ? await open(row.session_id, row.grant_ciphertext) : undefined;
+    const grant = !row.expired ? await open(row.session_id, row.grant_ciphertext) : undefined;
     const refreshed = row.due && grant ? await renew(grant) : undefined;
-    if (row.expired || refreshed === null) {
+    if (!grant || refreshed === null) {
       await client.query('DELETE FROM "session" WHERE id=$1', [row.session_id]);
       await client.query('COMMIT');
       return null;
@@ -96,10 +85,7 @@ async function resolveSession(handle: string, operation?: { app: string; action:
         refreshAt(refreshed),
       ]);
     await client.query('COMMIT');
-    return {
-      profile: { userId: row.userId, displayName: row.displayName, access: row.access },
-      token: withAccess ? (refreshed ?? grant)?.access : undefined,
-    };
+    return { profile: { userId: row.userId, displayName: row.displayName }, grant: refreshed ?? grant };
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;

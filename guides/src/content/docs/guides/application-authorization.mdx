@@ -1,0 +1,135 @@
+---
+title: Manage application access in ZITADEL
+description: Grant viewer or operator access in ZITADEL and verify the same decision in the portal and Spring Boot APIs.
+tableOfContents: { maxHeadingLevel: 2 }
+guide:
+  id: application-authorization
+  prefix: GRANT
+  state: draft
+  questions:
+    - id: GRANT-Q1
+      text: "Where do I give a user access to an app?"
+      answeredIn: grant-roles
+    - id: GRANT-Q2
+      text: "What stops someone calling the service directly?"
+      answeredIn: grant-enforcement
+    - id: GRANT-Q3
+      text: "How do I check that removing a role works?"
+      answeredIn: grant-revoke
+---
+import GuideStatus from '../../../components/GuideStatus.astro';
+import Checklist from '../../../components/Checklist.astro';
+import GuideReferences from '../../../components/GuideReferences.astro';
+
+A reviewer can sign in but sees no apps. Another can open Orders but cannot run its service test. Both sessions can be valid.
+
+Use ZITADEL project roles to explain each result and verify the decision with a direct API request.
+
+<GuideStatus guide="application-authorization" />
+
+<a id="grant-roles"></a>
+
+## 1. Where do I give a user access to an app?
+
+**In short:** Manage the user's project authorization in the ZITADEL console.
+
+### What's going on
+
+Authentication identifies a person. Authorization decides what that person may do.
+In the [portal example](/guides/frontend-portal/#zone-split), `orders.viewer` opens Orders and
+`orders.operator` also enables its service operation. Neither role opens Billing.
+
+### Do this
+
+1. In ZITADEL, open the project used by the web client. Add the role keys for each selected app
+   and enable role assertions. Use the same keys as the generated `pyahu.yaml`.
+2. With project administration rights, open Authorizations, choose the user, project and granting
+   organization, then assign `orders.viewer`. Add an operator role only when needed.
+3. Reload the portal. Account shows the effective application roles. An account with no matching grant
+   has no application access. The local CLI seeds `initialGrants` once for the example accounts.
+
+### When this is not for you
+
+- An application operator does not need ZITADEL administration rights.
+- Keep checks that depend on the order itself, such as ownership, in the service that owns the record.
+
+<a id="grant-enforcement"></a>
+
+## 2. What stops someone calling the service directly?
+
+**In short:** The portal and each web application's Spring service check the current grant independently.
+
+### What's going on
+
+A signed token can outlive a role change. The service validates the token before asking ZITADEL UserInfo
+for the current subject's roles. A hidden button only changes the interface.
+
+### Do this
+
+1. Set `OIDC_ISSUER_URI`, `OIDC_AUDIENCE` (the project ID) and `OIDC_ORGANIZATION_ID` (the granting
+   organization ID) consistently. Use the project ID, even when the display name differs.
+2. In the provider adapter, match the subject and read `urn:zitadel:iam:org:project:PROJECT_ID:roles`.
+   Check the exact role key and organization. Keep provider claim names out of React components.
+3. In Spring, inspect `ProjectAccess` and the REST or gRPC security configuration.
+   Both service tests require the app's operator role. Allow the server to reach UserInfo over HTTPS.
+   If verification fails, deny the operation. Monitor provider latency and availability.
+
+### When this is not for you
+
+- Backend-only verticals retain their own [Spring security rules](/guides/security/).
+- A workload token without a user needs an explicit machine policy. Do not treat it as a user grant.
+
+<a id="grant-revoke"></a>
+
+## 3. How do I check that removing a role works?
+
+**In short:** Repeat a protected request with the same unexpired token after changing the grant.
+
+### What's going on
+
+Getting a new token can hide a stale authorization decision. Reusing the token isolates the role change.
+The next request sees the change once ZITADEL returns the updated authorization.
+
+### Do this
+
+1. Use a disposable development account and record the original roles. Confirm that the operation succeeds.
+2. Remove its operator role in ZITADEL, leaving viewer access. Retry the request. The app can still open,
+   but the operation must fail. Remove viewer too and reload the app switcher.
+3. Restore the original development grants. When migrating an older portal, map approved grants in
+   ZITADEL before switching over. Local permission rows are ignored. Retain historical audit data
+   according to your requirements.
+
+### When this is not for you
+
+- Changing access does not erase data already displayed or downloaded.
+- A different provider needs its own mapping and revocation tests before it can replace ZITADEL.
+
+## Put it all together
+
+Use a generated monorepo with Orders first, REST enabled for Orders and a web app selected for it.
+
+### Compare two local users
+
+With the stack and service running, execute the same request as each local user from the project root.
+Keep shell tracing off and use only the local test credentials.
+
+```sh
+for user in developer reviewer; do
+  token=$(pyahu token --app portal-cli --user "$user") || exit 1
+  curl -sS -o /dev/null -w "$user %{http_code}\n" \
+    -H "Authorization: Bearer $token" http://localhost:8110/ping
+done
+unset token
+```
+
+**Check it:** for a project named `portal`, the initial developer gets 200 and the reviewer gets 403.
+For a different project name, change `portal-cli` to its CLI app name. A missing token returns 401.
+For gRPC, the equivalent denied call returns `PERMISSION_DENIED`.
+
+## Checklist
+
+<Checklist guide="application-authorization" />
+
+## References
+
+<GuideReferences guide="application-authorization" />

@@ -17,6 +17,19 @@ dependencies {
 // gRPC listens on its own port, with reflection on so grpcurl can list the methods (gRPC services guide, step 8).
 [[/grpc]]
 tasks.bootRun {
+[[#webService]]
+    // Read only the resource owner's organization. Client secrets stay with the portal.
+    val oidc = isolated.rootProject.projectDirectory.file(".env.oidc.local").asFile
+    doFirst {
+        if (oidc.isFile && "OIDC_ORGANIZATION_ID" !in environment) {
+            oidc.useLines { lines ->
+                lines.firstOrNull { it.startsWith("OIDC_ORGANIZATION_ID=") }?.let {
+                    environment("OIDC_ORGANIZATION_ID", it.substringAfter('=').trim('\''))
+                }
+            }
+        }
+    }
+[[/webService]]
     // A debugger attaches on localhost:[[debugPort]] (local development guide, step 9).
     debugOptions { port = [[debugPort]] }
     args(

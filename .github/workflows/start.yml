@@ -702,10 +702,13 @@ jobs:
             "$JDK_IMAGE" ./gradlew --no-daemon :orders:bootJar :billing:bootJar :inventory:bootJar
           pyahu up --no-global-config --no-input
           npm run setup
+          OIDC_ORGANIZATION_ID=$(node --env-file=.env.oidc.local -p 'process.env.OIDC_ORGANIZATION_ID ?? ""')
+          test -n "$OIDC_ORGANIZATION_ID"
+          export OIDC_ORGANIZATION_ID
           for pair in orders:8110 billing:8120; do
             name=${pair%:*}
             port=${pair#*:}
-            docker run -d --name "$name" --network host --add-host zitadel.localhost:127.0.0.1 \
+            docker run -d --name "$name" --network host -e OIDC_ORGANIZATION_ID --add-host zitadel.localhost:127.0.0.1 \
               -v "$PWD/verticals/$name/service/build/libs/$name-0.1.0.jar:/app.jar:ro" \
               -v "$PWD/.pyahu/local/certs/truststore.p12:/local-ca.p12:ro" "$JDK_IMAGE" \
               java -Djavax.net.ssl.trustStore=/local-ca.p12 -Djavax.net.ssl.trustStorePassword=pyahu-local \
@@ -713,4 +716,11 @@ jobs:
               --management.server.port="$((port+1))" --spring.grpc.server.port="$((port+2))"
             curl -fsS --retry 30 --retry-connrefused --retry-delay 2 "http://localhost:$port/readyz"
           done
+          # Even a direct API call must respect the current project authorization.
+          for pair in developer:200 reviewer:403; do
+            token=$(pyahu token --no-global-config --no-input --app store-cli --user "${pair%:*}")
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" http://localhost:8110/ping)
+            test "$code" = "${pair#*:}"
+          done
+          unset token
           npm run test:e2e

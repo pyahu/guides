@@ -16,7 +16,7 @@ check before production. The [release notes]([[releaseNotes]]) say how to move i
 
 ## Run it
 
-You need Java [[javaFeature]], Docker and the [Pyahu CLI](https://cli.pyahu.io/docs/installation/) [[pyahuCliVersion]] or
+You need Java [[javaFeature]], Docker and the [Pyahu CLI](https://cli.pyahu.io/docs/installation/) [[#portalEnabled]][[portalCliVersion]][[/portalEnabled]][[^portalEnabled]][[pyahuCliVersion]][[/portalEnabled]] or
 later. `pyahu.yaml` declares what the verticals need on the laptop; `pyahu up` starts it in a local k3d cluster and
 the verticals run next to it (local development guide, step 2; monorepo guide, step 8).
 
@@ -57,18 +57,16 @@ otherwise. The browser never receives an access token.
 [[/web]]
 [[/verticals]]
 
-### Assign access
+### Check access in ZITADEL
 
-1. Keep the local `developer` session open. Sign in as `reviewer` in a private window using the
-   local password in [pyahu.yaml](pyahu.yaml). New accounts start without applications.
-2. As `developer`, open [Users and access](https://localhost:3443/account/access). Check the local
-   user ID against the reviewer's Account page, then choose **Edit access**.
-3. Give one app **Viewer** access. Reload the private window. The reviewer can open the app.
-   Change the role to **Operator** to enable **Test service**. Select **No access** to revoke it.
+1. Sign in as `developer` and run the service test in any app.
+2. In a private window, sign in as `reviewer` using [pyahu.yaml](pyahu.yaml).
+   Only `[[reviewApp]]` opens. Running its service test requires the operator role.
+3. Manage project authorizations in ZITADEL. Reload the page after a change.
+   The CLI seeds these two accounts once. New users start without application access.
 
-The portal checks each request against PostgreSQL. Application roles and portal administration
-are independent. Administrators can edit other accounts only. Changes are recorded in
-`portal_access_log`. ZITADEL manages identities, passwords and sign-in.
+See [application authorization](https://initializer.pyahu.io/guides/application-authorization/)
+for role keys and a revocation test.
 
 The [Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal) provides the components.
 Edit shared navigation and appearance in `packages/platform-ui`. The app switcher discovers
@@ -80,12 +78,11 @@ For deployment, register the exact HTTPS callback at `/api/auth/callback/oidc`, 
 set the portal database and service addresses and route each path as in `scripts/edge.mjs`.
 The local credentials and proxy are for development only.
 
-Before the first sign-in outside local development, provision the tables in
-[scripts/migrate.mjs](scripts/migrate.mjs) using your migration process. Set `PORTAL_BOOTSTRAP_ISSUER`
-to the exact OIDC issuer and `PORTAL_BOOTSTRAP_SUBJECT` to a verified administrator's stable subject.
-Remove both settings after onboarding. Only the matching new account gets initial admin and operator roles.
-Keep the Spring APIs private and enforce service permissions separately. Direct API clients such as
-`pyahu token` use the service's own policy. The sample ping accepts any valid token for its audience.
+Provision the tables in [scripts/migrate.mjs](scripts/migrate.mjs) before the first sign-in.
+Set OIDC_ORGANIZATION_ID to the granting organization ID on the portal and each service with a web app.
+Local bootRun reads this value from .env.oidc.local. In production also set OIDC_ISSUER_URI and
+OIDC_AUDIENCE to the same issuer and project ID on both sides. Allow outbound HTTPS to the issuer.
+Both REST and gRPC check the current operator grant on the service test, including direct API calls.
 
 Check with `npm run api:check`, `npm run verify` and `npm run build`. To test the full sign-in flow,
 stop the web dev server, leave the stack and services running, install Chromium with

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Pyahu monorepo portal session
-  version: 0.2.0
+  version: 0.3.0
   description: |
     Browser contract for the generated portal and the reference workspace in ADR 0011.
     The portal owns the provider callback and refresh. Neither is a zone API.
@@ -37,65 +37,13 @@ paths:
               example:
                 userId: user-42
                 displayName: Jordan
-                access: { administrator: false, revision: 1, applications: [{ app: orders, role: viewer }] }
+                access: { applications: [{ app: orders, role: viewer }] }
         '401':
           $ref: '#/components/responses/SignedOut'
         '403':
           $ref: '#/components/responses/Denied'
         '503':
           $ref: '#/components/responses/Unavailable'
-  /api/platform/members:
-    get:
-      operationId: listMembers
-      summary: List signed-in accounts and their portal roles as an administrator
-      security: [{portalSession: []}]
-      parameters:
-        - name: after
-          in: query
-          schema: { type: string, minLength: 1, maxLength: 128 }
-      responses:
-        '200':
-          description: A page of up to 25 accounts ordered by local user ID
-          headers:
-            Cache-Control:
-              $ref: '#/components/headers/Private'
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [members]
-                properties:
-                  members:
-                    type: array
-                    items: { $ref: '#/components/schemas/Session' }
-                  next: { type: string }
-        '400': { description: Invalid cursor }
-        '401': { $ref: '#/components/responses/SignedOut' }
-        '403': { $ref: '#/components/responses/Denied' }
-        '503': { $ref: '#/components/responses/Unavailable' }
-    post:
-      operationId: updateMember
-      summary: Replace another member's portal access if its revision is current
-      security: [{portalSession: []}]
-      parameters:
-        - $ref: '#/components/parameters/Mutation'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/Change'
-      responses:
-        '204':
-          description: Access updated and recorded
-          headers:
-            Cache-Control:
-              $ref: '#/components/headers/Private'
-        '400': { description: Invalid member, role or application }
-        '401': { $ref: '#/components/responses/SignedOut' }
-        '403': { $ref: '#/components/responses/Denied' }
-        '409': { description: Reload the member before editing again }
-        '503': { $ref: '#/components/responses/Unavailable' }
   /api/platform/login:
     post:
       operationId: startPortalLogin
@@ -193,15 +141,11 @@ components:
     Access:
       type: object
       additionalProperties: false
-      required: [administrator, applications, revision]
+      required: [applications]
       properties:
-        administrator:
-          type: boolean
-          description: Manage other accounts independently of application roles.
-        revision: { type: integer, minimum: 0 }
         applications:
           type: array
-          description: One entry per granted app. An absent app has no access.
+          description: Current provider grants for registered applications. An absent app has no access.
           items:
             type: object
             additionalProperties: false
@@ -209,13 +153,6 @@ components:
             properties:
               app: { type: string }
               role: { type: string, enum: [viewer, operator] }
-    Change:
-      type: object
-      additionalProperties: false
-      required: [userId, access]
-      properties:
-        userId: { type: string, minLength: 1, maxLength: 128 }
-        access: { $ref: '#/components/schemas/Access' }
     Session:
       type: object
       additionalProperties: false

@@ -1,6 +1,7 @@
 // Local resource servers. Only public issuer settings cross this process boundary.
 import { createServer } from 'node:http';
 import { createServer as createGrpcServer } from 'node:http2';
+import { zitadelRole } from '../portal/src/server/access.ts';
 import { createHash } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { connectNodeAdapter } from '@connectrpc/connect-node';
@@ -10,12 +11,13 @@ import { products } from '../verticals/catalog/api/products.ts';
 import { Orders } from '../verticals/orders/api/orders.ts';
 
 const issuer = process.env.OIDC_ISSUER_URI;
+const organization = process.env.OIDC_ORGANIZATION_ID;
 const audience = process.env.OIDC_AUDIENCE;
 const clientId = process.env.OIDC_CLIENT_ID;
-if (issuer !== 'https://zitadel.localhost' || !audience || !clientId)
+if (issuer !== 'https://zitadel.localhost' || !audience || !organization || !clientId)
   throw new Error('Expected the local ZITADEL stack');
 const keys = createRemoteJWKSet(new URL('/oauth/v2/keys', issuer));
-async function authorize(header: string | undefined | null) {
+async function authorize(app: string, header: string | undefined | null) {
   if (!header?.startsWith('Bearer ')) return;
   try {
     const { payload } = await jwtVerify(header.slice(7), keys, {
@@ -24,7 +26,16 @@ async function authorize(header: string | undefined | null) {
       algorithms: ['RS256'],
       requiredClaims: ['sub', 'exp'],
     });
-    if (payload.sub && (payload.client_id ?? payload.azp) === clientId) return payload.sub;
+    if (!payload.sub || (payload.client_id ?? payload.azp) !== clientId) return;
+    const response = await fetch(issuer + '/oidc/v1/userinfo', {
+      headers: { authorization: header },
+      redirect: 'error',
+      cache: 'no-store',
+      signal: AbortSignal.timeout(2000),
+    });
+    if (!response.ok) return;
+    const claims = await response.json();
+    if (claims.sub === payload.sub && zitadelRole(claims, audience!, organization!, app)) return payload.sub;
   } catch {
     // Reject without logging credentials or provider details.
   }
@@ -44,7 +55,7 @@ function purchases(subject: string) {
 function rest(port: number, path: string, list: (subject: string) => unknown) {
   createServer(async (req, res) => {
     if (req.method !== 'GET' || req.url !== path) return res.writeHead(404).end();
-    const subject = await authorize(req.headers.authorization);
+    const subject = await authorize('orders', req.headers.authorization);
     if (!subject) return res.writeHead(403).end();
     res
       .writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' })
@@ -61,7 +72,7 @@ createGrpcServer(
     routes(router) {
       router.service(InvoiceService, {
         async listInvoices(_, ctx) {
-          const subject = await authorize(ctx.requestHeader.get('authorization'));
+          const subject = await authorize('billing', ctx.requestHeader.get('authorization'));
           if (!subject) throw new ConnectError('Denied', Code.PermissionDenied);
           return {
             invoices: purchases(subject).map(({ reference, amountCents }, i) => ({

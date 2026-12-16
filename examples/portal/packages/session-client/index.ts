@@ -3,8 +3,8 @@ import createClient from 'openapi-fetch';
 import type { components, paths } from './schema';
 import type { routes } from './policy';
 
-export const api = createClient<paths>({ cache: 'no-store', credentials: 'same-origin', redirect: 'error' });
-export const mutation = { header: { 'X-Pyahu-Request': '1' } } as const;
+const api = createClient<paths>({ cache: 'no-store', credentials: 'same-origin', redirect: 'error' });
+const mutation = { header: { 'X-Pyahu-Request': '1' } } as const;
 type Session = components['schemas']['Session'];
 type Status =
   | Session
@@ -41,7 +41,6 @@ export function useSession(path: (typeof routes)[number]) {
       else if (
         data &&
         Array.isArray(data.access?.applications) &&
-        typeof data.access.administrator === 'boolean' &&
         typeof data.userId === 'string' &&
         typeof data.displayName === 'string'
       ) {

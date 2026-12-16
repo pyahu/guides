@@ -10,7 +10,7 @@ option java_package = "[[grpcPackage]]";
 service PingService {
   // Answers with pong.
 [[#oidc]]
-  // Errors: UNAUTHENTICATED (no valid token).
+  // Errors: UNAUTHENTICATED (no valid token)[[#webService]], PERMISSION_DENIED (missing operator access)[[/webService]].
 [[/oidc]]
   rpc Ping(PingRequest) returns (PingResponse);
 }

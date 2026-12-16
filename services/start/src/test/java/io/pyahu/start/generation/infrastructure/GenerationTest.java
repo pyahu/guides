@@ -626,6 +626,10 @@ class GenerationTest {
                 .containsKeys(
                         "packages/platform-ui/portal.tsx",
                         "portal/src/server/auth.ts",
+                        "portal/src/server/access.ts",
+                        "portal/src/app/account/access/page.tsx",
+                        "portal/src/app/api/platform/members/route.ts",
+                        "e2e/access.spec.ts",
                         "verticals/order-history/web/src/app/page.tsx",
                         "verticals/billing/web/src/app/page.tsx",
                         "portal/src/app/api/platform/services/order-history/route.ts",
@@ -640,7 +644,10 @@ class GenerationTest {
         assertThat(files.get("verticals/order-history/api/client.ts"))
                 .contains("127.0.0.1:8120", "API_ORDER_HISTORY_REST_URL");
         assertThat(files.get("verticals/billing/api/client.ts")).contains("127.0.0.1:8132", "createGrpcTransport");
-        assertThat(files.get("pyahu.yaml")).contains("portal_sessions", "shop-web", "shop-cli", "order_history");
+        assertThat(files.get("portal/src/app/api/platform/services/order-history/route.ts"))
+                .contains("operation('order-history', ping)");
+        assertThat(files.get("pyahu.yaml"))
+                .contains("username: reviewer", "portal_sessions", "shop-web", "shop-cli", "order_history");
         assertThat(files.get("scripts/settings.mjs")).contains("audience = 'shop'");
         assertThat(files.get(".github/workflows/ci.yml")).contains("needs: [build, vertical, web]");
         var plain = recipe.describe(MonorepoRequest.of(Map.of("auth", "oidc", "verticals", "orders")), baseline);

@@ -75,7 +75,7 @@ test('protects the grant, consumes the callback once and renews across replicas'
   expect(response.status()).toBe(200);
   expect(response.headers()['cache-control']).toBe('private, no-store');
   const profile = await response.json();
-  expect(Object.keys(profile).sort()).toEqual(['displayName', 'userId']);
+  expect(Object.keys(profile).sort()).toEqual(['access', 'displayName', 'userId']);
   const account = await db.query(
     'SELECT "idToken" IS NULL AND "accessToken" IS NULL AND "refreshToken" IS NULL AS clean FROM account WHERE "userId"=$1',
     [profile.userId],

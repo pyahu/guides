@@ -21,6 +21,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/platform/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List signed-in accounts and their portal roles as an administrator */
+        get: operations["listMembers"];
+        put?: never;
+        /** Replace another member's portal access if its revision is current */
+        post: operations["updateMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/platform/login": {
         parameters: {
             query?: never;
@@ -69,7 +87,23 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        Access: {
+            /** @description Manage other accounts independently of application roles. */
+            administrator: boolean;
+            revision: number;
+            /** @description One entry per granted app. An absent app has no access. */
+            applications: {
+                app: string;
+                /** @enum {string} */
+                role: "viewer" | "operator";
+            }[];
+        };
+        Change: {
+            userId: string;
+            access: components["schemas"]["Access"];
+        };
         Session: {
+            access: components["schemas"]["Access"];
             /** @description Stable local identifier mapped to the issuer and subject. */
             userId: string;
             /** @description Plain text for display only. */
@@ -137,7 +171,17 @@ export interface operations {
                     /**
                      * @example {
                      *       "userId": "user-42",
-                     *       "displayName": "Jordan"
+                     *       "displayName": "Jordan",
+                     *       "access": {
+                     *         "administrator": false,
+                     *         "revision": 1,
+                     *         "applications": [
+                     *           {
+                     *             "app": "orders",
+                     *             "role": "viewer"
+                     *           }
+                     *         ]
+                     *       }
                      *     }
                      */
                     "application/json": components["schemas"]["Session"];
@@ -145,6 +189,85 @@ export interface operations {
             };
             401: components["responses"]["SignedOut"];
             403: components["responses"]["Denied"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    listMembers: {
+        parameters: {
+            query?: {
+                after?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description A page of up to 25 accounts ordered by local user ID */
+            200: {
+                headers: {
+                    "Cache-Control": components["headers"]["Private"];
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        members: components["schemas"]["Session"][];
+                        next?: string;
+                    };
+                };
+            };
+            /** @description Invalid cursor */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["SignedOut"];
+            403: components["responses"]["Denied"];
+            503: components["responses"]["Unavailable"];
+        };
+    };
+    updateMember: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Required on same-origin mutations. This fixed marker is public. */
+                "X-Pyahu-Request": components["parameters"]["Mutation"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Change"];
+            };
+        };
+        responses: {
+            /** @description Access updated and recorded */
+            204: {
+                headers: {
+                    "Cache-Control": components["headers"]["Private"];
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid member */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["SignedOut"];
+            403: components["responses"]["Denied"];
+            /** @description Reload the member before editing again */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             503: components["responses"]["Unavailable"];
         };
     };

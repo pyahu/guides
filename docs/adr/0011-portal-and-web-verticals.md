@@ -117,6 +117,26 @@ The [image tests](../../examples/portal/scripts/images.mjs) check standalone bui
 during a release change and an unavailable web vertical. The [edge tests](../../examples/portal/tests/edge.test.ts)
 check the credential boundary between the portal and the web servers.
 
+## Application access
+
+ZITADEL verifies identity. The portal stores permissions by local user ID, linked to one verified
+issuer and subject. A first login creates an account without grants. The local launcher pins the
+developer from the local issuer. In a deployed portal the operator explicitly names the initial
+issuer and subject. Bootstrap applies once per user. Subsequent sign-ins preserve edits.
+
+| Permission | Effect |
+| --- | --- |
+| No grant | The app is absent from navigation. Its portal operations return 403. |
+| Viewer | Open the assigned app and read the reference records. |
+| Operator | Viewer access plus JSON export in the reference or a service test in a generated app. |
+| Portal administrator | List accounts and change other users' roles at `/account/access`. |
+
+The browser uses the [session contract](../contracts/portal-session.openapi.yaml) to display choices.
+The server reads current grants before forwarding each operation. Revocation affects the next request.
+Reload to update an open view immediately. Member updates use a revision check and lock both accounts
+in a consistent order. The change and audit record commit together. The portal has no endpoint for
+password management. Services remain responsible for their own direct callers and resource ownership.
+
 ## How the generator is tested
 
 The generator reuses the portal, shared UI and lockfile from the example. It replaces the example's

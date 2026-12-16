@@ -18,6 +18,8 @@ releases:
       run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load.
       In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal,
       sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo.
+      Portal administrators can grant Viewer or Operator access per application. The generated README
+      explains how to try both roles with two local ZITADEL accounts.
     actions:
       - id: frontend-agents
         kind: optional

@@ -63,7 +63,8 @@ val engineResources = tasks.register<Sync>("engineResources") {
     from(rootProject.file("examples/portal")) {
         include(
             "portal/public/*.svg", "portal/src/server/*.ts", "portal/src/app/*.tsx",
-            "portal/src/app/account/page.tsx", "portal/src/app/api/auth/callback/oidc/route.ts",
+            "portal/src/app/account/page.tsx", "portal/src/app/account/access/*.tsx",
+            "portal/src/app/api/platform/members/route.ts", "portal/src/app/api/auth/callback/oidc/route.ts",
             "portal/src/app/api/platform/login/route.ts", "portal/src/app/api/platform/logout/route.ts",
             "portal/src/app/api/platform/session/route.ts", "portal/tsconfig.json", "portal/next.config.mjs",
             "portal/AGENTS.md", "portal/package.json", "packages/platform-ui/*.tsx",
@@ -72,7 +73,7 @@ val engineResources = tasks.register<Sync>("engineResources") {
             "scripts/build.mjs", "scripts/edge.mjs", "scripts/local.mjs", "scripts/migrate.mjs",
             "scripts/setup.mjs", "scripts/zones.mjs", "scripts/registry.mjs", "scripts/next.mjs",
             "package.json", "package-lock.json", "tsconfig.json", "eslint.config.mjs", "prettier.config.mjs",
-            "tests/provider.test.ts", "e2e/login.ts", ".node-version", "Dockerfile", ".dockerignore", "playwright.config.ts",
+            "tests/provider.test.ts", "tests/access.test.ts", "e2e/login.ts", "e2e/access.spec.ts", ".node-version", "Dockerfile", ".dockerignore", "playwright.config.ts",
         )
         exclude("portal/src/server/operation.ts", "packages/platform-ui/records.tsx", "packages/session-client/records.d.ts")
         into("templates/portal-kit")

@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export async function login(page: Page) {
+export async function login(page: Page, account: 'developer' | 'reviewer' = 'developer') {
   const origin = 'https://localhost:3443';
   const user = page.locator('input[name=loginName]');
   await user.waitFor();
@@ -18,10 +18,10 @@ export async function login(page: Page) {
     }).toPass({ timeout: 10000 });
     await submit.click();
   };
-  await enter(user, 'developer');
+  await enter(user, account);
   const password = page.locator('input[type=password]');
   await password.waitFor();
   expect(new URL(page.url()).origin).toBe('https://zitadel.localhost');
-  await enter(password, 'Developer1!');
+  await enter(password, account === 'developer' ? 'Developer1!' : 'Reviewer1!');
   return loginCookie;
 }

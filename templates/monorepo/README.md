@@ -25,7 +25,7 @@ the verticals run next to it (local development guide, step 2; monorepo guide, s
 pyahu certs trust                    # once per machine, so the browser trusts https://*.localhost
 pyahu up                             # the dependencies of every vertical
 ./gradlew :<vertical>:bootRun        # one vertical, on its own ports; run several side by side[[#oidc]]
-token=$(pyahu token)                 # the user developer, signed in to ZITADEL without a browser[[/oidc]]
+token=$(pyahu token[[#portalEnabled]] --app [[name]]-cli --user developer[[/portalEnabled]])                 # the user developer, signed in to ZITADEL without a browser[[/oidc]]
 pyahu down                           # removes the cluster; its data stays on disk for the next pyahu up
 ```
 
@@ -57,6 +57,19 @@ otherwise. The browser never receives an access token.
 [[/web]]
 [[/verticals]]
 
+### Assign access
+
+1. Keep the local `developer` session open. Sign in as `reviewer` in a private window using the
+   local password in [pyahu.yaml](pyahu.yaml). New accounts start without applications.
+2. As `developer`, open [Users and access](https://localhost:3443/account/access). Check the local
+   user ID against the reviewer's Account page, then choose **Edit access**.
+3. Give one app **Viewer** access. Reload the private window. The reviewer can open the app.
+   Change the role to **Operator** to enable **Test service**. Select **No access** to revoke it.
+
+The portal checks each request against PostgreSQL. Application roles and portal administration
+are independent. Administrators can edit other accounts only. Changes are recorded in
+`portal_access_log`. ZITADEL manages identities, passwords and sign-in.
+
 The [Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal) provides the components.
 Edit shared navigation and appearance in `packages/platform-ui`. The app switcher discovers
 `verticals/*/web/package.json`. Run `npm run api` after changing a contract or adding a web package.
@@ -66,6 +79,13 @@ Keep `.env.oidc.local`, `.env.portal.local` and `.pyahu/` private. Only the port
 For deployment, register the exact HTTPS callback at `/api/auth/callback/oidc`, use a secret manager,
 set the portal database and service addresses and route each path as in `scripts/edge.mjs`.
 The local credentials and proxy are for development only.
+
+Before the first sign-in outside local development, provision the tables in
+[scripts/migrate.mjs](scripts/migrate.mjs) using your migration process. Set `PORTAL_BOOTSTRAP_ISSUER`
+to the exact OIDC issuer and `PORTAL_BOOTSTRAP_SUBJECT` to a verified administrator's stable subject.
+Remove both settings after onboarding. Only the matching new account gets initial admin and operator roles.
+Keep the Spring APIs private and enforce service permissions separately. Direct API clients such as
+`pyahu token` use the service's own policy. The sample ping accepts any valid token for its audience.
 
 Check with `npm run api:check`, `npm run verify` and `npm run build`. To test the full sign-in flow,
 stop the web dev server, leave the stack and services running, install Chromium with

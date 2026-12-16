@@ -11,6 +11,7 @@ import {
   ArrowRight,
   House,
   UserRound,
+  UsersRound,
   LogOut,
   Moon,
   Sun,
@@ -19,13 +20,19 @@ import {
 } from 'lucide-react';
 import { AppShell, Badge, Breadcrumbs, Button, Card, DataState, KeyValueList, PageHeader } from '@pyahu/react';
 import { AppSwitcher, Sidebar, UserMenu, PermissionDenied, SessionExpired } from '@pyahu/react/portal';
-import type { routes } from '@example/session-client/policy';
+import type { components } from '@example/session-client/schema';
+import { permits, type routes } from '@example/session-client/policy';
 import { useSession } from '@example/session-client';
 
 const labels = {
   en: {
     home: 'Overview',
     profile: 'Account',
+    members: 'Users and access',
+    none: 'No applications assigned. Ask a portal administrator for access.',
+    restricted: 'Ask an administrator for access to this page.',
+    viewer: 'Viewer',
+    operator: 'Operator',
     account: 'User menu',
     menu: 'Menu',
     portal: 'Portal',
@@ -63,6 +70,11 @@ const labels = {
   pt: {
     home: 'Visão geral',
     profile: 'Conta',
+    members: 'Usuários e acessos',
+    none: 'Nenhum aplicativo atribuído. Solicite acesso a um administrador do portal.',
+    restricted: 'Solicite acesso a esta página a um administrador.',
+    viewer: 'Leitor',
+    operator: 'Operador',
     account: 'Menu do usuário',
     menu: 'Menu',
     portal: 'Portal',
@@ -124,25 +136,34 @@ export default function Portal({
 }: {
   sample?: boolean;
   path: Path;
-  children?: (pt: boolean, check: () => void) => ReactNode;
+  children?: (pt: boolean, check: () => void, session: components['schemas']['Session']) => ReactNode;
 }) {
   const { state, signIn, signOut, check } = useSession(path);
   const [language, theme] = useSyncExternalStore(listen, preferences, () => 'en,dark').split(',');
   const pt = language === 'pt',
     light = theme === 'light';
   const t = pt ? labels.pt : labels.en;
-  const applications = zones.map((zone) => ({
-    href: zone.href,
-    label: pt ? zone.pt : zone.en,
-    icon: zone.id === 'orders' ? <Package /> : zone.id === 'billing' ? <Receipt /> : <LayoutGrid />,
-  }));
+  const session = typeof state === 'object' ? state : undefined;
+  const managing = path === '/account/access';
+  const zone = zones.find((z) => path === z.href || path.startsWith(z.href + '/'));
+  const applications = zones
+    .filter((zone) => session && permits(session.access, zone.id, 'view'))
+    .map((zone) => ({
+      id: zone.id,
+      href: zone.href,
+      label: pt ? zone.pt : zone.en,
+      icon: zone.id === 'orders' ? <Package /> : zone.id === 'billing' ? <Receipt /> : <LayoutGrid />,
+    }));
   const current = applications.find((app) => path === app.href || path.startsWith(app.href + '/'));
   // Next Link adds the current basePath. Crossing to the portal needs document navigation.
-  const HomeLink = current ? 'a' : Link;
-  const title = current?.label ?? (path === '/' ? t.home : t.profile);
+  const HomeLink = zone ? 'a' : Link;
+  const denied = managing ? !session?.access.administrator : !!zone && !current;
+  const title = denied ? t.denied : (current?.label ?? (path === '/' ? t.home : managing ? t.members : t.profile));
+  const role = session?.access.applications.find((entry) => entry.app === current?.id)?.role;
   const links = [
     { href: '/', label: t.home, icon: <House /> },
     ...applications,
+    ...(session?.access.administrator ? [{ href: '/account/access', label: t.members, icon: <UsersRound /> }] : []),
     { href: '/account', label: t.profile, icon: <UserRound /> },
   ];
   useEffect(() => {
@@ -254,14 +275,28 @@ export default function Portal({
             <PageHeader
               title={path === '/' ? t.title : title}
               description={path === '/' ? t.subtitle : state.displayName}
-              actions={sample ? <Badge>{t.sample}</Badge> : <Badge tone="positive">{t.session}</Badge>}
+              actions={
+                role && !denied ? (
+                  <Badge>
+                    {t[role]}
+                    {sample ? ' · ' + t.sample : ''}
+                  </Badge>
+                ) : sample ? (
+                  <Badge>{t.sample}</Badge>
+                ) : (
+                  <Badge tone="positive">{t.session}</Badge>
+                )
+              }
             />
-            {children ? (
-              <div key={state.userId}>{children(pt, check)}</div>
+            {denied ? (
+              <PermissionDenied title={t.restricted} />
+            ) : children ? (
+              <div key={state.userId + ':' + state.access.revision}>{children(pt, check, state)}</div>
             ) : (
               <>
                 {path === '/' && (
                   <div className="apps">
+                    {applications.length === 0 && <p>{t.none}</p>}
                     {applications.map((app) => (
                       <a key={app.href} href={app.href}>
                         {app.icon}

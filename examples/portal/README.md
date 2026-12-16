@@ -20,7 +20,7 @@ npm run dev
 ```
 
 1. Open [open orders](https://localhost:3443/orders/open) and choose **Sign in with ZITADEL**.
-   Use the test user under `services.zitadel.users` in [pyahu.yaml](pyahu.yaml).
+   Use the `developer` test user under `services.zitadel.users` in [pyahu.yaml](pyahu.yaml).
    The browser returns to the same filter.
 2. Switch the theme and language. Open Billing from the app switcher. Compare its order references
    with the [orders list](https://localhost:3443/orders).
@@ -53,6 +53,18 @@ The browser holds an opaque HTTP-only session cookie. The portal maps each autho
 operation. The [local services](scripts/resources.ts) check the access token separately and derive
 the sample records from its subject. Replace these examples with your own services, authorization
 rules and protected network connections before deploying.
+
+## Try a second account
+
+Keep `developer` signed in. Open the portal in a private window as `reviewer` using the
+local credentials in [pyahu.yaml](pyahu.yaml). This registers the account without application access.
+In the first window open [Users and access](https://localhost:3443/account/access), confirm the
+reviewer's local ID and grant **Viewer** for Orders. Reload the private window. Orders appears,
+Billing stays hidden and its API denies access. **Operator** also enables the JSON export.
+Portal administrators manage other accounts independently of their own application roles.
+
+See [the access policy](../../docs/adr/0011-portal-and-web-verticals.md#application-access)
+for bootstrap, enforcement and revocation. Browser tests use the dedicated local reviewer account.
 
 ## Build and verify
 

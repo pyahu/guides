@@ -67,6 +67,10 @@ services:
     users:
       - username: developer
         password: Developer1!
+[[#portalEnabled]]
+      - username: reviewer
+        password: Reviewer1!
+[[/portalEnabled]]
 [[/oidc]]
   lgtm:
     image: [[lgtmImage]]

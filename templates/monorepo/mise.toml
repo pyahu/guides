@@ -65,7 +65,7 @@ run = "bash verticals/[[name]]/service/deploy/overlays/local/deploy.sh"
 
 [tasks.token]
 description = "Print an access token of the user developer, signed in to ZITADEL without a browser"
-run = "pyahu token"
+run = "pyahu token[[#portalEnabled]] --app [[name]]-cli --user developer[[/portalEnabled]]"
 [[/oidc]]
 
 [tasks.check]

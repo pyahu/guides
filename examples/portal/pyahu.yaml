@@ -24,3 +24,5 @@ services:
     users:
       - username: developer
         password: Developer1!
+      - username: reviewer
+        password: Reviewer1!

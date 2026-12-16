@@ -19,6 +19,9 @@ const server = createServer({
 const settings = {
   ...parseEnv(readFileSync('.env.oidc.local', 'utf8')),
   ...parseEnv(readFileSync('.env.portal.local', 'utf8')),
+  // The local CLI provisions this fixed subject in the local realm only.
+  PORTAL_BOOTSTRAP_ISSUER: 'https://zitadel.localhost',
+  PORTAL_BOOTSTRAP_SUBJECT: 'developer',
 };
 const runtime = {
   PATH: process.env.PATH,

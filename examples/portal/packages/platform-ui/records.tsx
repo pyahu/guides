@@ -6,6 +6,7 @@ import { Badge, Button, Card, DataState } from '@pyahu/react';
 
 import type { RecordLine, RecordEndpoint } from '@example/session-client/records';
 type Props = {
+  canExport: boolean;
   endpoint: RecordEndpoint;
   pt: boolean;
   open: boolean;
@@ -17,7 +18,7 @@ export function Records(props: Props) {
   const [attempt, retry] = useState(0);
   return <Load key={attempt} {...props} retry={() => retry(attempt + 1)} />;
 }
-function Load({ endpoint, pt, open, onExpired, pending, done, retry }: Props & { retry: () => void }) {
+function Load({ canExport, endpoint, pt, open, onExpired, pending, done, retry }: Props & { retry: () => void }) {
   const [data, setData] = useState<RecordLine[] | 'error' | 'denied'>();
   useEffect(() => {
     const abort = new AbortController();
@@ -89,6 +90,11 @@ function Load({ endpoint, pt, open, onExpired, pending, done, retry }: Props & {
             </li>
           ))}
         </ul>
+      )}
+      {canExport && (
+        <a className="export" href={endpoint + '/export'} download>
+          {pt ? 'Exportar todos em JSON' : 'Export all as JSON'}
+        </a>
       )}
     </Card>
   );

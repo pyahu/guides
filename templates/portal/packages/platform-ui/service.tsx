@@ -3,11 +3,27 @@ import { useState } from 'react';
 import { Button, Card, DataState, KeyValueList } from '@pyahu/react';
 import { PermissionDenied } from '@pyahu/react/portal';
 import Portal from './portal';
+import { permits } from '@example/session-client/policy';
 
 type Props = { name: string; protocol: string };
 export default function Service({ name, protocol }: Props) {
   return (
-    <Portal path={'/' + name}>{(pt, check) => <Ping name={name} protocol={protocol} pt={pt} check={check} />}</Portal>
+    <Portal path={'/' + name}>
+      {(pt, check, session) =>
+        permits(session.access, name, 'operate') ? (
+          <Ping name={name} protocol={protocol} pt={pt} check={check} />
+        ) : (
+          <Card>
+            <h2>
+              {name} · {protocol}
+            </h2>
+            <p>
+              {pt ? 'O teste do serviço requer o perfil Operador.' : 'Testing this service requires the Operator role.'}
+            </p>
+          </Card>
+        )
+      }
+    </Portal>
   );
 }
 
@@ -30,8 +46,10 @@ function Ping({ name, protocol, pt, check }: Props & { pt: boolean; check: () =>
       if (response.status === 401) {
         setResult('idle');
         check();
-      } else if (response.status === 403) setResult('denied');
-      else if (response.ok) setResult(await response.json());
+      } else if (response.status === 403) {
+        setResult('denied');
+        check();
+      } else if (response.ok) setResult(await response.json());
       else setResult('error');
     } catch {
       setResult('error');

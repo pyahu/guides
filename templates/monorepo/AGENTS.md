@@ -81,7 +81,7 @@ mise run dev:<vertical>                # the stack and one vertical
 pyahu up                               # the stack alone, as deps:up does
 pyahu validate                         # check pyahu.yaml without starting anything
 ./gradlew :<vertical>:bootRun          # one vertical, against it[[#oidc]]
-pyahu token                            # an access token of the user developer, for curl and grpcurl[[/oidc]]
+pyahu token[[#portalEnabled]] --app [[name]]-cli --user developer[[/portalEnabled]]                            # an access token of the user developer, for curl and grpcurl[[/oidc]]
 ./gradlew spotlessApply                # format
 ```
 

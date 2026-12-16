@@ -305,7 +305,12 @@ export function Starter({
                   </label>
                 ))}
               </div>
-              <small>{rejected(field.id).join('; ') || field.description}</small>
+              <small>
+                {rejected(field.id).join('; ') || field.description}
+                {field.id === 'frontend' && values.frontend === 'nextjs' && (
+                  <> Includes standalone CSS from the <a href="https://design.pyahu.io/docs/#install-the-packages">Pyahu Design System</a>.</>
+                )}
+              </small>
             </div>
           ))}
           {'api' in request && (

@@ -82,6 +82,8 @@ test('the files of the options show before any click, in a tree', async ({ page 
 
 test('Next.js previews the standalone Pyahu styles and the service status page', async ({ page }) => {
   await page.goto('/?frontend=nextjs');
+  const design = page.getByRole('link', { name: 'Pyahu Design System' });
+  await expect(design).toHaveAttribute('href', 'https://design.pyahu.io/docs/#install-the-packages');
   await page.getByRole('button', { name: 'Expand all' }).click();
   const files = page.getByRole('tree', { name: 'Files' });
   await files.getByRole('treeitem', { name: 'pyahu.css', exact: true }).click();
@@ -90,6 +92,8 @@ test('Next.js previews the standalone Pyahu styles and the service status page',
   await expect(css).toContainText('.py-button--primary');
   await files.getByRole('treeitem', { name: 'page.tsx', exact: true }).click();
   await expect(page.getByLabel('Contents of frontends/web/src/app/page.tsx')).toContainText('Service connection');
+  await page.getByRole('radiogroup', { name: 'Frontend' }).getByRole('radio', { name: 'None' }).check();
+  await expect(design).toHaveCount(0);
 });
 
 test('a change of option marks the files it adds and keeps the link', async ({ page }) => {

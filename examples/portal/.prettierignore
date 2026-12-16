@@ -1,5 +1,7 @@
 package-lock.json
-src/api/schema.d.ts
+packages/session-client/schema.d.ts
+packages/session-client/zones.json
+verticals/*/api/gen/
 .pyahu/
 next-env.d.ts
 .next/

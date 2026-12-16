@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { allowed, destination } from '../src/policy';
+import { allowed, destination } from '../packages/session-client/policy';
 
 it('accepts only registered pages and no extra parameters', () => {
   for (const path of ['/', '/account']) expect(destination({ returnTo: path })).toBe(path);

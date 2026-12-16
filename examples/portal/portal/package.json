@@ -1,0 +1,16 @@
+{
+  "name": "@example/portal",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "next typegen && tsc --noEmit",
+    "build": "next build"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "next": "16.5.2",
+    "@example/platform-ui": "0.1.0",
+    "@example/session-client": "0.1.0"
+  }
+}

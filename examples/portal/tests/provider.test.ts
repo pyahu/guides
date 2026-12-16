@@ -1,6 +1,6 @@
 import { it, expect, vi, beforeAll } from 'vitest';
 import { generateKeyPair, SignJWT, createRemoteJWKSet } from 'jose';
-import { verifiedGrant, renew } from '../src/server/provider';
+import { verifiedGrant, renew } from '../portal/src/server/provider';
 import * as oidc from 'openid-client';
 vi.mock('server-only', () => ({}));
 vi.mock('jose', async (importOriginal) => ({
@@ -12,7 +12,7 @@ vi.mock('openid-client', async (importOriginal) => ({
   discovery: vi.fn(),
 }));
 const issuer = 'https://issuer.example';
-vi.mock('../src/server/config', () => ({
+vi.mock('../portal/src/server/config', () => ({
   config: () => ({ issuer, audience: 'portal', clientSecret: 'test', clientId: 'test' }),
 }));
 const send = vi.fn<() => Promise<Response>>();

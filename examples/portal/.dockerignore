@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!packages/**
+!portal/**
+!verticals/**
+!scripts/**
+**/.env*
+**/.next
+**/.pyahu
+**/node_modules
+**/*.tsbuildinfo
+**/next-env.d.ts

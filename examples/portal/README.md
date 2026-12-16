@@ -1,9 +1,11 @@
-# Next.js portal with ZITADEL
+# One login across three Next.js apps
 
-Run a portal with real OpenID Connect sign-in, a PostgreSQL session store and the
-[Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal). The portal owns the browser session.
-This local example implements the identity part of [ADR 0011](../../docs/adr/0011-portal-and-web-verticals.md).
-The Starter still generates backend-only monorepos. Web verticals and service permissions are future work.
+Sign in once with ZITADEL. Move between Orders, Billing and the portal with the same session, language
+and theme. Each app has its own Next.js build and uses the [Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal).
+
+This is a local example of [ADR 0011](../../docs/adr/0011-portal-and-web-verticals.md).
+The Starter still generates backend-only monorepos. The example uses synthetic purchases and local
+Node.js resource servers. It does not access real orders, process payments or require a cloud account.
 
 ## Run locally
 
@@ -17,38 +19,44 @@ npm run setup
 npm run dev
 ```
 
-Open [the account page](https://localhost:3443/account). Choose **Sign in with ZITADEL** and use
-the local test user under `services.zitadel.users` in [pyahu.yaml](pyahu.yaml).
-After sign-in you should land back on the account page. Open a second tab and sign out in the first.
-Both tabs should hide the account. The provider may keep its own SSO session.
+1. Open [open orders](https://localhost:3443/orders/open) and choose **Sign in with ZITADEL**.
+   Use the test user under `services.zitadel.users` in [pyahu.yaml](pyahu.yaml).
+   The browser returns to the same filter.
+2. Switch the theme and language. Open Billing from the app switcher. Compare its order references
+   with the [orders list](https://localhost:3443/orders).
+3. Open the [portal](https://localhost:3443/) in another tab. Sign out from the user menu.
+   Both tabs should hide private data. The provider may keep its own SSO session.
 
-- The CLI starts PostgreSQL on port 15438 and ZITADEL at `https://zitadel.localhost`. It writes the
-  web client credentials and certificate settings to `.env.oidc.local`. Keep that file private.
-- If the browser does not trust the local certificate, inspect it with `pyahu certs status`.
-  Use `pyahu certs trust` only if you intend to add the Pyahu CA to your machine's trust store.
-- Setup creates a local secret in `.env.portal.local` once and migrates the dedicated database.
-  You can run setup again. Keep both env files and `.pyahu/` out of source control.
-- Stop Next.js with Ctrl+C. To remove this example's local stack, run `pyahu down --no-global-config`
-  from this directory.
+The CLI starts PostgreSQL on port 15438 and ZITADEL at `https://zitadel.localhost`. It writes web
+credentials and certificate settings to `.env.oidc.local`. Setup creates a local secret in
+`.env.portal.local` once and migrates the dedicated database. Keep both files and `.pyahu/` private.
+To inspect the local certificate, run `pyahu certs status`. Use `pyahu certs trust` only if you intend
+to add the Pyahu CA to your machine's trust store.
 
-## Follow one session
+Stop the apps with Ctrl+C. To remove the local stack, run `pyahu down --no-global-config` here.
 
-1. [The browser client](src/app/use-session.ts) sends the current page to the portal. The server
-   accepts only registered routes and checks the origin and mutation header.
-2. [The callback](src/server/auth.ts) consumes a short-lived transaction once. Better Auth handles
-   authorization code flow with PKCE. The portal verifies the access token and matches the subject
-   with the provider profile.
-3. [The session store](src/server/store.ts) maps an opaque HTTP-only cookie to one login. It encrypts
-   the grant and serializes refresh and logout in PostgreSQL. The browser reads only the local user ID
-   and display name. See the [API contract](../../docs/contracts/portal-session.openapi.yaml).
-4. Sign-out removes that login before attempting provider revocation. Another browser's login remains
-   independent. The demo uses an eight-hour session limit and checks the active tab every minute.
+## Follow a request
 
-## Verify the example
+| Browser path                | Code                              | Data source                                                                                               |
+| --------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/`, `/account`             | [Portal](portal/src/app/)         | [Session contract](../../docs/contracts/portal-session.openapi.yaml)                                      |
+| `/orders`, `/orders/open`   | [Orders](verticals/orders/web/)   | [REST adapter](verticals/orders/api/client.ts) combines orders and the [catalog](verticals/catalog/api/)  |
+| `/billing`, `/billing/open` | [Billing](verticals/billing/web/) | [gRPC adapter](verticals/billing/api/client.ts) calls [ListInvoices](verticals/billing/api/invoice.proto) |
 
-Stop the dev server and leave the local stack running. Playwright starts two instances of the same
-build on loopback ports 3443–3446. The test browser accepts the local certificate. The servers still
-verify ZITADEL with the CLI's CA bundle.
+The [edge](scripts/edge.mjs) routes by path segment. It removes cookies and authorization headers
+before forwarding to a web vertical and drops cookies set by that server. All apps share one browser
+origin and must be equally trusted. Each app renders the [shared shell](packages/platform-ui/) and
+uses the [session client](packages/session-client/) before requesting private records.
+
+Only the portal handles [OIDC](portal/src/server/auth.ts) and stores [encrypted grants](portal/src/server/store.ts).
+The browser holds an opaque HTTP-only session cookie. The portal maps each authorized read to a fixed
+operation. The [local services](scripts/resources.ts) check the access token separately and derive
+the sample records from its subject. Replace these examples with your own services, authorization
+rules and protected network connections before deploying.
+
+## Build and verify
+
+Stop the dev server and leave the stack running. Run the following in the workspace root.
 
 ```sh
 npm run api:check
@@ -56,9 +64,15 @@ npm run verify
 npm run build
 npx playwright install chromium
 npm run test:e2e
+npm run test:images
 ```
 
-The [browser tests](e2e/portal.spec.ts) exercise login, return paths, callback replay, concurrent
-refresh, logout, expiration and browser history. The tests simulate denied and unavailable responses
-to check the UI. Run `npm run api` after changing the contract. Never use these local credentials,
-the development proxy or the test settings for a public deployment.
+- `npm run api` updates the session types, Protobuf client and app switcher. The [registry](scripts/registry.mjs)
+  discovers `verticals/*/web/package.json`. Catalog has no web package, so it gets no page or navigation entry.
+- `npm run build -- orders` builds Orders alone. After a full build, `npm run start:local` serves the
+  standalone apps. The local stack uses ports 3443–3446, 3460–3462 and 3470–3471.
+- [Browser tests](e2e/portal.spec.ts) run two portal instances, exercise one login across all apps and
+  check the initial script budget for each. Only the test browser accepts untrusted local certificates.
+- [Image tests](scripts/images.mjs) serve each app in a read-only container, switch Orders releases,
+  request an earlier asset and stop Billing. These checks cover routing and public pages.
+  Authenticated tests use the local processes with the CLI certificate bundle.

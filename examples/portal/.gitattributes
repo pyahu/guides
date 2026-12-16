@@ -1,0 +1,2 @@
+verticals/*/api/gen/*_pb.ts linguist-generated=true whitespace=-blank-at-eof
+packages/session-client/schema.d.ts linguist-generated=true

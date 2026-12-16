@@ -1,3 +1,6 @@
+import { createClient, Code } from '@connectrpc/connect';
+import { createGrpcTransport } from '@connectrpc/connect-node';
+import { InvoiceService } from '../verticals/billing/api/gen/invoice_pb';
 import { localDatabase } from '../scripts/settings.mjs';
 import { test, expect, type Page } from '@playwright/test';
 import { Pool } from 'pg';
@@ -33,13 +36,13 @@ test('requires a same-origin mutation and an approved page', async ({ request })
   expect((await request.post(logout, { headers })).status()).toBe(204);
   expect((await request.get('/api/auth/get-session')).status()).toBe(404);
 });
-async function signIn(page: Page) {
+async function signIn(page: Page, path = '/account') {
   const context = page.context();
   let callback = '';
   page.on('request', (req) => {
     if (req.url().startsWith(origin + '/api/auth/callback/oidc?')) callback = req.url();
   });
-  await page.goto('/account');
+  await page.goto(path);
   await page.getByRole('button', { name: 'Sign in with ZITADEL' }).click();
   const user = page.locator('input[name=loginName]');
   await user.waitFor();
@@ -53,8 +56,8 @@ async function signIn(page: Page) {
   expect(new URL(page.url()).origin).toBe('https://zitadel.localhost');
   await password.fill('Developer1!');
   await password.press('Enter');
-  await page.waitForURL(origin + '/account');
-  await expect(page.getByText('Local user ID')).toBeVisible();
+  await page.waitForURL(origin + path);
+  if (path === '/account') await expect(page.getByText('Local user ID')).toBeVisible();
   const cookies = await context.cookies(origin);
   const credentials = cookies.filter((c) => c.httpOnly);
   expect(credentials.map((c) => c.name)).toEqual([cookie]);
@@ -188,3 +191,92 @@ test('logout queued behind refresh cannot restore the session or end a second lo
     await independent.close();
   }
 });
+
+test('one login covers a bookmarked filter, REST and gRPC, with shared settings and logout', async ({
+  page,
+  context,
+}) => {
+  const { handle } = await signIn(page, '/orders/open');
+  const items = page.locator('.records li');
+  await expect(items).toHaveCount(2);
+  await expect(page.getByText('Wireless keyboard')).toBeVisible();
+  const reference = await items.first().locator('small').innerText();
+  await page.getByRole('link', { name: 'All (4)' }).click();
+  await expect(page).toHaveURL(origin + '/orders');
+  await expect(items).toHaveCount(4);
+  await page.getByRole('button', { name: 'Português' }).click();
+  await page.getByRole('button', { name: 'Alternar tema' }).click();
+  const theme = await page.locator('html').getAttribute('data-py-theme');
+  const other = await context.newPage();
+  await other.goto('/orders');
+  await expect(other.getByText('Teclado sem fio')).toBeVisible();
+  await page.getByRole('button', { name: 'Trocar de aplicativo' }).click();
+  await page.getByRole('menuitem', { name: 'Faturamento' }).click();
+  await expect(page).toHaveURL(origin + '/billing');
+  await expect(page.getByText('Pedido ' + reference)).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-py-theme', theme!);
+  await page.route('**/api/platform/billing', (route) => route.fulfill({ status: 503 }), { times: 1 });
+  await page.reload();
+  await expect(page.getByText('Serviço indisponível')).toBeVisible();
+  await expect(items).toHaveCount(0);
+  await page.getByRole('button', { name: 'Tentar novamente' }).click();
+  await expect(items).toHaveCount(4);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole('link', { name: 'Em aberto (1)' }).click();
+  await expect(page).toHaveURL(origin + '/billing/open');
+  await expect(items).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  expect((await context.cookies(origin)).find((c) => c.name === cookie)?.value === handle.value).toBe(true);
+  await page.getByRole('button', { name: 'Menu do usuário' }).click();
+  await page.getByRole('menuitem', { name: 'Sair' }).click();
+  for (const tab of [other, page]) {
+    await expect(tab.getByText('Você saiu', { exact: true })).toBeVisible();
+    await expect(tab.locator('.records')).toHaveCount(0);
+  }
+});
+
+test('the REST and gRPC services independently require an authorized caller', async ({ request }) => {
+  for (const endpoint of ['http://127.0.0.1:3460/orders', 'http://127.0.0.1:3461/products']) {
+    expect((await request.get(endpoint)).status()).toBe(403);
+  }
+  const client = createClient(
+    InvoiceService,
+    createGrpcTransport({ baseUrl: 'http://127.0.0.1:3462', defaultTimeoutMs: 2000 }),
+  );
+  await expect(client.listInvoices({})).rejects.toMatchObject({ code: Code.PermissionDenied });
+});
+
+test('exposes only the two registered read operations', async ({ request }) => {
+  for (const path of ['/api/platform/billing', '/api/platform/orders']) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(401);
+    expect(response.headers()['cache-control']).toBe('private, no-store');
+    expect((await request.post(path, { headers })).status()).toBe(405);
+    expect((await request.get(path + '?url=https://example.com')).status()).toBe(400);
+  }
+  expect((await request.get('/api/platform/catalog')).status()).toBe(404);
+  expect((await request.get('/catalog')).status()).toBe(404);
+  expect((await request.get('/orders-other')).status()).toBe(404);
+});
+
+for (const path of ['/', '/orders', '/billing']) {
+  test('first load stays under 250 KiB for ' + path, async ({ page }, report) => {
+    await page.goto(path);
+    await expect(page.getByRole('button', { name: 'Sign in with ZITADEL' })).toBeVisible();
+    const metrics = await page.evaluate(() => {
+      const scripts = (performance.getEntriesByType('resource') as PerformanceResourceTiming[]).filter((entry) =>
+        new URL(entry.name).pathname.endsWith('.js'),
+      );
+      return {
+        bytes: scripts.reduce((n, script) => n + script.encodedBodySize, 0),
+        paths: scripts.map((entry) => new URL(entry.name).pathname),
+        paint: performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+      };
+    });
+    await report.attach('first-load.json', { body: JSON.stringify(metrics), contentType: 'application/json' });
+    console.log(path, metrics.bytes, 'JS bytes');
+    expect(metrics.bytes).toBeGreaterThan(0);
+    expect(metrics.bytes).toBeLessThan(250 * 1024);
+    expect(metrics.paths.every((url) => url.startsWith((path === '/' ? '' : path) + '/_next/'))).toBe(true);
+  });
+}

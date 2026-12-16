@@ -12,9 +12,8 @@ per vertical, but the [request format](../../services/start/src/main/openapi/sta
 
 For a service with one UI, use the [single-service Next.js starter](https://initializer.pyahu.io/guides/nextjs/).
 It includes standalone Pyahu CSS and can use Better Auth with OIDC. That combination remains independent.
-The [reference portal](../../examples/portal/) implements the identity flow in this proposal.
-Run it locally to test sign-in and session renewal across two instances. The multi-zone routing and
-generator changes below remain proposed. **No new generator option is available yet.**
+The [reference workspace](../../examples/portal/) implements the portal, Orders and Billing with
+a service-only catalog. It runs locally. **No new generator option is available yet.**
 
 ## When to split a UI
 
@@ -115,19 +114,17 @@ if measured installation or build times justify a migration. Keep the existing G
   the shell, route list, session contract or lockfile retest all consumers. Build from the repository root
   so each standalone image includes the workspace files it uses. Release each image separately.
 
-## What was tried locally
+## What the reference workspace covers
 
-A disposable experiment used Next.js 16.5.2, React 19.3.1, Pyahu Design System 0.2.0 and three standalone
-builds behind a path proxy. Chromium loaded a shared server-rendered Card and CSS in all three zones.
-Links replaced the document. With Billing stopped, `/billing` returned 503, `/orders` and `/` returned
-200 and `/orders-other` returned 404. This was a routing experiment with public pages. It exercised
-neither OIDC nor a rolling deployment. It provides no fixture evidence for a guide.
+The [browser tests](../../examples/portal/e2e/portal.spec.ts) use local ZITADEL, PostgreSQL and
+two portal replicas. The local Node.js services exercise REST and gRPC with synthetic data.
+The [image tests](../../examples/portal/scripts/images.mjs) check standalone builds, old assets
+during a release change and an unavailable web vertical. The [edge tests](../../examples/portal/tests/edge.test.ts)
+check the credential boundary between the portal and the web servers.
 
-Two checks on the Better Auth 1.7.10 package affect the fixture. The HTTPS cookie helper prepended
-`__Secure-` to an already prefixed name. Check the actual browser cookie against the contract after
-login and rotation. In `dist/oauth2/link-account.mjs`, access and refresh tokens pass through the
-encryption helper while the ID token is assigned separately. Inspect stored values with synthetic
-accounts. Prove that ending one session cannot silently reattach it to another session's grant.
+The example is maintained separately from the generator. It cannot establish guide evidence for
+generated Spring services. Keep the existing backend-only fixture and compare a new web fixture
+against actual generator output before publishing a guide.
 
 ## What must pass before exposing an option
 

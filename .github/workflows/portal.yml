@@ -40,6 +40,8 @@ jobs:
           npm run api:check
           npm run verify
           npm run build
+      - name: Verify standalone images, rolling release and outage isolation
+        run: npm run test:images
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: go.mod

@@ -1,0 +1,8 @@
+version: v2
+inputs:
+  - directory: verticals/billing/api
+plugins:
+  - local: protoc-gen-es
+    out: verticals/billing/api/gen
+    opt: target=ts
+clean: true

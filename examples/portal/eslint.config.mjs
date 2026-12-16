@@ -5,14 +5,16 @@ import ts from 'typescript-eslint';
 
 export default defineConfig([
   globalIgnores([
-    '.next/**',
+    '**/.next/**',
     '.pyahu/**',
-    'next-env.d.ts',
-    'src/api/schema.d.ts',
+    '**/next-env.d.ts',
+    'packages/session-client/schema.d.ts',
+    'verticals/*/api/gen/**',
     'playwright-report/**',
     'test-results/**',
   ]),
   ...ts.configs.recommended,
   next.configs['core-web-vitals'],
+  { settings: { next: { rootDir: ['portal/', 'verticals/*/web/'] } } },
   hooks.configs.flat.recommended,
 ]);

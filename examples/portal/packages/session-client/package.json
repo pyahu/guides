@@ -1,0 +1,16 @@
+{
+  "name": "@example/session-client",
+  "private": true,
+  "version": "0.1.0",
+  "exports": {
+    ".": "./index.ts",
+    "./schema": "./schema.d.ts",
+    "./records": "./records.d.ts",
+    "./policy": "./policy.ts",
+    "./zones": "./zones.json"
+  },
+  "dependencies": {
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.1"
+  }
+}

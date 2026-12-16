@@ -1,0 +1,20 @@
+[
+  {
+    "id": "billing",
+    "href": "/billing",
+    "en": "Billing",
+    "pt": "Faturamento",
+    "pages": [
+      "open"
+    ]
+  },
+  {
+    "id": "orders",
+    "href": "/orders",
+    "en": "Orders",
+    "pt": "Pedidos",
+    "pages": [
+      "open"
+    ]
+  }
+]

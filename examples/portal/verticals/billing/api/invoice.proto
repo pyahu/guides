@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package billing.v1;
+
+service InvoiceService {
+  rpc ListInvoices(ListInvoicesRequest) returns (ListInvoicesResponse);
+}
+
+message ListInvoicesRequest {}
+
+message Invoice {
+  string reference = 1;
+  string order = 2;
+  uint32 amount_cents = 3;
+  bool paid = 4;
+}
+
+message ListInvoicesResponse {
+  repeated Invoice invoices = 1;
+}

@@ -602,7 +602,7 @@ exactly as start.pyahu.io generates them with the monorepo layout.
 and each project's build file names its kind and adds only what makes it different (step 5). A contract is a project
 with nothing else in its build file (step 4).
 
-From [`settings.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/settings.gradle.kts):
+From [`settings.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/settings.gradle.kts):
 
 ```kotlin
 fun foldersWith(dir: String, buildFile: String): List<File> =
@@ -622,7 +622,7 @@ for (vertical in foldersWith("verticals", "api/build.gradle.kts")) {
 for (library in foldersWith("libs", "build.gradle.kts")) {
 ```
 
-From [`gradle.properties`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/gradle.properties):
+From [`gradle.properties`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/gradle.properties):
 
 ```properties
 org.gradle.configuration-cache=true
@@ -630,7 +630,7 @@ org.gradle.caching=true
 org.gradle.parallel=true
 ```
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/orders/api/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/orders/api/build.gradle.kts):
 
 ```kotlin
 plugins {
@@ -646,7 +646,7 @@ stops before any task runs and names both projects.
 The convention plugins stop a dependency across services (step 3); each service's `ArchitectureTest` stops the
 code that would cross one anyway.
 
-From [`ArchitectureTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/service/src/test/java/io/pyahu/fixture/billing/ArchitectureTest.java):
+From [`ArchitectureTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/service/src/test/java/io/pyahu/fixture/billing/ArchitectureTest.java):
 
 ```java
 private static final String VERTICAL = Application.class.getPackageName();
@@ -681,7 +681,7 @@ Each service's image is built from the repository root, with an allow list that 
 libraries, every contract and that service (step 10). One `pyahu.yaml` at the root starts every service's local
 dependencies (step 8).
 
-From [`Dockerfile.dockerignore`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/service/Dockerfile.dockerignore):
+From [`Dockerfile.dockerignore`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/service/Dockerfile.dockerignore):
 
 ```text
 !gradlew
@@ -697,7 +697,7 @@ From [`Dockerfile.dockerignore`](https://github.com/pyahu/initializer/blob/main/
 !verticals/billing/service/src/
 ```
 
-From [`pyahu.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/pyahu.yaml):
+From [`pyahu.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/pyahu.yaml):
 
 ```yaml
 databases:
@@ -717,7 +717,7 @@ One workflow builds and tests everything with the build cache of `main` and runs
 every contract against the base of the change, then calls one reusable workflow per folder in `verticals/` for the
 manifests, image, scan and smoke test. A gate job is the only required check (steps 4, 7, 9 and 10).
 
-From [`contracts.sh`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/.github/scripts/contracts.sh):
+From [`contracts.sh`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/.github/scripts/contracts.sh):
 
 ```bash
 for module in $protos; do
@@ -735,7 +735,7 @@ for module in $protos; do
 done
 ```
 
-From [`contracts.sh`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/.github/scripts/contracts.sh):
+From [`contracts.sh`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/.github/scripts/contracts.sh):
 
 ```bash
 for contract in $contracts; do
@@ -754,7 +754,7 @@ for contract in $contracts; do
 done
 ```
 
-From [`ci.yml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/.github/workflows/ci.yml):
+From [`ci.yml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/.github/workflows/ci.yml):
 
 ```yaml
 gate:

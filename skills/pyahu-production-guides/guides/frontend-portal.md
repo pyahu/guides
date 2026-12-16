@@ -87,7 +87,7 @@ running in Billing or in an open tab.
 
 ## Put it all together
 
-The [reference portal](https://github.com/pyahu/initializer/tree/main/examples/portal) lets you test the split without deploying Spring services.
+The [reference portal](https://github.com/pyahu/guides/tree/main/examples/portal) lets you test the split without deploying Spring services.
 
 ### Rehearse a release locally
 

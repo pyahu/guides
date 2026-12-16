@@ -308,7 +308,7 @@ The fixture has one endpoint, written by hand, which is where most services star
 becomes the implementation of a generated interface (step 2) and its answer is described in the contract
 (step 1). A generated project is already there: its `PingController` implements the generated `PingApi`.
 
-From [`PingController.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/ping/adapter/in/web/PingController.java):
+From [`PingController.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/ping/adapter/in/web/PingController.java):
 
 ```java
 @GetMapping("/ping")

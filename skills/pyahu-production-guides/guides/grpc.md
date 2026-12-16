@@ -502,7 +502,7 @@ field.
 - One `GrpcExceptionHandler` that returns a status with an `ErrorInfo` reason (step 6).
 - A cancel handler on every stream, and an end after a fixed time (step 7).
 
-From [`GrpcSecurityConfig.java`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/service/src/main/java/io/pyahu/fixture/billing/config/GrpcSecurityConfig.java):
+From [`GrpcSecurityConfig.java`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/service/src/main/java/io/pyahu/fixture/billing/config/GrpcSecurityConfig.java):
 
 ```java
 AuthenticationProcessInterceptor grpcAuthorization(GrpcSecurity grpc) throws Exception {
@@ -530,7 +530,7 @@ AuthenticationProcessInterceptor grpcAuthorization(GrpcSecurity grpc) throws Exc
 - An SSL bundle on the server and on each channel, unless a mesh already encrypts the traffic (step 10). With
   TLS on the gRPC port, the probes move to HTTP (step 8).
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/service/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/service/src/main/resources/application.yaml):
 
 ```yaml
 grpc:

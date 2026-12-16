@@ -561,7 +561,7 @@ A generated project has all of it. The excerpt below comes from the example serv
 Its `application.yaml` names the service and its environment with local defaults that the cluster
 overrides through environment variables (step 7).
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 opentelemetry:
@@ -580,7 +580,7 @@ The monorepo example declares every vertical's dependencies in one `pyahu.yaml`:
 the seed that creates its roles, ZITADEL with the platform's project and a test user, and Grafana LGTM (steps 2,
 5 and 6).
 
-From [`pyahu.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/pyahu.yaml):
+From [`pyahu.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/pyahu.yaml):
 
 ```yaml
 services:
@@ -629,7 +629,7 @@ services:
 The monorepo example's `mise.toml` starts the stack, every vertical or one, and the compiler that makes devtools
 restart them (step 9).
 
-From [`mise.toml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/mise.toml):
+From [`mise.toml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/mise.toml):
 
 ```toml
 [tasks.compile]

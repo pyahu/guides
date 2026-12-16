@@ -15,7 +15,7 @@
       "test": {"$ref": "common.schema.json#/$defs/testRef"},
       "result": {"type": "string", "minLength": 1},
       "limitations": {"type": "string", "minLength": 1},
-      "run": {"type": "string", "pattern": "^https://github\\.com/pyahu/initializer/actions/runs/[0-9]+/attempts/[0-9]+$"},
+      "run": {"type": "string", "pattern": "^https://github\\.com/pyahu/(initializer|guides)/actions/runs/[0-9]+/attempts/[0-9]+$"},
       "date": {"$ref": "common.schema.json#/$defs/date"},
       "measurement": {
         "type": "object",

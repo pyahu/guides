@@ -280,7 +280,7 @@ the Deployment.
 The first two stages compile the jar with a Gradle cache and split it into layers (step 1). Both use the JDK image
 pinned by digest (steps 2 and 3).
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 FROM eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:c7eef3dfeb81468533ea48c67bddaa8c7ca916454259e4d0d734d12bcff8e125 AS build
@@ -311,14 +311,14 @@ after a code change only the top layers are new.
 
 The runtime stage creates user 10001, runs as it and starts Java in exec form (step 4).
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /nonexistent --shell /usr/sbin/nologin app
 ```
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 USER 10001:10001
@@ -336,7 +336,7 @@ answers 200. A service that waits for its migrations answers 503 there until the
 
 The CycloneDX plugin writes the app SBOM as JSON and `build` depends on it (step 6).
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/build.gradle.kts):
 
 ```kotlin
 tasks.cyclonedxBom {

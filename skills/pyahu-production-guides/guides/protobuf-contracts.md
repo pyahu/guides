@@ -353,7 +353,7 @@ error reasons are yours to add as your methods need them.
   and `grpc-protobuf`, `grpc-stub` and `build.buf:protovalidate` as `api` dependencies (steps 1 and 5).
 - `buf.yaml` with `STANDARD` lint, `FILE` breaking and the protovalidate module (steps 2, 5 and 7).
 
-From [`buf.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/api/buf.yaml):
+From [`buf.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/api/buf.yaml):
 
 ```yaml
 version: v2
@@ -367,7 +367,7 @@ breaking:
     - FILE
 ```
 
-From [`ping_service.proto`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/verticals/billing/api/src/main/proto/io/pyahu/fixture/billing/v1/ping_service.proto):
+From [`ping_service.proto`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/verticals/billing/api/src/main/proto/io/pyahu/fixture/billing/v1/ping_service.proto):
 
 ```protobuf
 syntax = "proto3";
@@ -391,7 +391,7 @@ message PingRequest {}
 message PingResponse {
 ```
 
-From [`platform.api.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/monorepo/build-logic/src/main/kotlin/platform.api.gradle.kts):
+From [`platform.api.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/monorepo/build-logic/src/main/kotlin/platform.api.gradle.kts):
 
 ```kotlin
 protobuf {

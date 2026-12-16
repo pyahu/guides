@@ -67,7 +67,7 @@
   claim: "The AOT cache shortens startup of the stage 1 fixture on two CPUs and 1 GiB."
   badge: measured
   test: acceptance/jvm::TestAOTStartupDelta
-  run: https://github.com/pyahu/initializer/actions/runs/43912675718/attempts/1
+  run: https://github.com/pyahu/guides/actions/runs/43912675718/attempts/1
   date: "2026-11-16"
   result: "process running for (s), --cpus=2 --memory=1g, 10 alternating rounds. AOT off [2.60 2.62 2.69 2.56 2.59 2.65 2.58 2.61 2.71 2.63] median 2.617; AOT on [1.55 1.60 1.50 1.52 1.55 1.50 1.45 1.42 1.55 1.59] median 1.533; delta 1.084 s (1.71x)"
   measurement:

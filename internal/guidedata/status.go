@@ -37,7 +37,7 @@ func FilterTags(f Filter) []string {
 }
 
 // Repository is the public repository the evidence runs belong to.
-const Repository = "https://github.com/pyahu/initializer"
+const Repository = "https://github.com/pyahu/guides"
 
 // RunText labels a run: "run 123 attempt 1".
 func RunText(run string) string {

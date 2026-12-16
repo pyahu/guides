@@ -97,7 +97,7 @@ tasks in `mise.toml`.
 The [release notes]([[releaseNotes]]) list every step after baseline [[baseline]], oldest first. Run a step's
 **Needed when** command from the repository root and apply the step only when it exits 0, then run its **Check**.
 Replace `.agents/skills/pyahu-production-guides/` with the folder of the new baseline's tag in
-[pyahu/initializer](https://github.com/pyahu/initializer) when you upgrade, and only then.
+[pyahu/guides](https://github.com/pyahu/guides) when you upgrade, and only then.
 
 ## Leave these to a person
 

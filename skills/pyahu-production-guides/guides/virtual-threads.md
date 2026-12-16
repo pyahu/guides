@@ -319,7 +319,7 @@ Virtual threads are one line of configuration; the limits around them live in yo
 
 The example service turns virtual threads on in `application.yaml` (step 1).
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 threads:

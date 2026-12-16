@@ -294,7 +294,7 @@ Everything above lands in two places: the image and the Deployment.
 The last stage of the Dockerfile applies steps 1, 2, 5 and 6. It sets the sizing defaults, trains the AOT cache
 and starts the JVM with G1 and the cache.
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 FROM eclipse-temurin:25.0.5.1_2-jre-noble@sha256:2ec98aa522c472deadfd2b7c5b39bca680e33ef522a53a72f10789bdf89a6bb5 AS runtime

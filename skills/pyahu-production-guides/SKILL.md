@@ -15,7 +15,7 @@ generated at https://start.pyahu.io/.
 
 Public preview. Guides marked **Draft** in the index have no tested step yet: say so when you rely on
 one, and do not present its advice as verified. The tested claims of every guide, with the test that proves
-each, are in https://github.com/pyahu/initializer/tree/main/data/evidence.
+each, are in https://github.com/pyahu/guides/tree/main/data/evidence.
 
 ## How to use this skill
 

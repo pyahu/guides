@@ -30,7 +30,7 @@ A project generated on https://start.pyahu.io already carries the skill of its b
 the folder in, so everyone on the team reads the same version:
 
 ```sh
-git clone --depth 1 https://github.com/pyahu/initializer /tmp/pyahu-initializer
+git clone --depth 1 https://github.com/pyahu/guides /tmp/pyahu-initializer
 mkdir -p .agents/skills
 cp -R /tmp/pyahu-initializer/skills/pyahu-production-guides .agents/skills/
 ```
@@ -65,4 +65,4 @@ The site publishes the same Markdown for tools that read a URL:
   [llms-full.txt](https://guides.pyahu.io/llms-full.txt) with every guide, too large for most context windows.
 
 These copies follow `main`. A project generated on a baseline reads the guides of that baseline from the git tag,
-for example `https://github.com/pyahu/initializer/tree/v0.1-b9/skills/pyahu-production-guides`.
+for example `https://github.com/pyahu/guides/tree/v0.1-b9/skills/pyahu-production-guides`.

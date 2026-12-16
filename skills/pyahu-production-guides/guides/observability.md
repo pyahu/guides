@@ -288,7 +288,7 @@ Three files wire the whole pipeline. The Deployment only says where to send the 
 The starter brings traces, metrics and the OTLP export (step 1). The appender is the log bridge from step 3. The
 Boot BOM sets every version except the appender's.
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/build.gradle.kts):
 
 ```kotlin
 implementation(libs.spring.boot.starter.opentelemetry)
@@ -303,7 +303,7 @@ implementation(libs.opentelemetry.logback.appender)
 `application.yaml` holds steps 2, 4, 5 and 8: the service attributes, the sampling ratio, metrics in seconds with
 histograms and Actuator on its own port.
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 management:
@@ -343,7 +343,7 @@ management:
 Two pieces from step 3: the appender in `logback-spring.xml`, next to the console and a bean that connects it to
 Boot's OpenTelemetry.
 
-From [`logback-spring.xml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/logback-spring.xml):
+From [`logback-spring.xml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/logback-spring.xml):
 
 ```xml
 <configuration>
@@ -373,7 +373,7 @@ From [`logback-spring.xml`](https://github.com/pyahu/initializer/blob/main/fixtu
 </configuration>
 ```
 
-From [`OpenTelemetryLoggingConfig.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/config/OpenTelemetryLoggingConfig.java):
+From [`OpenTelemetryLoggingConfig.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/config/OpenTelemetryLoggingConfig.java):
 
 ```java
 @Bean

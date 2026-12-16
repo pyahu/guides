@@ -5809,7 +5809,7 @@
               "canonical": "Evidence ev-jvm-aot-cache-3 · measured by acceptance/jvm::TestAOTStartupDelta. The AOT cache shortens startup of the stage 1 fixture on two CPUs and 1 GiB. Result: process running for (s), --cpus=2 --memory=1g, 10 alternating rounds. AOT off [2.60 2.62 2.69 2.56 2.59 2.65 2.58 2.61 2.71 2.63] median 2.617; AOT on [1.55 1.60 1.50 1.52 1.55 1.50 1.45 1.42 1.55 1.59] median 1.533; delta 1.084 s (1.71x). Measured in run 43912675718 attempt 1 on 2026-11-16. Limitations: A one-endpoint service; a real service loads more classes. x64 only; arm64 is not exercised.",
               "test": "acceptance/jvm::TestAOTStartupDelta",
               "run": "run 43912675718 attempt 1",
-              "runUrl": "https://github.com/pyahu/initializer/actions/runs/43912675718/attempts/1",
+              "runUrl": "https://github.com/pyahu/guides/actions/runs/43912675718/attempts/1",
               "measurement": "20 samples, median per mode, in seconds (Boot's process running for). One discarded warm-up per mode, then 10 rounds alternating -XX:AOTMode=off and the default, --cpus=2 --memory=1g."
             }
           ]

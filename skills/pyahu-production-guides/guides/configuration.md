@@ -368,7 +368,7 @@ change per environment are placeholders with a default, such as `${TRACING_SAMPL
 Deployment overrides them with an environment variable. Actuator is on its own port with only `health` and `info`
 exposed (step 6).
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 spring:

@@ -23,7 +23,7 @@ these steps and everything they mention is public, from the versions to the test
 ## The baseline: one list of versions
 
 Every guide is written for the **baseline**, a list of exact versions kept in
-[`data/versions.yaml`](https://github.com/pyahu/initializer/blob/main/data/versions.yaml).
+[`data/versions.yaml`](https://github.com/pyahu/guides/blob/main/data/versions.yaml).
 The active baseline is **{guideData.active}**.
 
 The fixture, the service that proves the guides, runs exactly those versions, and its CI fails when one differs.
@@ -50,7 +50,7 @@ when they differ. The versions also appear in the guides' text. Bumping one file
 something else.
 
 So Renovate does not open pull requests for them. It lists them on the
-[Dependency Dashboard](https://github.com/pyahu/initializer/issues?q=is%3Aissue%20%22Dependency%20Dashboard%22),
+[Dependency Dashboard](https://github.com/pyahu/guides/issues?q=is%3Aissue%20%22Dependency%20Dashboard%22),
 an issue it keeps up to date. The same applies to the Go and Node.js toolchains, which are pinned in several
 files at once. We update the baseline when enough has piled up or when one update matters.
 
@@ -82,12 +82,12 @@ These are the steps we follow, in order.
    baseline, each step to apply, how to tell whether the project still needs it and how to check the result. We
    apply them to a project generated on the previous baseline and run its CI before we publish.
 8. **Regenerate and commit.** Run `go run ./cmd/guidekit generate` and commit the changes with the regenerated
-   files: the site, the [Agent Skill](https://github.com/pyahu/initializer/tree/main/skills), `llms.txt`, the
+   files: the site, the [Agent Skill](https://github.com/pyahu/guides/tree/main/skills), `llms.txt`, the
    [release notes](/releases/) and the baseline snapshot come from the same data, so all of them change together.
 9. **Update the running generator.** Rebuild and redeploy both images, `start` and `start-web`, so
    [start.pyahu.io](https://start.pyahu.io) generates projects on the new baseline.
 10. **Tag the release** on the commit the fixture, Start and Guides workflows passed on. The tag has the baseline's
-    name and its [GitHub release](https://github.com/pyahu/initializer/releases) carries the same notes.
+    name and its [GitHub release](https://github.com/pyahu/guides/releases) carries the same notes.
 
 Changes to what the generator produces between two baselines are listed as unreleased at the top of the
 [release notes](/releases/) from the day they reach start.pyahu.io; CI fails a change to the templates that does
@@ -96,15 +96,15 @@ not say so.
 ## Keeping the advice right
 
 - **Tested claims fail loudly.** Each record in
-  [`data/evidence`](https://github.com/pyahu/initializer/tree/main/data/evidence) names a required test of the
+  [`data/evidence`](https://github.com/pyahu/guides/tree/main/data/evidence) names a required test of the
   fixture. When the behaviour changes, CI fails and the guide is fixed in the same change.
 - **Untested guides say so.** A guide with no tested step carries a Draft label on its page, in the menu and on
   the landing page. Steps without a tested claim rest on the official documentation the guide lists and on
   Pyahu's practice.
 - **Steps are retired, not deleted.** A removed guide, step or checklist item gets a record in
-  [`data/retired.yaml`](https://github.com/pyahu/initializer/blob/main/data/retired.yaml) and a removed step
+  [`data/retired.yaml`](https://github.com/pyahu/guides/blob/main/data/retired.yaml) and a removed step
   keeps its anchor, so links to it keep working.
-- **Someone reports a problem.** [Open an issue](https://github.com/pyahu/initializer/issues); we fix the guide
+- **Someone reports a problem.** [Open an issue](https://github.com/pyahu/guides/issues); we fix the guide
   or say why it stands.
 
 ## Keeping the links alive
@@ -115,8 +115,8 @@ latest patch. The link check verifies that release line; the examples and their 
 baseline patch until the baseline is updated. A link that is down for a reason we accept gets an exception
 with that reason. So does a security
 advisory with no fix yet. Every exception expires after at most 30 days, so none of them lasts by accident. They
-are in [`data/link-exceptions.yaml`](https://github.com/pyahu/initializer/blob/main/data/link-exceptions.yaml)
-and [`data/audit-exceptions.yaml`](https://github.com/pyahu/initializer/blob/main/data/audit-exceptions.yaml).
+are in [`data/link-exceptions.yaml`](https://github.com/pyahu/guides/blob/main/data/link-exceptions.yaml)
+and [`data/audit-exceptions.yaml`](https://github.com/pyahu/guides/blob/main/data/audit-exceptions.yaml).
 
 ## The generator
 
@@ -144,10 +144,10 @@ generated on and link to the [release notes](/releases/) after it: the steps to 
 
 ## See it for yourself
 
-- [Dependency Dashboard](https://github.com/pyahu/initializer/issues?q=is%3Aissue%20%22Dependency%20Dashboard%22):
+- [Dependency Dashboard](https://github.com/pyahu/guides/issues?q=is%3Aissue%20%22Dependency%20Dashboard%22):
   updates waiting for the next baseline.
-- [`data/versions.yaml`](https://github.com/pyahu/initializer/blob/main/data/versions.yaml): the baseline.
+- [`data/versions.yaml`](https://github.com/pyahu/guides/blob/main/data/versions.yaml): the baseline.
 - [Release notes](/releases/): what each baseline changed and how to upgrade a generated project.
-- [CI runs](https://github.com/pyahu/initializer/actions): every build, test and link check.
-- [`renovate.json`](https://github.com/pyahu/initializer/blob/main/renovate.json): the rules on this page, as
+- [CI runs](https://github.com/pyahu/guides/actions): every build, test and link check.
+- [`renovate.json`](https://github.com/pyahu/guides/blob/main/renovate.json): the rules on this page, as
   Renovate reads them.

@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </span>
           <nav aria-label="Primary navigation">
             <a href="https://guides.pyahu.io/guides/">Guides</a>
-            <a href="https://github.com/pyahu/initializer">GitHub</a>
+            <a href="https://github.com/pyahu/guides">GitHub</a>
           </nav>
         </header>
         {children}

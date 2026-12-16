@@ -382,14 +382,14 @@ The steps land in three places: the image, the application and the Deployment.
 The runtime stage creates a system user with the numeric ID 10001 and switches to it before the app starts, so the
 pod can run with `runAsNonRoot` (step 8).
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 RUN groupadd --system --gid 10001 app \
  && useradd --system --uid 10001 --gid app --home-dir /nonexistent --shell /usr/sbin/nologin app
 ```
 
-From [`Dockerfile`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/Dockerfile):
+From [`Dockerfile`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/Dockerfile):
 
 ```dockerfile
 USER 10001:10001

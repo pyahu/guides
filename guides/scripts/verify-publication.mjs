@@ -57,7 +57,7 @@ export async function verifyPublication() {
     const runs = [];
     let checks;
     for (let page = 1; page <= 10; page++) {
-      const response = await fetch(`https://api.github.com/repos/pyahu/initializer/actions/runs?branch=main&per_page=100&page=${page}`, { headers, signal: AbortSignal.timeout(30_000) });
+      const response = await fetch(`https://api.github.com/repos/pyahu/guides/actions/runs?branch=main&per_page=100&page=${page}`, { headers, signal: AbortSignal.timeout(30_000) });
       if (!response.ok) throw new Error(`Cannot verify GitHub checks: HTTP ${response.status}`);
       const data = await response.json();
       runs.push(...data.workflow_runs);

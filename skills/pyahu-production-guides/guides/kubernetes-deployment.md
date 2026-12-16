@@ -357,14 +357,14 @@ The app settings live in `application.yaml`; everything else goes in the Deploym
 The example service serves `/livez` and `/readyz` on the main port (step 1) and bounds each shutdown phase to 20
 seconds (step 2).
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 lifecycle:
   timeout-per-shutdown-phase: 20s
 ```
 
-From [`application.yaml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
+From [`application.yaml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/resources/application.yaml):
 
 ```yaml
 endpoint:

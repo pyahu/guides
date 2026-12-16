@@ -336,7 +336,7 @@ projects also have the PMD gate of step 9.
 
 The wrapper names the Gradle version and the checksum of its download (step 1).
 
-From [`gradle-wrapper.properties`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/gradle/wrapper/gradle-wrapper.properties):
+From [`gradle-wrapper.properties`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/gradle/wrapper/gradle-wrapper.properties):
 
 ```ini
 distributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
@@ -349,7 +349,7 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
 
 Settings allow repositories in one place only and the catalog holds every version (step 2).
 
-From [`settings.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/settings.gradle.kts):
+From [`settings.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/settings.gradle.kts):
 
 ```kotlin
 dependencyResolutionManagement {
@@ -362,7 +362,7 @@ dependencyResolutionManagement {
 rootProject.name = "single-hexagonal"
 ```
 
-From [`libs.versions.toml`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/gradle/libs.versions.toml):
+From [`libs.versions.toml`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/gradle/libs.versions.toml):
 
 ```toml
 [versions]
@@ -386,7 +386,7 @@ nowhere in the build.
 
 The BOMs through `platform()`, repeated for the test configurations (step 3).
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/build.gradle.kts):
 
 ```kotlin
 implementation(platform(libs.spring.boot.dependencies))
@@ -407,7 +407,7 @@ file.
 Error Prone with NullAway in JSpecify mode on main code, `RequireExplicitNullMarking` and a `package-info.java` in
 every package (steps 4 and 5).
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/build.gradle.kts):
 
 ```kotlin
 tasks.withType<JavaCompile>().configureEach {
@@ -425,7 +425,7 @@ tasks.named<JavaCompile>("compileTestJava") {
     options.errorprone.enabled = false
 ```
 
-From [`package-info.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/package-info.java):
+From [`package-info.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/package-info.java):
 
 ```java
 @NullMarked
@@ -441,7 +441,7 @@ NullAway error. Add a package without a `package-info.java` and it fails with `R
 
 Spotless with palantir-java-format and a CycloneDX SBOM on every build (steps 6 and 7).
 
-From [`build.gradle.kts`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/build.gradle.kts):
+From [`build.gradle.kts`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/build.gradle.kts):
 
 ```kotlin
 spotless {

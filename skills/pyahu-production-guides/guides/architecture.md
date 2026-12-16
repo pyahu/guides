@@ -301,13 +301,13 @@ The fixture service is one capability, `ping`, laid out in the hexagonal style a
 
 `ArchitectureTest` holds the library rule and the two rules the library does not cover.
 
-From [`ArchitectureTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
+From [`ArchitectureTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
 
 ```java
 static final ArchRule hexagonal = JMoleculesArchitectureRules.ensureHexagonal(VerificationDepth.STRICT);
 ```
 
-From [`ArchitectureTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
+From [`ArchitectureTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
 
 ```java
 static final ArchRule domainDependsOnNothingElse = classes()
@@ -318,7 +318,7 @@ static final ArchRule domainDependsOnNothingElse = classes()
         .resideInAnyPackage("..domain..", "java..", "org.jspecify..");
 ```
 
-From [`ArchitectureTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
+From [`ArchitectureTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
 
 ```java
 static final ArchRule nothingOutsideAdaptersSeesAdapters = noClasses()
@@ -337,7 +337,7 @@ test reads compiled classes.
 
 `ModulithTest` verifies the module structure from the application class.
 
-From [`ModulithTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ModulithTest.java):
+From [`ModulithTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ModulithTest.java):
 
 ```java
 ApplicationModules.of(Application.class).verify();
@@ -349,7 +349,7 @@ ApplicationModules.of(Application.class).verify();
 
 The domain package documents the `STRICT` trap from step 7 where the next developer will see it.
 
-From [`package-info.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/ping/domain/package-info.java):
+From [`package-info.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/main/java/io/pyahu/fixture/hexagonal/ping/domain/package-info.java):
 
 ```java
 /**

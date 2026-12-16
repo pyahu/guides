@@ -19,7 +19,7 @@ agent gets, how to set up Claude Code, and what the guides changed when we measu
 | A stack file that checks itself | `pyahu.yaml`, `pyahu validate` | Gets an exact error, with the fix, when it writes a service the [Pyahu CLI](https://cli.pyahu.io/llms.txt) does not offer |
 | Docs for tools that read a URL | [llms.txt](https://guides.pyahu.io/llms.txt), each guide as `.md`, [pyahu.io/llms.txt](https://pyahu.io/llms.txt) | Finds the one guide a task needs, and how the Pyahu projects connect |
 
-The generator writes all of it into every project ([ADR 0009](https://github.com/pyahu/initializer/blob/main/docs/adr/0009-guides-for-coding-agents.md)).
+The generator writes all of it into every project ([ADR 0009](https://github.com/pyahu/guides/blob/main/docs/adr/0009-guides-for-coding-agents.md)).
 Nothing in it is specific to one tool, so a team that uses several agents gives them all the same instructions.
 
 ## Set up Claude Code
@@ -121,7 +121,7 @@ applicable, with its ID and the step that explains it.
 Copy the guides of the release you follow and point `AGENTS.md` to them:
 
 ```sh
-git clone --depth 1 --branch v0.1-b9 https://github.com/pyahu/initializer /tmp/pyahu-initializer
+git clone --depth 1 --branch v0.1-b9 https://github.com/pyahu/guides /tmp/pyahu-initializer
 mkdir -p .agents/skills
 cp -R /tmp/pyahu-initializer/skills/pyahu-production-guides .agents/skills/
 ```
@@ -183,7 +183,7 @@ What the runs showed:
   above turns the CLI's error into a fix.
 
 The runs are from 29 November 2026, with the agents' default models. The tasks, the changes, every rating with its
-reason and the limits are in [evals/agents](https://github.com/pyahu/initializer/tree/main/evals/agents), and
+reason and the limits are in [evals/agents](https://github.com/pyahu/guides/tree/main/evals/agents), and
 `go run ./cmd/agenteval` runs them again.
 
 ## What stays with you

@@ -433,7 +433,7 @@ and pass the tested jar to the image build.
 
 The wrapper checks the Gradle distribution against a hash, so CI never builds with a Gradle it did not expect (step 3).
 
-From [`gradle-wrapper.properties`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/gradle/wrapper/gradle-wrapper.properties):
+From [`gradle-wrapper.properties`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/gradle/wrapper/gradle-wrapper.properties):
 
 ```properties
 distributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b

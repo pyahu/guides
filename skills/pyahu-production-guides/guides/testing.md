@@ -338,7 +338,7 @@ change.
 
 One `@SpringBootTest` proves the wiring: the context starts and the use case answers through its port.
 
-From [`ApplicationTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ApplicationTest.java):
+From [`ApplicationTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ApplicationTest.java):
 
 ```java
 @SpringBootTest
@@ -361,7 +361,7 @@ failure.
 `ApplicationModules.verify()` checks the module structure. The ArchUnit class checks the hexagonal rule, what the
 domain may depend on and that nothing outside the adapters sees them (step 4).
 
-From [`ModulithTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ModulithTest.java):
+From [`ModulithTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ModulithTest.java):
 
 ```java
 @Test
@@ -370,7 +370,7 @@ void moduleStructureVerifies() {
 }
 ```
 
-From [`ArchitectureTest.java`](https://github.com/pyahu/initializer/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
+From [`ArchitectureTest.java`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/src/test/java/io/pyahu/fixture/hexagonal/ArchitectureTest.java):
 
 ```java
 @AnalyzeClasses(packages = "io.pyahu.fixture.hexagonal", importOptions = ImportOption.DoNotIncludeTests.class)

@@ -45,7 +45,7 @@ export default defineConfig({
       ],
       logo: { src: "./src/assets/mark.svg", alt: "Pyahu Guides", replacesTitle: false },
       favicon: "/favicon.svg",
-      social: [{ icon: "github", label: "GitHub", href: "https://github.com/pyahu/initializer" }],
+      social: [{ icon: "github", label: "GitHub", href: "https://github.com/pyahu/guides" }],
       // The header also links the hub of every Pyahu Community project's docs, as visible text.
       components: { SocialIcons: "./src/components/SocialIcons.astro", SiteTitle: "./src/components/SiteTitle.astro" },
       // Each guide page names its Markdown copy in the head.
@@ -147,7 +147,7 @@ export default defineConfig({
           details: [
             `- [The guides](${site}/guides/): Pyahu's production practices for Spring Boot, Java and Next.js in eight parts, one step per question.`,
             `- [Question index](${site}/questions.md): find the exact step for a production problem and the Markdown source of its guide.`,
-            `- [Agent Skill](https://github.com/pyahu/initializer/tree/main/skills): the same guides as plain Markdown, one file per guide, with the full checklist.`,
+            `- [Agent Skill](https://github.com/pyahu/guides/tree/main/skills): the same guides as plain Markdown, one file per guide, with the full checklist.`,
             `- [Reference docs](${site}/reference/docs/): official documentation for the exact versions of the baseline.`,
             `- [Why it exists](${site}/why/): the problem it solves, why guides come first and why versions are pinned.`,
             `- [How we keep it current](${site}/maintenance/): how versions, advice and links stay up to date.`,

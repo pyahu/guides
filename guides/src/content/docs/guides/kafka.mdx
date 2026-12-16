@@ -113,7 +113,7 @@ connector can fill the disk. `max_slot_wal_keep_size` puts a ceiling on that; pa
    below a reliably confirmed published watermark. The outbox router does not mark database rows as delivered;
    publication tracking is an operational prerequisite. If you cannot establish that confirmation, keep the rows
    and monitor their growth instead of deleting by age during a connector outage.
-3. Create the publication, for the outbox table only, and the replication slot right after migrations, before
+3. Create the publication for the outbox and the replication slot right after migrations, before
    the app takes writes:
 
    ```sql
@@ -124,7 +124,11 @@ connector can fill the disk. `max_slot_wal_keep_size` puts a ceiling on that; pa
    If you let the connector create the publication instead, set `publication.autocreate.mode` to `filtered`, so
    it does not try to publish every table.
 4. Set `max_slot_wal_keep_size` in PostgreSQL and alert when the slot falls behind.
-5. Set `heartbeat.interval.ms` on the connector, so a quiet outbox still moves the slot forward.
+5. Set `heartbeat.interval.ms`. If the captured database is idle while other databases on the same
+   PostgreSQL instance generate WAL, the interval alone may leave the slot behind. Add a heartbeat
+   table in the captured database, include it in the publication and set `heartbeat.action.query`
+   to update a row there. Apply the outbox router only to outbox events. Check that the slot's
+   `confirmed_flush_lsn` advances while the outbox is quiet.
 
 ### When this is not for you
 

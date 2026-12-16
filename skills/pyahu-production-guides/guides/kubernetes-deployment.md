@@ -176,7 +176,8 @@ The cost is time: one step per pod and room in the cluster for one extra pod.
 
 ## 5. How do I survive node drains and cluster upgrades?
 
-**In short:** a PodDisruptionBudget that lets one pod go at a time and never blocks a drain.
+**In short:** a PodDisruptionBudget limits voluntary evictions. A drain can wait for a replacement pod
+to become ready.
 
 ```yaml
 spec:
@@ -195,13 +196,15 @@ running but not ready.
 
 ### Do this
 
-1. Create a PodDisruptionBudget with `maxUnavailable: 1`. It works at any replica count.
-2. Set `unhealthyPodEvictionPolicy: AlwaysAllow`, so a broken pod cannot hold a node upgrade hostage.
-3. Run at least 3 replicas in production.
+1. For a service with three replicas, set `maxUnavailable: 1`. If one pod is already unavailable,
+   Kubernetes can block eviction of another healthy pod. With one replica, this setting allows downtime.
+2. Set `unhealthyPodEvictionPolicy: AlwaysAllow` to allow eviction of running pods that are unready.
+   Healthy pods still count against the budget.
+3. Before a drain, check `kubectl get pdb` and confirm that replacement pods can run on other nodes.
 
 ### When this is not for you
 
-- It always applies to services. A single replica job has nothing to protect: skip the budget there.
+- For a restartable Job, let its controller replace evicted pods. A service availability budget rarely helps.
 
 ## 6. How should the service scale?
 

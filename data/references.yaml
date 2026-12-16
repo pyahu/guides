@@ -3378,7 +3378,7 @@ entries:
     url: "https://grpc.io/docs/guides/deadlines/"
     pinned: false
     purpose: "No deadline by default; how deadlines propagate and how the server sees cancellation."
-    guides: [ "grpc" ]
+    guides: [ "grpc", "grpc-frontend" ]
     baselines: []
   - id: api-grpc-error-model
     title: "gRPC error handling and the richer error model"
@@ -5264,7 +5264,7 @@ entries:
     url: "https://zitadel.com/docs/guides/integrate/retrieve-user-roles"
     pinned: false
     purpose: "Project-specific role claims and granting organizations."
-    guides: [ "application-authorization" ]
+    guides: [ "application-authorization", "security" ]
     baselines: []
   - id: grant-zitadel-projects
     title: "Manage ZITADEL projects"
@@ -5301,4 +5301,40 @@ entries:
     pinned: false
     purpose: "Audience and permission checks for calling ZITADEL as a user."
     guides: [ "application-authorization" ]
+    baselines: []
+  - id: database-spring-jdbc-timeouts
+    title: "Spring JDBC DataSourceUtils"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "reference"
+    area: "database"
+    url: "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/DataSourceUtils.html"
+    pinned: false
+    purpose: "How applyTimeout handles a statement inside a transaction with a timeout."
+    guides: [ "database" ]
+    baselines: []
+  - id: identity-token-introspection
+    title: "RFC 7662, OAuth 2.0 Token Introspection"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "reference"
+    area: "identity"
+    url: "https://www.rfc-editor.org/rfc/rfc7662"
+    pinned: false
+    purpose: "Section 4 explains how caching affects revocation."
+    guides: [ "security" ]
+    baselines: []
+  - id: identity-entra-claims
+    title: "Validate claims in Microsoft Entra access tokens"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "reference"
+    area: "identity"
+    url: "https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation"
+    pinned: false
+    purpose: "How to check the audience, tenant, subject and calling application."
+    guides: [ "security" ]
     baselines: []

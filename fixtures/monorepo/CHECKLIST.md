@@ -45,7 +45,7 @@ explains why it matters. Much of the generated configuration already passes; the
 
 - [ ] **TEST-01** Domain classes depend on no Spring type and their tests start no Spring context. ([step](https://initializer.pyahu.io/guides/testing/#test-domain))
 - [ ] **TEST-02** Each adapter has a slice test: @WebMvcTest for controllers, @DataJdbcTest for repositories, @RestClientTest for HTTP clients. ([step](https://initializer.pyahu.io/guides/testing/#test-slices))
-- [ ] **TEST-03** An ApplicationModules.verify() test and an ArchUnit class with the jMolecules rule for the chosen style run in the normal build. ([step](https://initializer.pyahu.io/guides/testing/#test-architecture))
+- [ ] **TEST-03** ApplicationModules.verify() checks modules. ArchUnit checks the jMolecules hexagonal rule or the explicit DDD layer rules, according to the chosen style. ([step](https://initializer.pyahu.io/guides/testing/#test-architecture))
 - [ ] **TEST-04** Database tests run against Testcontainers PostgreSQL of the production major version through @ServiceConnection, never a database that runs in memory. ([step](https://initializer.pyahu.io/guides/testing/#test-real-database))
 - [ ] **TEST-05** The real migrations run in tests, so a changeset that does not apply fails the build. ([step](https://initializer.pyahu.io/guides/testing/#test-real-database))
 - [ ] **TEST-06** Outbound clients are built from Boot's RestClient.Builder and tested with @RestClientTest, error responses included. ([step](https://initializer.pyahu.io/guides/testing/#test-outbound-http))
@@ -317,7 +317,7 @@ explains why it matters. Much of the generated configuration already passes; the
 ### [Security hardening](https://initializer.pyahu.io/guides/security/)
 
 - [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. ([step](https://initializer.pyahu.io/guides/security/#sec-token-audience))
-- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. ([step](https://initializer.pyahu.io/guides/security/#sec-authorities))
+- [ ] **SEC-02** Principal and permissions match the issuer. For portal services, check the ZITADEL project, granting organization and application role. ([step](https://initializer.pyahu.io/guides/security/#sec-authorities))
 - [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. ([step](https://initializer.pyahu.io/guides/security/#sec-deny-default))
 - [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. ([step](https://initializer.pyahu.io/guides/security/#sec-csrf-cors))
 - [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. ([step](https://initializer.pyahu.io/guides/security/#sec-headers))

@@ -133,8 +133,9 @@ spring.cache.redis.time-to-live: 10m
 Spring Boot's Redis cache keeps entries forever by default. An entry that never expires is a bug that waits: it
 survives the data change you forgot to evict, the deploy that changed the class and the business rule that moved.
 
-The time to live is a promise to the reader: "this value is at most 10 minutes old". Choose it by asking how long a
-wrong answer is acceptable. Prices may be a minute. A list of countries may be a day.
+The time to live (TTL) starts when the cache stores the value. A 10 minute TTL can serve data older
+than 10 minutes if a slow read or a lagging replica supplied an old value. For a strict freshness
+limit, check a source timestamp or version and reject stale results.
 
 ### Do this
 
@@ -189,8 +190,7 @@ keys while the old ones expire on their own.
 
 ## 5. How do I keep the cache in step with the database?
 
-**In short:** evict the entry after the database commit and accept that readers can see an old value for at most
-the time to live.
+**In short:** evict after commit and set a TTL in case a concurrent reader puts an old value back.
 
 ### What's going on
 
@@ -209,12 +209,13 @@ be transaction aware.
    `RedisCacheManagerBuilderCustomizer` bean that calls `builder.transactionAware()`. Do not build your own
    `RedisCacheManager`, which would switch off the cache names and statistics Boot sets up.
 3. Keep the time to live short enough that a missed eviction heals itself.
-4. Write down, per cache, how stale its data may be. That number is the time to live.
+4. Test a read that starts before commit and fills the cache after eviction. If that race would break
+   a business rule, read from the source for that decision.
 
 ### When this is not for you
 
-- Several services write the same data: an eviction in one service does not reach the others. Publish an event or
-  give the data one owner.
+- Deleting a shared Valkey key affects every client reading that key. Separate local caches still need
+  their own invalidation, for example through a change event.
 
 <a id="cache-stampede"></a>
 

@@ -24,6 +24,8 @@ releases:
       Before upgrading an existing portal, recreate its grants in ZITADEL, set OIDC_ORGANIZATION_ID
       on the portal and web services, and remove PORTAL_BOOTSTRAP_ISSUER and PORTAL_BOOTSTRAP_SUBJECT.
       Local permission rows no longer grant access. See the Frontend and Security guides.
+      The service now waits up to 2 seconds for ZITADEL UserInfo within the portal's 2.5 second deadline.
+      The checklist distinguishes issuer-specific permissions and the rules for each architecture.
     actions:
       - id: frontend-agents
         kind: optional

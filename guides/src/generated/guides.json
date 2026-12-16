@@ -3283,6 +3283,16 @@
           "pinned": false,
           "purpose": "helm upgrade --install with --wait, --timeout and --rollback-on-failure.",
           "later": false
+        },
+        {
+          "id": "database-spring-jdbc-timeouts",
+          "title": "Spring JDBC DataSourceUtils",
+          "url": "https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/DataSourceUtils.html",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How applyTimeout handles a statement inside a transaction with a timeout.",
+          "later": true
         }
       ]
     },
@@ -4399,6 +4409,16 @@
           "docVersion": "",
           "pinned": false,
           "purpose": "gRPC-Web plans no new features; why browsers need another path to gRPC services.",
+          "later": true
+        },
+        {
+          "id": "api-grpc-deadlines",
+          "title": "gRPC deadlines",
+          "url": "https://grpc.io/docs/guides/deadlines/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "No deadline by default; how deadlines propagate and how the server sees cancellation.",
           "later": true
         },
         {
@@ -10685,7 +10705,7 @@
           "id": "SEC-02",
           "type": "generated-config",
           "card": "sec-authorities",
-          "text": "scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens.",
+          "text": "Principal and permissions match the issuer. For portal services, check the ZITADEL project, granting organization and application role.",
           "tags": [
             "auth: true"
           ]
@@ -10899,6 +10919,36 @@
           "pinned": true,
           "purpose": "RFC 9700 OAuth 2.0 Security BCP.",
           "later": false
+        },
+        {
+          "id": "grant-zitadel-roles",
+          "title": "Retrieve user roles in ZITADEL",
+          "url": "https://zitadel.com/docs/guides/integrate/retrieve-user-roles",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Project-specific role claims and granting organizations.",
+          "later": true
+        },
+        {
+          "id": "identity-token-introspection",
+          "title": "RFC 7662, OAuth 2.0 Token Introspection",
+          "url": "https://www.rfc-editor.org/rfc/rfc7662",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Section 4 explains how caching affects revocation.",
+          "later": true
+        },
+        {
+          "id": "identity-entra-claims",
+          "title": "Validate claims in Microsoft Entra access tokens",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How to check the audience, tenant, subject and calling application.",
+          "later": true
         }
       ]
     },
@@ -11097,7 +11147,7 @@
           "id": "TEST-03",
           "type": "generated-config",
           "card": "test-architecture",
-          "text": "An ApplicationModules.verify() test and an ArchUnit class with the jMolecules rule for the chosen style run in the normal build.",
+          "text": "ApplicationModules.verify() checks modules. ArchUnit checks the jMolecules hexagonal rule or the explicit DDD layer rules, according to the chosen style.",
           "tags": []
         },
         {

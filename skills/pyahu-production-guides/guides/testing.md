@@ -127,8 +127,8 @@ for `@WebMvcTest`, `spring-boot-starter-data-jdbc-test` for `@DataJdbcTest` and
 
 ## 4. How do I stop the architecture from drifting?
 
-**In short:** turn the rules into tests. ArchUnit and the jMolecules rules check the layers; Spring Modulith checks
-the modules. They fail the build when someone takes a shortcut.
+**In short:** Spring Modulith checks module boundaries. ArchUnit runs the jMolecules rule for hexagonal
+architecture or explicit layer rules for layered DDD. Both checks run in the normal build.
 
 ### What's going on
 
@@ -414,7 +414,7 @@ classes.
 
 - **TEST-01** Domain classes depend on no Spring type and their tests start no Spring context. (step 2)
 - **TEST-02** Each adapter has a slice test: @WebMvcTest for controllers, @DataJdbcTest for repositories, @RestClientTest for HTTP clients. (step 3)
-- **TEST-03** An ApplicationModules.verify() test and an ArchUnit class with the jMolecules rule for the chosen style run in the normal build. (step 4)
+- **TEST-03** ApplicationModules.verify() checks modules. ArchUnit checks the jMolecules hexagonal rule or the explicit DDD layer rules, according to the chosen style. (step 4)
 - **TEST-04** Database tests run against Testcontainers PostgreSQL of the production major version through @ServiceConnection, never a database that runs in memory. (step 5; when database: postgres)
 - **TEST-05** The real migrations run in tests, so a changeset that does not apply fails the build. (step 5; when database: postgres)
 - **TEST-06** Outbound clients are built from Boot's RestClient.Builder and tested with @RestClientTest, error responses included. (step 6)

@@ -271,7 +271,7 @@
               "card": "test-architecture",
               "step": 4,
               "type": "generated-config",
-              "text": "An ApplicationModules.verify() test and an ArchUnit class with the jMolecules rule for the chosen style run in the normal build.",
+              "text": "ApplicationModules.verify() checks modules. ArchUnit checks the jMolecules hexagonal rule or the explicit DDD layer rules, according to the chosen style.",
               "appliesWhen": {}
             },
             {
@@ -3436,7 +3436,7 @@
               "card": "sec-authorities",
               "step": 2,
               "type": "generated-config",
-              "text": "scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens.",
+              "text": "Principal and permissions match the issuer. For portal services, check the ZITADEL project, granting organization and application role.",
               "appliesWhen": {
                 "auth": [
                   true

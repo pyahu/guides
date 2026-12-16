@@ -54,7 +54,8 @@ identity provider does not stop the pod from starting.
 
 1. Add `spring-boot-starter-security-oauth2-resource-server`.
 2. Set `issuer-uri`. Do not use `jwk-set-uri` alone: it checks the signature but not the issuer.
-3. Set `audiences` to the API's client ID.
+3. Set `audiences` to the intended API audience. For Microsoft Entra v2 tokens, use the API's client ID.
+   For a generated portal with ZITADEL, use the project ID.
 4. Name the signing algorithm explicitly with `jws-algorithms`, such as `RS256`.
 5. Add extra rules, such as pinning the tenant (`tid`) or the calling app (`azp`), as an
    `OAuth2TokenValidator<Jwt>` bean. Boot adds every such bean to its decoder.
@@ -62,22 +63,23 @@ identity provider does not stop the pod from starting.
 ### When this is not for you
 
 - Several tenants or issuers: build your own `JwtDecoder`. You then own every check, including issuer and expiry.
-- You must revoke a token instantly: use opaque tokens with introspection and cache the result, because each request
-  costs a call to the identity provider.
+- If the API must reject a token as soon as the provider reports it revoked, introspect it on every request.
+  Caching a positive result can let a revoked token through until the cache entry expires.
 
 ## 2. How do token claims become permissions?
 
-**In short:** map each claim to its own prefix: `scp` becomes `SCOPE_x` and `roles` becomes `ROLE_x`. Use `oid` as
-the user.
+**In short:** map the permissions your issuer provides. Spring uses `sub` as the principal name by default.
+For a generated portal, follow [the ZITADEL grant check](https://initializer.pyahu.io/guides/application-authorization/#grant-enforcement).
+The example below uses Microsoft Entra ID.
 
 ### What's going on
 
 Spring Security turns claims, the named values in the token, into authorities, the strings your rules check. By
 default it reads `scope` or `scp` and adds the `SCOPE_` prefix.
 
-Microsoft Entra ID uses two claims. A token for a user who signed in carries `scp`, a string of delegated permissions
-separated by spaces. A token an app gets for itself (client credentials) carries `roles` (an array) and no `scp`.
-Rules that check only `SCOPE_` therefore reject every call from another service with 403.
+In Microsoft Entra ID, `scp` lists delegated permissions. App roles can appear in `roles` for both users
+and applications. A rule that requires a scope rejects client credentials tokens. A role on its own
+does not prove the caller is an application acting without a user.
 
 Boot 4.2 can map one claim with one prefix through properties (`authorities-claim-name`, `authority-prefix` and
 the new `authorities-claim-expressions`). Two claims with two prefixes need a few lines of code.
@@ -102,18 +104,17 @@ the new `authorities-claim-expressions`). Two claims with two prefixes need a fe
 
    Wire it into the chain with
    `.oauth2ResourceServer(server -> server.jwt(jwt -> jwt.jwtAuthenticationConverter(authentication())))`.
-2. Accept both kinds of caller in your rules, such as
-   `hasAnyAuthority("SCOPE_Orders.Read", "ROLE_Orders.Read.All")`.
-3. Use `oid` as the principal: `converter.setPrincipalClaimName("oid")`. `sub` differs per application, while
-   `oid` is stable for a user in the tenant. Check that your tokens carry it: Microsoft documents that it depends
-   on the `profile` scope.
+2. If either permission grants the same access, use `hasAnyAuthority("SCOPE_Orders.Read", "ROLE_Orders.Read.All")`.
+3. Use the issuer and `sub` to identify a subject. If you need the same Entra identity across apps in one
+   tenant, verify the token carries `oid` and set `converter.setPrincipalClaimName("oid")`. Across tenants,
+   pair `oid` with the validated tenant ID (`tid`).
 4. Ask Entra for v2 tokens in the API's app registration. A v1 token has a different issuer
    (`sts.windows.net`), the most common cause of a 401 with Entra.
 
 ### When this is not for you
 
-- Another identity provider with one permission claim: the properties alone are enough.
-- Do not authorize on `groups`. Above 200 groups the token carries a reference instead of the list. Use app roles.
+- For a single flat permission claim, you can configure the claim and prefix through properties.
+- Entra can omit `groups` from a JWT above 200 groups. Prefer app roles if you cannot resolve group overage.
 
 ## 3. Who may call what?
 
@@ -400,7 +401,7 @@ USER 10001:10001
 ### In the application
 
 - `issuer-uri`, `audiences` and `jws-algorithms` under `spring.security.oauth2.resourceserver.jwt` (step 1).
-- A converter that maps `scp` and `roles`, with `oid` as the principal (step 2).
+- A permission check for your issuer. The Entra example maps `scp` and `roles` (step 2).
 - An API chain that ends with `denyAll()`, is stateless, has CSRF off and sets the CSP and Referrer Policy (steps 3
   to 5).
 - `spring.mvc.problemdetails.enabled: true` and a handler for every other exception with a fixed text (step 6).
@@ -420,7 +421,7 @@ USER 10001:10001
 ### Generated configuration
 
 - **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. (step 1; when auth: true)
-- **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. (step 2; when auth: true)
+- **SEC-02** Principal and permissions match the issuer. For portal services, check the ZITADEL project, granting organization and application role. (step 2; when auth: true)
 - **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. (step 3; when auth: true)
 - **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. (step 4; when auth: true)
 - **SEC-07** spring.web.error.* at defaults; spring.mvc.problemdetails.enabled true; a catch-all handler returns a fixed text. (step 6)
@@ -457,3 +458,6 @@ USER 10001:10001
 - [RFC 6750 Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750.html) (final)
 - [RFC 9068 JWT Profile for OAuth 2.0 Access Tokens](https://www.rfc-editor.org/rfc/rfc9068.html) (final)
 - [RFC 9700 OAuth 2.0 Security BCP](https://www.rfc-editor.org/rfc/rfc9700.html) (final)
+- [Retrieve user roles in ZITADEL](https://zitadel.com/docs/guides/integrate/retrieve-user-roles) (not in the baseline yet): Project-specific role claims and granting organizations.
+- [RFC 7662, OAuth 2.0 Token Introspection](https://www.rfc-editor.org/rfc/rfc7662) (not in the baseline yet): Section 4 explains how caching affects revocation.
+- [Validate claims in Microsoft Entra access tokens](https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation) (not in the baseline yet): How to check the audience, tenant, subject and calling application.

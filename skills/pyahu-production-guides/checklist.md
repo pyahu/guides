@@ -47,7 +47,7 @@ explains why it matters. Items with a "when" apply only to services that use tha
 
 - [ ] **TEST-01** Domain classes depend on no Spring type and their tests start no Spring context. (step 2)
 - [ ] **TEST-02** Each adapter has a slice test: @WebMvcTest for controllers, @DataJdbcTest for repositories, @RestClientTest for HTTP clients. (step 3)
-- [ ] **TEST-03** An ApplicationModules.verify() test and an ArchUnit class with the jMolecules rule for the chosen style run in the normal build. (step 4)
+- [ ] **TEST-03** ApplicationModules.verify() checks modules. ArchUnit checks the jMolecules hexagonal rule or the explicit DDD layer rules, according to the chosen style. (step 4)
 - [ ] **TEST-04** Database tests run against Testcontainers PostgreSQL of the production major version through @ServiceConnection, never a database that runs in memory. (step 5; when database: postgres)
 - [ ] **TEST-05** The real migrations run in tests, so a changeset that does not apply fails the build. (step 5; when database: postgres)
 - [ ] **TEST-06** Outbound clients are built from Boot's RestClient.Builder and tested with @RestClientTest, error responses included. (step 6)
@@ -426,7 +426,7 @@ explains why it matters. Items with a "when" apply only to services that use tha
 ### [Security hardening](guides/security.md)
 
 - [ ] **SEC-01** issuer-uri and audiences set; jws-algorithms explicit. (step 1; when auth: true)
-- [ ] **SEC-02** scp mapped to SCOPE_ and roles to ROLE_; oid as the principal; the API registration issues v2 tokens. (step 2; when auth: true)
+- [ ] **SEC-02** Principal and permissions match the issuer. For portal services, check the ZITADEL project, granting organization and application role. (step 2; when auth: true)
 - [ ] **SEC-03** The API chain ends with anyRequest().denyAll(); business rules use @PreAuthorize; a catch-all handler rethrows security exceptions. (step 3; when auth: true)
 - [ ] **SEC-04** Stateless sessions; CSRF off only because no endpoint uses cookie authentication; CORS with exact origins or none. (step 4; when auth: true)
 - [ ] **SEC-05** Content-Security-Policy, Referrer-Policy and HSTS present on responses through the ingress. (step 5)

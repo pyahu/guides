@@ -354,8 +354,8 @@ only `UNAVAILABLE`; `DEADLINE_EXCEEDED` may come back even when the work was don
 
 ### When this is not for you
 
-- The method changes data and has no idempotency key: do not retry it. A `request_id` field makes it safe
-  ([Protobuf contracts, step 4](/guides/protobuf-contracts/#proto-methods)).
+- For a write that can run twice, retry only after the server implements [deduplication by
+  request ID](/guides/protobuf-contracts/#proto-methods). Sending the field alone cannot prevent a second write.
 - A service mesh retries for you: configure retries in one place, the mesh or the channel, never both, or the
   attempts multiply.
 

@@ -646,6 +646,24 @@ class GenerationTest {
         assertThat(files.get("verticals/order-history/api/client.ts"))
                 .contains("127.0.0.1:8120", "API_ORDER_HISTORY_REST_URL");
         assertThat(files.get("verticals/billing/api/client.ts")).contains("127.0.0.1:8132", "createGrpcTransport");
+        for (String vertical : List.of("order-history", "billing")) {
+            String root = "verticals/" + vertical + "/";
+            var checks = files.entrySet().stream()
+                    .filter(file -> file.getKey().startsWith(root + "service/"))
+                    .filter(file -> file.getKey().endsWith("/config/ProjectAccess.java"))
+                    .toList();
+            assertThat(checks).hasSize(1);
+            Matcher lookup = Pattern.compile("TIMEOUT = Duration.ofMillis\\((\\d+)\\)")
+                    .matcher(checks.getFirst().getValue());
+            Matcher deadline = Pattern.compile("(?:defaultTimeoutMs: |AbortSignal.timeout\\()(\\d+)")
+                    .matcher(files.get(root + "api/client.ts"));
+            assertThat(lookup.find()).as("%s UserInfo timeout", vertical).isTrue();
+            assertThat(deadline.find()).as("%s portal deadline", vertical).isTrue();
+            assertThat(Integer.parseInt(lookup.group(1)))
+                    .as("%s UserInfo must finish within the portal deadline", vertical)
+                    .isPositive()
+                    .isLessThan(Integer.parseInt(deadline.group(1)));
+        }
         assertThat(files.get("portal/src/app/api/platform/services/order-history/route.ts"))
                 .contains("operation('order-history', ping)");
         assertThat(files.get("pyahu.yaml"))

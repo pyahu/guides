@@ -13,7 +13,8 @@ import tools.jackson.databind.json.JsonMapper;
 /** Check the current ZITADEL grant after Spring verifies the bearer token. */
 public final class ProjectAccess {
 
-    private static final Duration TIMEOUT = Duration.ofSeconds(4);
+    // Leave room for the service to respond within the portal's 2500 ms REST and gRPC deadlines.
+    private static final Duration TIMEOUT = Duration.ofMillis(2000);
     private final HttpClient client =
             HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
     private final JsonMapper json = JsonMapper.builder().build();

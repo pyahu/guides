@@ -167,17 +167,17 @@ The transport is shared by every user, so the token cannot live in it. It belong
 
 ## 4. How long does a page wait for the service?
 
-**In short:** set `defaultTimeoutMs` on every transport. It reaches the service as the gRPC deadline, so both sides
-stop at the same time.
+**In short:** set `defaultTimeoutMs` on every transport to bound the caller's wait. The server must
+also stop work when the call is cancelled.
 
 ### What's going on
 
 Without a timeout, a page waits as long as the service does. The user sees a spinner, the Next.js server holds the
 request, and the service may still be working on an answer nobody will read.
 
-Connect sends the timeout as the `grpc-timeout` header, so the Java service sees it as the call's deadline and
-passes the time left to the services it calls ([gRPC services, step 5](https://initializer.pyahu.io/guides/grpc/#grpc-deadlines)). A call can
-also be cancelled with an `AbortSignal`.
+Connect sends the timeout in `grpc-timeout`. The Java handler can still be running after the caller
+receives `DEADLINE_EXCEEDED`. Check for cancellation and pass the remaining time to downstream calls
+as shown in [gRPC services, step 5](https://initializer.pyahu.io/guides/grpc/#grpc-deadlines). A timeout does not roll back a write.
 
 ### Do this
 
@@ -380,7 +380,7 @@ This is where each step lands.
 
 **Check it:** make a service method sleep longer than `defaultTimeoutMs` and load its page: the call fails with
 `DeadlineExceeded` at the timeout, and the service sees the deadline on the incoming call. Close a live page: the
-service's stream handler sees the cancel at once.
+service's stream handler should observe cancellation and release its resources.
 
 ### In the cluster
 
@@ -413,6 +413,7 @@ one.
 ## References
 
 - [gRPC-Web roadmap](https://github.com/grpc/grpc-web/blob/master/doc/roadmap.md) (not in the baseline yet): gRPC-Web plans no new features; why browsers need another path to gRPC services.
+- [gRPC deadlines](https://grpc.io/docs/guides/deadlines/) (not in the baseline yet): No deadline by default; how deadlines propagate and how the server sees cancellation.
 - [gRPC load balancing on Kubernetes without tears](https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/) (not in the baseline yet): Why a cluster IP Service pins gRPC calls to one pod and how clients or a mesh spread them.
 - [gRPC proposal A9: server-side connection management](https://github.com/grpc/proposal/blob/master/A9-server-side-conn-mgt.md) (not in the baseline yet): MAX_CONNECTION_AGE makes clients reconnect so new pods get calls.
 - [Linkerd load balancing](https://linkerd.io/2-edge/features/load-balancing/) (not in the baseline yet): A mesh that balances each gRPC request across pods with no client configuration.

@@ -109,8 +109,8 @@ not work here.
 
 ## 3. How do I stop one slow query from holding everything?
 
-**In short:** give every layer a timeout, each one shorter than the layer outside it and keep one in PostgreSQL
-as the last line.
+**In short:** set a transaction timeout, a query timeout for statements outside timed transactions and a
+server-side limit in PostgreSQL.
 
 ```yaml
 spring:
@@ -123,16 +123,16 @@ spring:
 A query without a timeout holds its connection for as long as it runs. A few of those and the pool is empty and
 every other request waits behind them.
 
-Timeouts work like nested boxes. The HTTP call has the outer limit, the transaction a shorter one, each statement
-a shorter one still. When a transaction has a timeout, Spring gives each JDBC statement only the time left in that
-transaction. PostgreSQL then has its own `statement_timeout`, which fires on the server even when the client is
-gone.
+With `JdbcTemplate`, a timed Spring transaction overrides the template's query timeout. A statement
+started with 8 seconds left in the transaction can get 8 seconds even if the template says 5.
+Outside a timed transaction, the template's 5 seconds apply. PostgreSQL enforces `statement_timeout`
+independently, even if the client disconnects.
 
 | Layer | Setting | Value |
 | ----- | ------- | ----- |
 | HTTP | ingress or client timeout | 30 s |
 | Transaction | `spring.transaction.default-timeout` | 10 s |
-| Statement | `spring.jdbc.template.query-timeout` | 5 s |
+| Statement without a transaction deadline | `spring.jdbc.template.query-timeout` | 5 s |
 | PostgreSQL | `statement_timeout` on the runtime role | 15 s |
 | PostgreSQL | `idle_in_transaction_session_timeout` on the runtime role | 60 s |
 
@@ -457,3 +457,4 @@ Everything above lands in three places: the application's configuration, the dat
 - [Community 5.0.4 release notes](https://docs.liquibase.com/community/release-notes/liquibase-community-5-0-4-release-notes) (5.0.4)
 - [Helm: chart hooks](https://helm.sh/docs/topics/charts_hooks/) (n/a, not version-pinned): Pre-install and pre-upgrade hooks, hook weights and delete policies, such as before-hook-creation.
 - [Helm: helm upgrade](https://helm.sh/docs/helm/helm_upgrade/) (n/a, not version-pinned): helm upgrade --install with --wait, --timeout and --rollback-on-failure.
+- [Spring JDBC DataSourceUtils](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/jdbc/datasource/DataSourceUtils.html) (not in the baseline yet): How applyTimeout handles a statement inside a transaction with a timeout.

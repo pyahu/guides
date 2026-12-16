@@ -162,8 +162,8 @@ for `@WebMvcTest`, `spring-boot-starter-data-jdbc-test` for `@DataJdbcTest` and
 
 ## 4. How do I stop the architecture from drifting?
 
-**In short:** turn the rules into tests. ArchUnit and the jMolecules rules check the layers; Spring Modulith checks
-the modules. They fail the build when someone takes a shortcut.
+**In short:** Spring Modulith checks module boundaries. ArchUnit runs the jMolecules rule for hexagonal
+architecture or explicit layer rules for layered DDD. Both checks run in the normal build.
 
 ### What's going on
 

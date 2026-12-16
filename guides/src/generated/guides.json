@@ -8385,6 +8385,16 @@
           "later": true
         },
         {
+          "id": "frontend-pyahu-design",
+          "title": "Pyahu Design System",
+          "url": "https://design.pyahu.io/docs/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Standalone starter styles, semantic tokens and optional React integrations.",
+          "later": true
+        },
+        {
           "id": "frontend-tanstack-query-ssr",
           "title": "TanStack Query with React Server Components",
           "url": "https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr",

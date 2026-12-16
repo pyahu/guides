@@ -359,13 +359,18 @@ frontend calls it over gRPC instead: it has `src/gen` from the `.proto` files, a
 
 **How do I customize and test the starter?**
 
-The Pyahu Design System tokens and components used by the sample ship in `src/app/pyahu.css`. Override
+The starter includes [Pyahu Design System](https://design.pyahu.io/docs/) styles in `src/app/pyahu.css`.
+Try the [live components](https://design.pyahu.io/lab/#components) before adding a package. Override
 semantic tokens in `globals.css`, keep screen layout in `page.module.css` and set `data-py-theme` to
 `auto`, `light` or `dark` in the root layout. The app serves its own fonts.
 
 From `frontends/web`, run `npm ci` and `npm run verify` for ESLint, TypeScript, Vitest and Prettier.
 Install Chromium once with `npx playwright install chromium`. Run `npm run test:e2e` to build the standalone
-app and check the first action with and without JavaScript. For a local production run, use
+app and check the first action with and without JavaScript. GitHub Actions and Azure Pipelines run the
+same suite. The first-load test reports script bytes and first contentful paint when available. It fails
+if scripts reach 250 KiB on the wire. Review the dependency change before raising this sample budget.
+
+For a local production run, use
 `npm run build` followed by `npm start`.
 
 ### In the image
@@ -428,4 +433,5 @@ app and check the first action with and without JavaScript. For a local producti
 - [Vercel OpenTelemetry library](https://github.com/vercel/otel) (unversioned, not version-pinned): Frontend instrumentation and fetch context propagation.
 - [Better Auth generic OAuth plugin](https://www.better-auth.com/docs/plugins/generic-oauth) (unversioned, not version-pinned): The generated frontend login integration.
 - [Next.js: error handling](https://nextjs.org/docs/app/getting-started/error-handling) (not in the baseline yet): Expected failures as values and route boundaries for unexpected errors.
+- [Pyahu Design System](https://design.pyahu.io/docs/) (not in the baseline yet): Standalone starter styles, semantic tokens and optional React integrations.
 - [TanStack Query with React Server Components](https://tanstack.com/query/latest/docs/framework/react/guides/advanced-ssr) (not in the baseline yet): When to add client queries and how to keep a single owner for each result.

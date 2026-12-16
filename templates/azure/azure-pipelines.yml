@@ -28,6 +28,7 @@ variables:
 [[#nextjs]]
   # The Node of frontends/web/.node-version, pinned by digest.
   NODE_IMAGE: node:24.22.3-trixie-slim@sha256:af02d57b57719b9657a45199a79264a9437940cd55b3c7b3fc99615654f124a0
+  PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
 [[/nextjs]]
 [[#postgres]]
   POSTGRES_IMAGE: [[postgresImage]]
@@ -263,6 +264,9 @@ stages:
               docker run --rm -v "$PWD:/w" -w /w/frontends/web "$NODE_IMAGE"
               sh -c 'npm ci --no-audit --no-fund && npm audit --audit-level=high && npm run [[^grpc]]api:check[[/grpc]][[#grpc]]proto:check[[/grpc]] && npm run verify'
             displayName: Frontend types match the contract
+          - bash: >-
+              docker run --rm --ipc=host -e CI=true -e NEXT_TELEMETRY_DISABLED=1 -v "$PWD:/w" -w /w/frontends/web "$PLAYWRIGHT_IMAGE" npm run test:e2e
+            displayName: Frontend browser and performance checks
 [[/nextjs]]
           - bash: |
               set -eo pipefail

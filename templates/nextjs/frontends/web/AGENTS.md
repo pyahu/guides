@@ -5,7 +5,7 @@ Read the root `AGENTS.md` first: its rules hold here too. This frontend follows 
 [gRPC behind a Next.js frontend](../../.agents/skills/pyahu-production-guides/guides/grpc-frontend.md)[[/grpc]] of the
 project's baseline: read the step behind a change before you make it.
 
-The starter includes Pyahu Design System styles in `src/app/pyahu.css`. Keep application styles and token overrides
+The starter includes [Pyahu Design System](https://design.pyahu.io/docs/) styles in `src/app/pyahu.css`. Keep application styles and token overrides
 in `src/app/globals.css` and scope page styles with CSS Modules. Set `data-py-theme` on the root layout to `auto`, `light` or `dark`.
 
 Run `npm run verify` before committing. For browser tests, run `npx playwright install chromium` once,

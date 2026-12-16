@@ -14,7 +14,8 @@ releases:
       and follows the system theme. The styles and fonts ship with the project and need no private registry.
       The exported stylesheet carries its SHA-256. Invalid REST responses log only the failed check.
       The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the
-      home page and includes lint, type, unit, formatting and browser checks.
+      home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines
+      run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load.
     actions:
       - id: frontend-agents
         kind: optional

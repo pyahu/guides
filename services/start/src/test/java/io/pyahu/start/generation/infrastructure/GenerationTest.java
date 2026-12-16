@@ -314,6 +314,9 @@ class GenerationTest {
         Map<String, String> files = render(ProjectRequest.of(
                 Map.of("database", "postgres", "auth", "oidc", "frontend", "nextjs", "local", "compose")));
         String ci = files.get(".github/workflows/ci.yml");
+        String version = (String) section(yaml(files.get("frontends/web/package.json")), "devDependencies")
+                .get("@playwright/test");
+        assertThat(ci).contains("playwright:v" + version + "-noble@sha256:", "npm run test:e2e");
         String node = files.get("frontends/web/.node-version").strip();
         Matcher nodeImage = Pattern.compile("NODE_IMAGE: (node:[^\\s]+)").matcher(ci);
         assertThat(nodeImage.find()).isTrue();

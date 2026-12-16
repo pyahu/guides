@@ -3884,6 +3884,18 @@ entries:
     purpose: "Expected failures as values and route boundaries for unexpected errors."
     guides: [ "grpc-frontend", "nextjs" ]
     baselines: []
+  - id: frontend-pyahu-design
+    title: "Pyahu Design System"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "frontend"
+    url: "https://design.pyahu.io/docs/"
+    pinned: false
+    purpose: "Standalone starter styles, semantic tokens and optional React integrations."
+    guides: [ "nextjs" ]
+    baselines: []
   - id: frontend-tanstack-query-ssr
     title: "TanStack Query with React Server Components"
     component: null

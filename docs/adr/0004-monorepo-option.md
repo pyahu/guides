@@ -26,6 +26,7 @@ from a build that runs.
   vertical has one, a central portal (the application shell of micro-frontends) owns the home page, login, refresh
   and logout and finds the vertical apps by their folders; they are Next.js zones on the same origin. Until the
   fixture shows it, every vertical is generated without a frontend.
+  [ADR 0011](0011-portal-and-web-verticals.md) proposes the routing and session contract.
 - **A vertical is a folder.** `settings.gradle.kts` and CI discover `verticals/*`, so adding a vertical later means
   adding a folder; start.pyahu.io can generate one vertical for an existing monorepo.
 - **The build enforces the boundaries twice.** The service convention plugin fails the build on a project

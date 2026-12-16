@@ -8,6 +8,8 @@ releases:
     status: unreleased
     previous: v0.1-b10
     summary: >-
+      The skill adds Kubernetes guides on shared services, Gateway API, GitOps and telemetry.
+      The production checklist includes conditional operator checks for these integrations.
       Pyahu Start now links generated projects to guides.pyahu.io. Existing guide URLs remain valid.
       A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root
       `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running
@@ -142,7 +144,7 @@ releases:
           - AGENTS.md
         detect: "test -f pyahu.yaml && ! grep -q 'pyahu validate' AGENTS.md"
         steps: |-
-          Install the Pyahu CLI 0.19.0 or later: the Pyahu Toolchain's `cloud` profile from release 1.1.2 has it, or
+          Install the Pyahu CLI 0.19.0 or later: the Pyahu Tools `cloud` profile from release 1.1.2 has it, or
           `mise use -g github:pyahu/cli@0.19.0`. In `README.md` and `AGENTS.md`, replace `0.18.0 or later` with
           `0.19.0 or later`, then take from a project generated again on start.pyahu.io the sentence of `AGENTS.md`
           that ends "run `pyahu validate` after each change to the file". Run `pyahu validate` once: it exits 0 on a
@@ -153,7 +155,7 @@ releases:
       - >-
         Every project and every monorepo gets `.agents/skills/pyahu-production-guides/`, the Agent Skill of
         `skills/` as it is, and its `AGENTS.md` a section "Pyahu in this project": where the guides of the baseline
-        are, that tools come from the Pyahu Toolchain, local dependencies from `pyahu.yaml` under the CLI's service keys
+        are, that tools come from Pyahu Tools, local dependencies from `pyahu.yaml` under the CLI's service keys
         (or `compose.yml`) and
         routine commands from `mise.toml`, and that decisions against a checklist item are written in
         `CHECKLIST.md`. Upgrading a project replaces the skill's folder with the new baseline's.
@@ -247,7 +249,7 @@ releases:
       A generated project runs its inner loop with one command (ADR 0008): `mise run dev` starts the stack of
       `pyahu.yaml`, the service or every vertical, a compiler that makes devtools restart it on each saved change and,
       with a frontend, `next dev`; Ctrl-C stops it all. `mise.toml` holds only the project's tasks, and the tools come
-      from the Pyahu Toolchain. Every service listens for a debugger on its own port on localhost. A project generated
+      from Pyahu Tools. Every service listens for a debugger on its own port on localhost. A project generated
       before keeps working as it is; the optional steps below add the tasks.
     actions:
       - id: mise-tasks
@@ -260,7 +262,7 @@ releases:
           - src/main/resources/logback-spring.xml
         detect: "test ! -f mise.toml"
         steps: |-
-          Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles (`node` too
+          Install mise 2026.11.12 or later and Pyahu Tools with the `java` and `cloud` profiles (`node` too
           with a frontend; `cloud` only with the Pyahu CLI). Generate the project again on start.pyahu.io with the same
           options and take from it:
 
@@ -282,7 +284,7 @@ releases:
           - verticals/<vertical>/service/src/main/resources/logback-spring.xml
         detect: "test ! -f mise.toml"
         steps: |-
-          Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles. Generate the
+          Install mise 2026.11.12 or later and Pyahu Tools with the `java` and `cloud` profiles. Generate the
           monorepo again on start.pyahu.io with the same name, group and verticals and take from it:
 
           - `mise.toml`, at the root. A vertical added since needs its own `run:` and `dev:` tasks, like the others.
@@ -797,14 +799,14 @@ releases:
         files:
           - README.md
           - AGENTS.md
-        detect: "! grep -q 'initializer.pyahu.io/releases/' AGENTS.md"
+        detect: "! grep -Eq '(initializer|guides)[.]pyahu[.]io/releases/' AGENTS.md"
         steps: |-
           New projects link to the release notes after their baseline. Add, after the Renovate sentence of
           `README.md`:
 
           ```md
           A new baseline also changes generated files: its
-          [release notes](https://initializer.pyahu.io/releases/#v0-1-b3) list, from this project's baseline on, each
+          [release notes](https://guides.pyahu.io/releases/#v0-1-b3) list, from this project's baseline on, each
           step to apply and how to tell whether the project still needs it.
           ```
 
@@ -813,11 +815,11 @@ releases:
           ```md
           ## Upgrading to a newer baseline
 
-          The [release notes](https://initializer.pyahu.io/releases/#v0-1-b3) list every step after baseline v0.1-b3,
+          The [release notes](https://guides.pyahu.io/releases/#v0-1-b3) list every step after baseline v0.1-b3,
           oldest first. Run a step's **Needed when** command from the repository root and apply the step only when it
           exits 0, then run its **Check**. A step that changes a file listed below goes in its own pull request.
           ```
-        verify: "grep -q 'initializer.pyahu.io/releases/#v0-1-b3' AGENTS.md README.md"
+        verify: "grep -Eq '(initializer|guides)[.]pyahu[.]io/releases/#v0-1-b3' AGENTS.md README.md"
       - id: record-baseline
         kind: required
         title: Record v0.1-b3 as the project's baseline, last
@@ -846,7 +848,7 @@ releases:
         text: The OpenTelemetry Logback appender 2.34.0-alpha for SDK 1.68.0.
     changes:
       - Release notes, on this page, in the Agent Skill and as GitHub releases; generated projects link to them.
-      - The Initializer itself runs on Spring Boot 4.2.0 and the same pins.
+      - Pyahu Start itself runs on Spring Boot 4.2.0 and the same pins.
       - The reference docs point at the Spring Boot 4.2, Spring Framework 7.1 and Spring Security 7.2 documentation.
   - id: v0.1-b2
     status: initial

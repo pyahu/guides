@@ -436,7 +436,7 @@ and the wiki page drifts. A task runner writes the order down once, in the repos
 
 mise runs the tasks of `mise.toml`. A task waits for the tasks it `depends` on, tasks with no dependency between them
 run in parallel, and each output line carries the name of its task. When a task fails or you press Ctrl-C, mise stops
-the others. The file holds only the project's tasks: the tools come from the Pyahu Toolchain, a mise setup with
+the others. The file holds only the project's tasks: the tools come from Pyahu Tools, a mise setup with
 profiles such as `java`, `node` and `cloud`, so a project never pins its own copy of Java or the Pyahu CLI.
 
 The compiler is half the loop. Devtools restarts the service when a compiled class changes (step 8), and outside the
@@ -451,12 +451,12 @@ The logs need a person to read them. In every environment the console writes JSO
 hard to read in a terminal. `bootRun` sets `app.logs.console` to `text`, so `logback-spring.xml` picks Spring Boot's
 text pattern on the laptop only; Grafana LGTM still gets every line, structured, over OTLP.
 
-mise is our choice because it also installs the tools, which is what the Pyahu Toolchain uses it for. Make, just or
+We use mise because it also installs the versions pinned by Pyahu Tools. Make, just or
 Task can hold the same tasks.
 
 ### Do this
 
-1. Install the Pyahu Toolchain with the `java` and `cloud` profiles, and `node` for a frontend. Run `mise trust`
+1. Install Pyahu Tools with the `java` and `cloud` profiles, and `node` for a frontend. Run `mise trust`
    once in the repository, so mise reads its `mise.toml`.
 2. Run `mise run dev`. In a monorepo, `mise run dev:<vertical>` starts the stack and one vertical.
 3. Attach the IDE's remote JVM debugger to `localhost:5005`, or to the port of the vertical in the README.
@@ -694,7 +694,7 @@ restarts the vertical a few seconds after the save.
 - [k3d](https://k3d.io/stable/) (n/a, not version-pinned): k3s in Docker: the local cluster the Pyahu CLI creates.
 - [mise: tasks](https://mise.jdx.dev/tasks/) (2026.11.12 (docs 2026.11); docs 2026.11, not version-pinned): Tasks in mise.toml: depends, tasks that run in parallel with their names on each line, and how a run stops.
 - [mise: running tasks](https://mise.jdx.dev/tasks/running-tasks.html) (2026.11.12 (docs 2026.11); docs 2026.11, not version-pinned): Parallel tasks, the prefix output, and that a failing task stops the ones still running.
-- [Pyahu Toolchain](https://toolchain.pyahu.io/docs/) (n/a, not version-pinned): The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks.
+- [Pyahu Tools](https://tools.pyahu.io/docs/) (n/a, not version-pinned): The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks.
 - [Gradle: continuous build](https://docs.gradle.org/9.9.2/userguide/continuous_builds.html) (9.9.2): --continuous runs the build again when an input file changes, so classes stay compiled outside the IDE.
 - [Gradle: JavaExec debugOptions](https://docs.gradle.org/9.9.2/dsl/org.gradle.api.tasks.JavaExec.html#org.gradle.api.tasks.JavaExec:debugOptions) (9.9.2): The JDWP agent of a JavaExec task such as bootRun: host, port, server and suspend.
 - [k3d: using image registries](https://k3d.io/stable/usage/registries/) (n/a, not version-pinned): A registry created with the cluster, and the mirrors in registries.yaml that let nodes pull a local image name.

@@ -1,0 +1,99 @@
+---
+title: OpenTelemetry and Grafana on Kubernetes
+description: Diagnose missing traces, logs and metrics across Tempo, Loki, Prometheus and Grafana using one request.
+tableOfContents: { maxHeadingLevel: 2 }
+guide:
+  id: cluster-observability
+  prefix: SIG
+  state: draft
+  questions:
+    - id: SIG-Q1
+      text: "Where does each signal go?"
+      answeredIn: sig-paths
+    - id: SIG-Q2
+      text: "Why does a trace have no matching logs?"
+      answeredIn: sig-join
+---
+import GuideStatus from '../../../components/GuideStatus.astro';
+import Checklist from '../../../components/Checklist.astro';
+import GuideReferences from '../../../components/GuideReferences.astro';
+
+A slow request appears in the latency chart. You open the trace, click through to the logs and get an empty result. Which system lost the connection?
+
+Use one request to check collection, storage and correlation separately. For Spring configuration, start with [application observability](/guides/observability/#obs-otlp-config).
+
+<GuideStatus guide="cluster-observability" />
+
+<a id="sig-paths"></a>
+
+## 1. Where does each signal go?
+
+**In short:** Identify the receiver and storage backend for each signal before debugging Grafana.
+
+### What's going on
+
+OpenTelemetry defines how applications produce and export telemetry. OTLP is a protocol for carrying it.
+A receiver that accepts traces might not accept metrics or logs. Grafana queries the configured data sources.
+
+### Do this
+
+1. In the [Pyahu K8s profile](https://k8s.pyahu.io/docs/architecture/#observability), Prometheus scrapes metrics,
+   Alloy collects selected pod logs for Loki and Tempo accepts OTLP traces. The profile uses Prometheus for metrics.
+2. Check the trace exporter's endpoint, transport and TLS settings against the receiving Service. For OTLP over HTTP,
+   a signal-specific endpoint must include the trace path. A generic endpoint has the signal path appended.
+3. Inspect the network policy and collection scope. In the trusted profile, the application namespace must match the
+   configured namespace expression and the pod must meet the telemetry label selector. Request access through the
+   platform owner. Keep unrelated namespaces outside the collection boundary.
+
+### When this is not for you
+
+- If a collector sits between application and Tempo, check its receiver and exporter independently.
+- If the application also exports logs over OTLP, check for duplicates before collecting the same logs from stdout.
+
+<a id="sig-join"></a>
+
+## 2. Why does a trace have no matching logs?
+
+**In short:** Look up the trace and the log independently, then compare the fields that connect them.
+
+### What's going on
+
+The Pyahu Grafana data source uses the span's `service.name` to select a Loki stream by `app`. Alloy derives
+`app` from the pod label `app.kubernetes.io/name`. A mismatch can hide a stored log from the trace link.
+
+### Do this
+
+1. Send one test request that emits a structured log inside a sampled span. Note its time and trace ID.
+2. Find the trace by ID in Tempo. In Loki, search a narrow time range for the application and inspect the raw
+   event. For Orders, start with the stream selector below and substitute the actual trace ID.
+
+   ```logql
+   {app="orders"} |= "TRACE_ID_HERE"
+   ```
+
+3. Compare `service.name`, the pod label, the stream label and the parsed `trace_id`. Check clock skew and retention.
+   Keep the trace ID as a field or structured metadata. A separate stream per request would create excessive cardinality.
+
+### When this is not for you
+
+- A missing trace can be a sampling decision. Use a known sampled request for this check.
+- Other Grafana configurations can map different fields. Inspect the data source before renaming a service.
+
+## Put it all together
+
+Use Grafana Explore to identify the first broken link.
+
+### Check the three data sources
+
+Find the request interval on the Prometheus chart. If it has an exemplar, follow it to Tempo. Otherwise
+open the sampled trace by ID. Compare a manual Loki search with the trace-to-logs link for the same span.
+
+**Check it:** Both searches return the expected log for the same trace. A log from another request is not enough.
+
+## Checklist
+
+<Checklist guide="cluster-observability" />
+
+## References
+
+<GuideReferences guide="cluster-observability" />

@@ -1,5 +1,5 @@
 ---
-title: Spring Boot, frontend and security guides
+title: Engineering guides for applications and Kubernetes
 description: Pyahu's production practices for Spring Boot, Next.js and security, from the first build to operating a portal.
 tableOfContents: { maxHeadingLevel: 2 }
 ---
@@ -7,7 +7,7 @@ tableOfContents: { maxHeadingLevel: 2 }
 Build and operate Spring Boot services and Next.js applications. Start with one question, follow the
 steps and use each guide's checklist to review your project.
 
-For web applications, jump to [Frontend](#part-7-frontend) or [Security](#part-8-security).
+For cluster services, see [Kubernetes](#part-9-kubernetes). For web applications, jump to [Frontend](#part-7-frontend) or [Security](#part-8-security).
 
 **Public preview.** Steps without a tested claim rest on the official documentation the guide lists and on our
 practice; the tested claims are in [`data/evidence`](https://github.com/pyahu/initializer/tree/main/data/evidence).
@@ -106,3 +106,12 @@ Follow a request from sign-in to the service that enforces access.
 - [Sign in once with OIDC](/guides/portal-authentication/) covers login, shared sessions and logout.
 - [Manage application access in ZITADEL](/guides/application-authorization/) covers project roles and revocation tests.
 - [Security hardening](/guides/security/): tokens, permissions, headers, errors and a locked pod.
+
+## Part 9: Kubernetes
+
+Choose shared services for an existing cluster. For commands and installation profiles, go to [Pyahu K8s](https://k8s.pyahu.io/docs/).
+
+- [Shared services on an existing Kubernetes cluster](/guides/cluster-services/) helps you identify overlapping controllers.
+- [Gateway API with Envoy Gateway](/guides/gateway-api/) follows a request from a listener to a Service.
+- [GitOps delivery with Argo CD](/guides/gitops-argocd/) explains sync, drift and pruning.
+- [OpenTelemetry and Grafana on Kubernetes](/guides/cluster-observability/) connects traces, logs and metrics.

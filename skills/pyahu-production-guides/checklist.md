@@ -439,3 +439,21 @@ explains why it matters. Items with a "when" apply only to services that use tha
 - [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. (step 9)
 - [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. (step 9)
 - [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. (step 9)
+
+## Part 9: Kubernetes
+
+### [Shared services on an existing Kubernetes cluster](guides/cluster-services.md)
+
+- [ ] **PLAT-01** Before installing shared cluster services, compare the profile with the current controllers and check ownership, storage and network policy enforcement. (step 2)
+
+### [Gateway API with Envoy Gateway](guides/gateway-api.md)
+
+- [ ] **EDGE-01** For a shared Gateway, verify route attachment, resolved references and ready Service endpoints for the intended host. (step 2)
+
+### [GitOps delivery with Argo CD](guides/gitops-argocd.md)
+
+- [ ] **SYNC-01** For GitOps deployments, verify the synced revision and image digest and review self-heal and prune policies separately. (step 2)
+
+### [OpenTelemetry and Grafana on Kubernetes](guides/cluster-observability.md)
+
+- [ ] **SIG-01** For correlated telemetry, verify that a sampled test request links to its own logs using the configured service and trace fields. (step 2)

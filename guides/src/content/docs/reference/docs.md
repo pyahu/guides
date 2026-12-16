@@ -225,7 +225,7 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 | -------- | ---------------- | ----------------- | ----------- |
 | [mise: tasks](https://mise.jdx.dev/tasks/) | 2026.11.12 (docs 2026.11) | not version-pinned | Tasks in mise.toml: depends, tasks that run in parallel with their names on each line, and how a run stops. |
 | [mise: running tasks](https://mise.jdx.dev/tasks/running-tasks.html) | 2026.11.12 (docs 2026.11) | not version-pinned | Parallel tasks, the prefix output, and that a failing task stops the ones still running. |
-| [Pyahu Toolchain](https://toolchain.pyahu.io/docs/) | n/a | not version-pinned | The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks. |
+| [Pyahu Tools](https://tools.pyahu.io/docs/) | n/a | not version-pinned | The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks. |
 | [Gradle: continuous build](https://docs.gradle.org/9.9.2/userguide/continuous_builds.html) | 9.9.2 | pinned to 9.9.2 | --continuous runs the build again when an input file changes, so classes stay compiled outside the IDE. |
 | [Gradle: JavaExec debugOptions](https://docs.gradle.org/9.9.2/dsl/org.gradle.api.tasks.JavaExec.html#org.gradle.api.tasks.JavaExec:debugOptions) | 9.9.2 | pinned to 9.9.2 | The JDWP agent of a JavaExec task such as bootRun: host, port, server and suspend. |
 | [User manual](https://docs.gradle.org/9.9.2/userguide/userguide.html) | 9.9.2 | pinned to 9.9.2 | User manual. |
@@ -491,6 +491,14 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Azure Pipelines: service connections](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/service-endpoints)
 - [Renovate: Azure Pipelines manager](https://docs.renovatebot.com/modules/manager/azure-pipelines/)
 
+### [OpenTelemetry and Grafana on Kubernetes](/guides/cluster-observability/)
+
+- None yet.
+
+### [Shared services on an existing Kubernetes cluster](/guides/cluster-services/)
+
+- None yet.
+
 ### [Configuration and secrets](/guides/configuration/)
 
 - [Application properties appendix](https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html)
@@ -546,6 +554,14 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - None yet.
 
 ### [One portal with Next.js applications](/guides/frontend-portal/)
+
+- None yet.
+
+### [Gateway API with Envoy Gateway](/guides/gateway-api/)
+
+- None yet.
+
+### [GitOps delivery with Argo CD](/guides/gitops-argocd/)
 
 - None yet.
 
@@ -647,7 +663,7 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [k3d](https://k3d.io/stable/)
 - [mise: tasks](https://mise.jdx.dev/tasks/)
 - [mise: running tasks](https://mise.jdx.dev/tasks/running-tasks.html)
-- [Pyahu Toolchain](https://toolchain.pyahu.io/docs/)
+- [Pyahu Tools](https://tools.pyahu.io/docs/)
 - [Gradle: continuous build](https://docs.gradle.org/9.9.2/userguide/continuous_builds.html)
 - [Gradle: JavaExec debugOptions](https://docs.gradle.org/9.9.2/dsl/org.gradle.api.tasks.JavaExec.html#org.gradle.api.tasks.JavaExec:debugOptions)
 - [k3d: using image registries](https://k3d.io/stable/usage/registries/)
@@ -672,7 +688,7 @@ Baseline **v0.1-b10**. The baseline version is what the examples use. The docume
 - [Pyahu CLI: the stack file](https://cli.pyahu.io/docs/configuration/)
 - [Pyahu CLI: commands](https://cli.pyahu.io/docs/commands/)
 - [mise: tasks](https://mise.jdx.dev/tasks/)
-- [Pyahu Toolchain](https://toolchain.pyahu.io/docs/)
+- [Pyahu Tools](https://tools.pyahu.io/docs/)
 - [Docker Compose support (dev services)](https://docs.spring.io/spring-boot/4.2/reference/features/dev-services.html)
 - [Creating your own auto-configuration](https://docs.spring.io/spring-boot/4.2/reference/features/developing-auto-configuration.html)
 - [Best practices](https://docs.gradle.org/9.9.2/userguide/best_practices.html)

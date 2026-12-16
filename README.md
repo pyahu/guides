@@ -2,14 +2,17 @@
 
 <img src="guides/public/assets/mark.svg" alt="Pyahu" width="48" height="48" />
 
-Guides with the production practices Pyahu follows for Java services with Spring Boot, shared with the community.
-[Pyahu Start](https://start.pyahu.io) generates the supported starting projects. Each guide step answers one question with the failure it prevents.
+[Pyahu Guides](https://guides.pyahu.io) explains engineering decisions for Spring Boot, Next.js,
+security and Kubernetes. Start with one question and see what can go wrong.
+[Pyahu Start](https://start.pyahu.io) generates a service or a monorepo with tests, deployment files
+and the guides that match its baseline. You can also follow the guides in an existing codebase.
+
 The guides are a public preview: each guide shows which steps are tested here and names the test of each tested
 claim. The other steps rest on the official documentation the guide lists.
 
 - Site: https://guides.pyahu.io
 - Generator: https://start.pyahu.io (public preview)
-- [The guides](https://guides.pyahu.io/guides/): 30 guides in eight parts, including
+- [The guides](https://guides.pyahu.io/guides/): 34 guides in nine parts, including
   [Frontend](https://guides.pyahu.io/guides/#part-7-frontend) and [Security](https://guides.pyahu.io/guides/#part-8-security)
 - [Generate a Next.js portal](https://start.pyahu.io/?layout=monorepo&verticals=orders,billing,inventory&auth=oidc&webVerticals=orders,billing) with one ZITADEL login and the Pyahu Design System, or try the [local example](examples/portal/)
 - [Agent Skill](skills/): the same guides as plain Markdown for AI coding tools and team reviews
@@ -17,9 +20,9 @@ claim. The other steps rest on the official documentation the guide lists.
   agents, and what the guides changed in a first evaluation ([evals/agents](evals/agents/))
 - How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md), or [AGENTS.md](AGENTS.md) for the short version
 - Why the scope is what it is: [ADR 0002](docs/adr/0002-a-smaller-scope.md)
-- Part of the Pyahu Community, with [Pyahu Toolchain](https://toolchain.pyahu.io) for your machine, the
+- Part of the Pyahu Community, with [Pyahu Tools](https://tools.pyahu.io) for your machine, the
   [Pyahu CLI](https://cli.pyahu.io) for local services and the
-  [Open Cluster Foundation](https://ocf.pyahu.io) for the cluster; the
+  [Pyahu K8s](https://k8s.pyahu.io) for the cluster; the
   [Pyahu Community docs](https://pyahu.io/docs) link the documentation of each one and the problems it solves
 
 ## How a claim is proven

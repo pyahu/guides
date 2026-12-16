@@ -87,11 +87,21 @@ const modules = [
       { href: "/guides/security/", title: "Security hardening" },
     ],
   },
+  {
+    title: "9. Kubernetes",
+    text: "Choose shared services and follow one request from gateway to logs.",
+    guides: [
+      { href: "/guides/cluster-services/", title: "Shared services on an existing Kubernetes cluster" },
+      { href: "/guides/gateway-api/", title: "Gateway API with Envoy Gateway" },
+      { href: "/guides/gitops-argocd/", title: "GitOps delivery with Argo CD" },
+      { href: "/guides/cluster-observability/", title: "OpenTelemetry and Grafana on Kubernetes" },
+    ],
+  },
 ];
 ---
 
 <LandingLayout
-  title="Pyahu Guides | Spring Boot, Next.js and security guides"
+  title="Pyahu Guides | Spring Boot, Next.js, security and Kubernetes"
   description="Generate a Spring Boot service or a Next.js portal. Browse guides on frontend development, authentication, authorization and deployment."
 >
   <section class="hero" id="what">

@@ -1,5 +1,5 @@
 # The inner loop (local development guide, step 9): `mise run dev`, and `mise tasks` lists the rest. Only this
-# project's tasks live here. The tools come from the Pyahu Toolchain (https://toolchain.pyahu.io/), with the profiles
+# project's tasks live here. The tools come from Pyahu Tools (https://tools.pyahu.io/), with the profiles
 # java[[#nextjs]][[#pyahu]],[[/pyahu]][[^pyahu]] and[[/pyahu]] node[[/nextjs]][[#pyahu]] and cloud[[/pyahu]].
 # Run `mise trust` once in this directory, so mise reads this file.
 min_version = "[[miseVersion]]"

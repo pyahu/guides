@@ -14,7 +14,7 @@ projects get.
 
 ## Unreleased, on start.pyahu.io now
 
-Pyahu Start now links generated projects to guides.pyahu.io. Existing guide URLs remain valid. A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System and follows the system theme. The styles and fonts ship with the project and need no private registry. The exported stylesheet carries its SHA-256. Invalid REST responses log only the failed check. The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load. In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal, sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo. Use Pyahu CLI 0.21.0 or later for the portal. Users and access now writes directly to ZITADEL. Grant portal.manage only to designated project owners. The local CLI seeds the developer once. Apply the session migration, regenerate session types and update clients to use the provider subject as userId. Before upgrading an existing portal, recreate its grants in ZITADEL, set OIDC_ORGANIZATION_ID on the portal and web services, and remove PORTAL_BOOTSTRAP_ISSUER and PORTAL_BOOTSTRAP_SUBJECT. Local permission rows no longer grant access. See the Frontend and Security guides. The service now waits up to 2 seconds for ZITADEL UserInfo within the portal's 2.5 second deadline. The checklist distinguishes issuer-specific permissions and the rules for each architecture.
+The skill adds Kubernetes guides on shared services, Gateway API, GitOps and telemetry. The production checklist includes conditional operator checks for these integrations. Pyahu Start now links generated projects to guides.pyahu.io. Existing guide URLs remain valid. A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System and follows the system theme. The styles and fonts ship with the project and need no private registry. The exported stylesheet carries its SHA-256. Invalid REST responses log only the failed check. The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load. In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal, sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo. Use Pyahu CLI 0.21.0 or later for the portal. Users and access now writes directly to ZITADEL. Grant portal.manage only to designated project owners. The local CLI seeds the developer once. Apply the session migration, regenerate session types and update clients to use the provider subject as userId. Before upgrading an existing portal, recreate its grants in ZITADEL, set OIDC_ORGANIZATION_ID on the portal and web services, and remove PORTAL_BOOTSTRAP_ISSUER and PORTAL_BOOTSTRAP_SUBJECT. Local permission rows no longer grant access. See the Frontend and Security guides. The service now waits up to 2 seconds for ZITADEL UserInfo within the portal's 2.5 second deadline. The checklist distinguishes issuer-specific permissions and the rules for each architecture.
 
 ### Upgrade a project generated on v0.1-b10
 
@@ -117,7 +117,7 @@ Generate the project again on start.pyahu.io with the same options and take from
 - Check: `grep -q 'pyahu validate' AGENTS.md && pyahu validate`
 - Why: [Local development, step 2](https://guides.pyahu.io/guides/local-development/#local-stack)
 
-Install the Pyahu CLI 0.19.0 or later: the Pyahu Toolchain's `cloud` profile from release 1.1.2 has it, or
+Install the Pyahu CLI 0.19.0 or later: the Pyahu Tools `cloud` profile from release 1.1.2 has it, or
 `mise use -g github:pyahu/cli@0.19.0`. In `README.md` and `AGENTS.md`, replace `0.18.0 or later` with
 `0.19.0 or later`, then take from a project generated again on start.pyahu.io the sentence of `AGENTS.md`
 that ends "run `pyahu validate` after each change to the file". Run `pyahu validate` once: it exits 0 on a
@@ -133,7 +133,7 @@ valid stack file and names the field otherwise.
 
 ### Other changes
 
-- Every project and every monorepo gets `.agents/skills/pyahu-production-guides/`, the Agent Skill of `skills/` as it is, and its `AGENTS.md` a section "Pyahu in this project": where the guides of the baseline are, that tools come from the Pyahu Toolchain, local dependencies from `pyahu.yaml` under the CLI's service keys (or `compose.yml`) and routine commands from `mise.toml`, and that decisions against a checklist item are written in `CHECKLIST.md`. Upgrading a project replaces the skill's folder with the new baseline's.
+- Every project and every monorepo gets `.agents/skills/pyahu-production-guides/`, the Agent Skill of `skills/` as it is, and its `AGENTS.md` a section "Pyahu in this project": where the guides of the baseline are, that tools come from Pyahu Tools, local dependencies from `pyahu.yaml` under the CLI's service keys (or `compose.yml`) and routine commands from `mise.toml`, and that decisions against a checklist item are written in `CHECKLIST.md`. Upgrading a project replaces the skill's folder with the new baseline's.
 - The baseline moves the Pyahu CLI to 0.19.0. `README.md` and `AGENTS.md` ask for it, and `AGENTS.md` names the stack file's service keys (`redis` is Valkey) and tells a coding tool to run `pyahu validate` after each change to `pyahu.yaml`.
 
 <a id="v0-1-b9"></a>
@@ -208,7 +208,7 @@ The registry belongs to the cluster, so recreate it once: `pyahu down`, then
 
 ## v0.1-b8, 2026-11-29
 
-A generated project runs its inner loop with one command (ADR 0008): `mise run dev` starts the stack of `pyahu.yaml`, the service or every vertical, a compiler that makes devtools restart it on each saved change and, with a frontend, `next dev`; Ctrl-C stops it all. `mise.toml` holds only the project's tasks, and the tools come from the Pyahu Toolchain. Every service listens for a debugger on its own port on localhost. A project generated before keeps working as it is; the optional steps below add the tasks.
+A generated project runs its inner loop with one command (ADR 0008): `mise run dev` starts the stack of `pyahu.yaml`, the service or every vertical, a compiler that makes devtools restart it on each saved change and, with a frontend, `next dev`; Ctrl-C stops it all. `mise.toml` holds only the project's tasks, and the tools come from Pyahu Tools. Every service listens for a debugger on its own port on localhost. A project generated before keeps working as it is; the optional steps below add the tasks.
 
 ### Upgrade a project generated on v0.1-b7
 
@@ -222,7 +222,7 @@ A generated project runs its inner loop with one command (ADR 0008): `mise run d
 - Check: `test -f mise.toml && grep -q 'port = 5005' build.gradle.kts`
 - Why: [Local development, step 9](https://guides.pyahu.io/guides/local-development/#local-tasks)
 
-Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles (`node` too
+Install mise 2026.11.12 or later and Pyahu Tools with the `java` and `cloud` profiles (`node` too
 with a frontend; `cloud` only with the Pyahu CLI). Generate the project again on start.pyahu.io with the same
 options and take from it:
 
@@ -242,7 +242,7 @@ Run `mise trust` once, then `mise run dev`.
 - Check: `test -f mise.toml && grep -q 'debugOptions' build-logic/src/main/kotlin/platform.service.gradle.kts`
 - Why: [Local development, step 9](https://guides.pyahu.io/guides/local-development/#local-tasks)
 
-Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles. Generate the
+Install mise 2026.11.12 or later and Pyahu Tools with the `java` and `cloud` profiles. Generate the
 monorepo again on start.pyahu.io with the same name, group and verticals and take from it:
 
 - `mise.toml`, at the root. A vertical added since needs its own `run:` and `dev:` tasks, like the others.
@@ -731,15 +731,15 @@ options and adjust the layout table if you moved packages.
 **11. Link these notes from README.md and AGENTS.md** (optional)
 
 - Files: `README.md`, `AGENTS.md`
-- Needed when: `! grep -q 'initializer.pyahu.io/releases/' AGENTS.md`
-- Check: `grep -q 'initializer.pyahu.io/releases/#v0-1-b3' AGENTS.md README.md`
+- Needed when: `! grep -Eq '(initializer|guides)[.]pyahu[.]io/releases/' AGENTS.md`
+- Check: `grep -Eq '(initializer|guides)[.]pyahu[.]io/releases/#v0-1-b3' AGENTS.md README.md`
 
 New projects link to the release notes after their baseline. Add, after the Renovate sentence of
 `README.md`:
 
 ```md
 A new baseline also changes generated files: its
-[release notes](https://initializer.pyahu.io/releases/#v0-1-b3) list, from this project's baseline on, each
+[release notes](https://guides.pyahu.io/releases/#v0-1-b3) list, from this project's baseline on, each
 step to apply and how to tell whether the project still needs it.
 ```
 
@@ -748,7 +748,7 @@ and, before "Leave these to a person" in `AGENTS.md`:
 ```md
 ## Upgrading to a newer baseline
 
-The [release notes](https://initializer.pyahu.io/releases/#v0-1-b3) list every step after baseline v0.1-b3,
+The [release notes](https://guides.pyahu.io/releases/#v0-1-b3) list every step after baseline v0.1-b3,
 oldest first. Run a step's **Needed when** command from the repository root and apply the step only when it
 exits 0, then run its **Check**. A step that changes a file listed below goes in its own pull request.
 ```
@@ -812,7 +812,7 @@ whoever picks the upgrade up starts from these notes again.
 ### Other changes
 
 - Release notes, on this page, in the Agent Skill and as GitHub releases; generated projects link to them.
-- The Initializer itself runs on Spring Boot 4.2.0 and the same pins.
+- Pyahu Start itself runs on Spring Boot 4.2.0 and the same pins.
 - The reference docs point at the Spring Boot 4.2, Spring Framework 7.1 and Spring Security 7.2 documentation.
 
 <a id="v0-1-b2"></a>

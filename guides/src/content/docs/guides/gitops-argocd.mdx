@@ -1,0 +1,91 @@
+---
+title: GitOps delivery with Argo CD
+description: Separate deployment ownership from application builds. Decide when to synchronize, repair drift and remove resources.
+tableOfContents: { maxHeadingLevel: 2 }
+guide:
+  id: gitops-argocd
+  prefix: SYNC
+  state: draft
+  questions:
+    - id: SYNC-Q1
+      text: "Who should update a Deployment?"
+      answeredIn: sync-owner
+    - id: SYNC-Q2
+      text: "Should Argo CD fix every difference automatically?"
+      answeredIn: sync-drift
+---
+import GuideStatus from '../../../components/GuideStatus.astro';
+import Checklist from '../../../components/Checklist.astro';
+import GuideReferences from '../../../components/GuideReferences.astro';
+
+A hotfix worked for two minutes. Then an older image came back. A pipeline and a GitOps controller both thought they owned the Deployment.
+
+Trace a release from image digest to running workload. This guide applies when a team has chosen Argo CD.
+
+<GuideStatus guide="gitops-argocd" />
+
+<a id="sync-owner"></a>
+
+## 1. Who should update a Deployment?
+
+**In short:** Choose one deployment owner and have CI publish a tested image digest.
+
+### What's going on
+
+Argo CD compares the live resources with the desired state rendered from a repository. If a separate pipeline
+also applies those resources, the live state can alternate between two versions.
+
+### Do this
+
+1. Find the repository, revision, path and destination on the Argo CD Application.
+2. Have CI build and test the image. Send the immutable digest to the deployment repository for review.
+3. Limit the AppProject to approved sources, destinations and resource kinds. Keep platform-wide resources
+   under a separate owner. Review access before allowing deployments to the Argo CD namespace.
+
+### When this is not for you
+
+- If your deployment pipeline already owns the workload, keep that owner until you deliberately transfer control.
+- Installing Argo CD does not enrol a workload. Verify the Application exists.
+
+<a id="sync-drift"></a>
+
+## 2. Should Argo CD fix every difference automatically?
+
+**In short:** Decide separately how to sync a new revision, repair drift and remove resources.
+
+### What's going on
+
+Automated sync can deploy a Git change. Self-healing can also reconcile live edits. Pruning allows the
+controller to delete resources removed from the desired state. These choices have different failure modes.
+
+### Do this
+
+1. Review the diff and the affected resources in a disposable environment. Start with manual sync.
+2. Check whether another controller owns a field, such as a replica count managed by an autoscaler.
+   Resolve field ownership before enabling self-healing.
+3. Review deletions separately. Test a recovery from a known good revision and check data compatibility.
+   Reverting a manifest cannot restore deleted data.
+
+### When this is not for you
+
+- Shared or stateful resources need a separate retention and recovery plan.
+- For an ApplicationSet, review the generating template before editing a generated Application.
+
+## Put it all together
+
+Follow one image change through the release process.
+
+### Verify the deployed version
+
+Compare the approved Git revision with the synced revision. Check the Deployment's image digest and the rollout
+status. Verify the expected user-visible behavior through a test request.
+
+**Check it:** The running workload uses the reviewed digest and no second pipeline applies the same Deployment.
+
+## Checklist
+
+<Checklist guide="gitops-argocd" />
+
+## References
+
+<GuideReferences guide="gitops-argocd" />

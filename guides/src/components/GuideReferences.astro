@@ -9,9 +9,13 @@ const g = (data.guides as any)[guide];
 if (!g) throw new Error(`GuideReferences: unknown guide ${guide}`);
 const next = {
   "local-development": ["Set up local services with Pyahu CLI", "https://cli.pyahu.io/docs/"],
-  "build-quality": ["Choose a Java toolchain with mise", "https://toolchain.pyahu.io/docs/profiles/"],
-  "kubernetes-deployment": ["Plan an OCI cluster with Open Cluster Foundation", "https://ocf.pyahu.io/docs/"],
-  "kubernetes-manifests": ["Review the cluster architecture", "https://ocf.pyahu.io/docs/architecture/"],
+  "build-quality": ["Choose a Java toolchain with mise", "https://tools.pyahu.io/docs/profiles/"],
+  "cluster-services": ["Inspect a cluster with Pyahu K8s", "https://k8s.pyahu.io/docs/#inspect-the-kubernetes-target"],
+  "gateway-api": ["Review gateway configuration", "https://k8s.pyahu.io/docs/architecture/#traffic-and-tls"],
+  "gitops-argocd": ["Check release ownership", "https://k8s.pyahu.io/docs/architecture/#delivery"],
+  "cluster-observability": ["Inspect the telemetry configuration", "https://k8s.pyahu.io/docs/architecture/#observability"],
+  "kubernetes-deployment": ["Inspect a cluster with Pyahu K8s", "https://k8s.pyahu.io/docs/"],
+  "kubernetes-manifests": ["Review the cluster architecture", "https://k8s.pyahu.io/docs/architecture/"],
 }[guide] ?? ["Generate a Spring Boot project", "https://start.pyahu.io/"];
 ---
 <details class="not-content guide-references">

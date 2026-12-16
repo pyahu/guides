@@ -124,7 +124,7 @@ a Next.js frontend guide).
 ## Work on it
 
 `mise.toml` holds the tasks of the inner loop (local development guide, step 9). The tools come from the
-[Pyahu Toolchain](https://toolchain.pyahu.io/) with the `java`[[#nextjs]][[#pyahu]],[[/pyahu]][[^pyahu]] and[[/pyahu]] `node`[[/nextjs]][[#pyahu]] and `cloud`[[/pyahu]] profiles; [mise](https://mise.jdx.dev/)
+[Pyahu Tools](https://tools.pyahu.io/) with the `java`[[#nextjs]][[#pyahu]],[[/pyahu]][[^pyahu]] and[[/pyahu]] `node`[[/nextjs]][[#pyahu]] and `cloud`[[/pyahu]] profiles; [mise](https://mise.jdx.dev/)
 [[miseVersion]] or later runs the tasks.
 
 ```sh

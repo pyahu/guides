@@ -124,6 +124,15 @@ export default defineConfig({
           ],
         },
         {
+          label: "9. Kubernetes",
+          items: [
+            { label: "Shared services on an existing Kubernetes cluster", slug: "guides/cluster-services" },
+            { label: "Gateway API with Envoy Gateway", slug: "guides/gateway-api" },
+            { label: "GitOps delivery with Argo CD", slug: "guides/gitops-argocd" },
+            { label: "OpenTelemetry and Grafana on Kubernetes", slug: "guides/cluster-observability" },
+          ],
+        },
+        {
           label: "About",
           items: [
             { label: "Why it exists", slug: "why" },
@@ -153,9 +162,9 @@ export default defineConfig({
             "The rest of Pyahu Community:",
             "",
             "- [Pyahu Community](https://pyahu.io/llms.txt): every project, which one fits which task and how they connect.",
-            "- [Pyahu Toolchain](https://toolchain.pyahu.io/llms.txt): the development tools, by profile, managed with mise.",
+            "- [Pyahu Tools](https://tools.pyahu.io/llms.txt): the development tools, by profile, managed with mise.",
             "- [Pyahu CLI](https://cli.pyahu.io/llms.txt): the local services a project declares in `pyahu.yaml`.",
-            "- [Open Cluster Foundation](https://ocf.pyahu.io/llms.txt): the Kubernetes foundation for production.",
+            "- [Pyahu K8s](https://k8s.pyahu.io/llms.txt): shared services for an existing or new cluster.",
           ].join("\n"),
           customSets: parts.map((p) => ({ label: p.label, paths: p.slugs })),
           // Coverage notes are part of the advice, including in the compact export.

@@ -2039,6 +2039,168 @@
         }
       ]
     },
+    "cluster-observability": {
+      "id": "cluster-observability",
+      "title": "OpenTelemetry and Grafana on Kubernetes",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 2 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "SIG-Q1",
+          "text": "Where does each signal go?",
+          "answeredIn": "sig-paths",
+          "cardTitle": "1. Where does each signal go?"
+        },
+        {
+          "id": "SIG-Q2",
+          "text": "Why does a trace have no matching logs?",
+          "answeredIn": "sig-join",
+          "cardTitle": "2. Why does a trace have no matching logs?"
+        }
+      ],
+      "cards": {
+        "sig-join": {
+          "title": "2. Why does a trace have no matching logs?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "sig-paths": {
+          "title": "1. Where does each signal go?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "sig-paths",
+          "title": "1. Where does each signal go?"
+        },
+        {
+          "id": "sig-join",
+          "title": "2. Why does a trace have no matching logs?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "SIG-01",
+          "type": "operator-task",
+          "card": "sig-join",
+          "text": "For correlated telemetry, verify that a sampled test request links to its own logs using the configured service and trace fields.",
+          "tags": []
+        }
+      ],
+      "references": [
+        {
+          "id": "k8s-otlp",
+          "title": "OpenTelemetry OTLP exporter",
+          "url": "https://opentelemetry.io/docs/specs/otel/protocol/exporter/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Endpoint construction for generic and per-signal settings.",
+          "later": true
+        },
+        {
+          "id": "k8s-tempo",
+          "title": "Configure the Grafana Tempo data source",
+          "url": "https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Configure links between spans, logs and metrics.",
+          "later": true
+        },
+        {
+          "id": "k8s-alloy",
+          "title": "Grafana Alloy Kubernetes log collection",
+          "url": "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.kubernetes/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How the log source discovers and tails selected pods.",
+          "later": true
+        }
+      ]
+    },
+    "cluster-services": {
+      "id": "cluster-services",
+      "title": "Shared services on an existing Kubernetes cluster",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 2 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "PLAT-Q1",
+          "text": "Who owns each shared service?",
+          "answeredIn": "plat-owners",
+          "cardTitle": "1. Who owns each shared service?"
+        },
+        {
+          "id": "PLAT-Q2",
+          "text": "What should block an installation?",
+          "answeredIn": "plat-review",
+          "cardTitle": "2. What should block an installation?"
+        }
+      ],
+      "cards": {
+        "plat-owners": {
+          "title": "1. Who owns each shared service?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "plat-review": {
+          "title": "2. What should block an installation?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "plat-owners",
+          "title": "1. Who owns each shared service?"
+        },
+        {
+          "id": "plat-review",
+          "title": "2. What should block an installation?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "PLAT-01",
+          "type": "operator-task",
+          "card": "plat-review",
+          "text": "Before installing shared cluster services, compare the profile with the current controllers and check ownership, storage and network policy enforcement.",
+          "tags": []
+        }
+      ],
+      "references": [
+        {
+          "id": "k8s-storage",
+          "title": "Kubernetes storage classes",
+          "url": "https://kubernetes.io/docs/concepts/storage/storage-classes/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How default storage classes and provisioners affect volume claims.",
+          "later": true
+        },
+        {
+          "id": "k8s-network",
+          "title": "Network policy enforcement",
+          "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "What the network plugin must enforce and how policies combine.",
+          "later": true
+        }
+      ]
+    },
     "configuration": {
       "id": "configuration",
       "title": "Configuration and secrets",
@@ -3507,6 +3669,158 @@
           "docVersion": "",
           "pinned": false,
           "purpose": "Route static assets and navigate between independent applications.",
+          "later": true
+        }
+      ]
+    },
+    "gateway-api": {
+      "id": "gateway-api",
+      "title": "Gateway API with Envoy Gateway",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 2 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "EDGE-Q1",
+          "text": "Who can attach a route to a shared gateway?",
+          "answeredIn": "edge-attach",
+          "cardTitle": "1. Who can attach a route to a shared gateway?"
+        },
+        {
+          "id": "EDGE-Q2",
+          "text": "Where did the request stop?",
+          "answeredIn": "edge-status",
+          "cardTitle": "2. Where did the request stop?"
+        }
+      ],
+      "cards": {
+        "edge-attach": {
+          "title": "1. Who can attach a route to a shared gateway?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "edge-status": {
+          "title": "2. Where did the request stop?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "edge-attach",
+          "title": "1. Who can attach a route to a shared gateway?"
+        },
+        {
+          "id": "edge-status",
+          "title": "2. Where did the request stop?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "EDGE-01",
+          "type": "operator-task",
+          "card": "edge-status",
+          "text": "For a shared Gateway, verify route attachment, resolved references and ready Service endpoints for the intended host.",
+          "tags": []
+        }
+      ],
+      "references": [
+        {
+          "id": "k8s-attachment",
+          "title": "Gateway API cross-namespace routing",
+          "url": "https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How a listener permits routes in other namespaces.",
+          "later": true
+        },
+        {
+          "id": "k8s-envoy",
+          "title": "HTTP routing with Envoy Gateway",
+          "url": "https://gateway.envoyproxy.io/docs/tasks/traffic/http-routing/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "How a Gateway, HTTPRoute and backend Service work together.",
+          "later": true
+        }
+      ]
+    },
+    "gitops-argocd": {
+      "id": "gitops-argocd",
+      "title": "GitOps delivery with Argo CD",
+      "state": "draft",
+      "baseline": "v0.1-b10",
+      "coverage": "None of its 2 steps is tested here yet",
+      "draft": true,
+      "sources": [],
+      "questions": [
+        {
+          "id": "SYNC-Q1",
+          "text": "Who should update a Deployment?",
+          "answeredIn": "sync-owner",
+          "cardTitle": "1. Who should update a Deployment?"
+        },
+        {
+          "id": "SYNC-Q2",
+          "text": "Should Argo CD fix every difference automatically?",
+          "answeredIn": "sync-drift",
+          "cardTitle": "2. Should Argo CD fix every difference automatically?"
+        }
+      ],
+      "cards": {
+        "sync-drift": {
+          "title": "2. Should Argo CD fix every difference automatically?",
+          "coverage": "not tested here",
+          "records": []
+        },
+        "sync-owner": {
+          "title": "1. Who should update a Deployment?",
+          "coverage": "not tested here",
+          "records": []
+        }
+      },
+      "contents": [
+        {
+          "id": "sync-owner",
+          "title": "1. Who should update a Deployment?"
+        },
+        {
+          "id": "sync-drift",
+          "title": "2. Should Argo CD fix every difference automatically?"
+        }
+      ],
+      "checklist": [
+        {
+          "id": "SYNC-01",
+          "type": "operator-task",
+          "card": "sync-drift",
+          "text": "For GitOps deployments, verify the synced revision and image digest and review self-heal and prune policies separately.",
+          "tags": []
+        }
+      ],
+      "references": [
+        {
+          "id": "k8s-argocd-projects",
+          "title": "Argo CD projects",
+          "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/projects/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Limit source repositories, destinations and permitted resource kinds.",
+          "later": true
+        },
+        {
+          "id": "k8s-argocd-auto",
+          "title": "Argo CD automated sync",
+          "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+          "version": "",
+          "docVersion": "",
+          "pinned": false,
+          "purpose": "Self-healing, pruning and automatic synchronization semantics.",
           "later": true
         }
       ]
@@ -7494,8 +7808,8 @@
         },
         {
           "id": "local-pyahu-toolchain",
-          "title": "Pyahu Toolchain",
-          "url": "https://toolchain.pyahu.io/docs/",
+          "title": "Pyahu Tools",
+          "url": "https://tools.pyahu.io/docs/",
           "version": "n/a",
           "docVersion": "n/a",
           "pinned": false,
@@ -8056,8 +8370,8 @@
         },
         {
           "id": "local-pyahu-toolchain",
-          "title": "Pyahu Toolchain",
-          "url": "https://toolchain.pyahu.io/docs/",
+          "title": "Pyahu Tools",
+          "url": "https://tools.pyahu.io/docs/",
           "version": "n/a",
           "docVersion": "n/a",
           "pinned": false,

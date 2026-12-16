@@ -24,7 +24,7 @@ fits the task better than its advice.
 - **The guides of baseline [[baseline]]** are in `.agents/skills/pyahu-production-guides/`: `SKILL.md` is the index,
   `guides/<guide>.md` one guide, `checklist.md` every item. They match this platform's versions, so prefer them to
   the website, which follows the newest baseline. Start with `guides/monorepo.md`.
-- **Tools** come from the [Pyahu Toolchain](https://toolchain.pyahu.io/) profiles `java` and `cloud`. Do not add
+- **Tools** come from the [Pyahu Tools](https://tools.pyahu.io/) profiles `java` and `cloud`. Do not add
   `[tools]` to `mise.toml` or install a tool another way.
 - **Local dependencies** of every vertical are declared in `pyahu.yaml` and started by the
   [Pyahu CLI](https://cli.pyahu.io/llms.txt) [[pyahuCliVersion]] or later. A new one the CLI offers goes there, not
@@ -49,7 +49,7 @@ fits the task better than its advice.
 | `build-logic/` | The convention plugins every project applies, and their tests. |
 | `gradle/libs.versions.toml` | Every version of the build, and the only place for one. |
 | `pyahu.yaml` | Every vertical's local dependencies, for `pyahu up`: [[#postgres]]PostgreSQL, [[/postgres]][[#oidc]]ZITADEL, [[/oidc]]Grafana LGTM. |
-| `mise.toml` | The tasks of the inner loop: `mise run dev`, or `dev:<vertical>` for one; the tools come from the Pyahu Toolchain. |
+| `mise.toml` | The tasks of the inner loop: `mise run dev`, or `dev:<vertical>` for one; the tools come from Pyahu Tools. |
 | `.github/workflows/` | `ci.yml` for the whole platform, `vertical.yml` for each vertical's image. |
 | `docs/adr/` | Decisions, starting with why the verticals share a repository. |
 

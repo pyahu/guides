@@ -389,3 +389,27 @@ Follow a request from sign-in to the service that enforces access.
 7. How do I stop a URL fetch from reaching inside the network?
 8. How locked down should the pod be?
 9. Where should TLS end and how do I add mTLS?
+
+### Part 9: Kubernetes
+
+Choose shared services for an existing cluster. For commands and installation profiles, go to [Pyahu K8s](https://k8s.pyahu.io/docs/).
+
+**[Shared services on an existing Kubernetes cluster](guides/cluster-services.md)** (Draft): Decide which controllers to keep, what to install and when to stop before two teams manage the same resources.
+
+1. Who owns each shared service?
+2. What should block an installation?
+
+**[Gateway API with Envoy Gateway](guides/gateway-api.md)** (Draft): Follow a request from a shared Gateway to an HTTPRoute and Service. Diagnose attachment and backend failures separately.
+
+1. Who can attach a route to a shared gateway?
+2. Where did the request stop?
+
+**[GitOps delivery with Argo CD](guides/gitops-argocd.md)** (Draft): Separate deployment ownership from application builds. Decide when to synchronize, repair drift and remove resources.
+
+1. Who should update a Deployment?
+2. Should Argo CD fix every difference automatically?
+
+**[OpenTelemetry and Grafana on Kubernetes](guides/cluster-observability.md)** (Draft): Diagnose missing traces, logs and metrics across Tempo, Loki, Prometheus and Grafana using one request.
+
+1. Where does each signal go?
+2. Why does a trace have no matching logs?

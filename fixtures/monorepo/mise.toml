@@ -1,6 +1,6 @@
 # The inner loop (local development guide, step 9; monorepo guide, step 8): `mise run dev` runs every vertical,
 # `mise run dev:<vertical>` one, and `mise tasks` lists the rest. Only this repository's tasks live here; the tools
-# come from the Pyahu Toolchain (https://toolchain.pyahu.io/), profiles java and cloud. Run `mise trust` once in this
+# come from Pyahu Tools (https://tools.pyahu.io/), profiles java and cloud. Run `mise trust` once in this
 # directory, so mise reads this file. Add the two tasks of a new vertical with it.
 min_version = "2026.11.12"
 

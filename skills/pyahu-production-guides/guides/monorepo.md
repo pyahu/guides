@@ -806,7 +806,7 @@ check fails and the gate reports the failure, so the pull request cannot merge.
 - [Pyahu CLI: the stack file](https://cli.pyahu.io/docs/configuration/) (0.19.0 (docs 0.19); docs 0.19, not version-pinned): pyahu.yaml: services, databases and seeds, ZITADEL projects, apps and users, Grafana LGTM.
 - [Pyahu CLI: commands](https://cli.pyahu.io/docs/commands/) (0.19.0 (docs 0.19); docs 0.19, not version-pinned): Every command, pyahu validate for the stack file, JSON output and exit codes.
 - [mise: tasks](https://mise.jdx.dev/tasks/) (2026.11.12 (docs 2026.11); docs 2026.11, not version-pinned): Tasks in mise.toml: depends, tasks that run in parallel with their names on each line, and how a run stops.
-- [Pyahu Toolchain](https://toolchain.pyahu.io/docs/) (n/a, not version-pinned): The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks.
+- [Pyahu Tools](https://tools.pyahu.io/docs/) (n/a, not version-pinned): The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks.
 - [Docker Compose support (dev services)](https://docs.spring.io/spring-boot/4.2/reference/features/dev-services.html) (4.2.0 (docs 4.2); docs 4.2)
 - [Creating your own auto-configuration](https://docs.spring.io/spring-boot/4.2/reference/features/developing-auto-configuration.html) (4.2.0 (docs 4.2); docs 4.2)
 - [Best practices](https://docs.gradle.org/9.9.2/userguide/best_practices.html) (9.9.2)

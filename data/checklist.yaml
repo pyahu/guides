@@ -1967,3 +1967,27 @@
   type: operator-task
   text: "Revoke the operator role and retry with the same token. Check both the app and the service."
   appliesWhen: {layout: [monorepo], frontend: [nextjs]}
+- id: PLAT-01
+  guide: cluster-services
+  card: plat-review
+  type: operator-task
+  text: "Before installing shared cluster services, compare the profile with the current controllers and check ownership, storage and network policy enforcement."
+  appliesWhen: {}
+- id: EDGE-01
+  guide: gateway-api
+  card: edge-status
+  type: operator-task
+  text: "For a shared Gateway, verify route attachment, resolved references and ready Service endpoints for the intended host."
+  appliesWhen: {}
+- id: SYNC-01
+  guide: gitops-argocd
+  card: sync-drift
+  type: operator-task
+  text: "For GitOps deployments, verify the synced revision and image digest and review self-heal and prune policies separately."
+  appliesWhen: {}
+- id: SIG-01
+  guide: cluster-observability
+  card: sig-join
+  type: operator-task
+  text: "For correlated telemetry, verify that a sampled test request links to its own logs using the configured service and trace fields."
+  appliesWhen: {}

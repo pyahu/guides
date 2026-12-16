@@ -33,7 +33,7 @@
       "fixture": "monorepo",
       "baseline": "v0.1-b10",
       "lang": "toml",
-      "sha256": "feff3c2d1145d04104154788cbd0c2301aae1ab43f1100de8f392e921cf101d1"
+      "sha256": "03c9607de5c04ebda8097569ebbd8a5a742bb7172b949499764169dacfb3410f"
     },
     {
       "path": "fixtures/monorepo/pyahu.yaml",

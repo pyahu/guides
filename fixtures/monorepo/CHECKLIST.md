@@ -330,3 +330,21 @@ explains why it matters. Much of the generated configuration already passes; the
 - [ ] **SEC-12** Where TLS ends is written down: at the ingress, in the pod or in a mesh. ([step](https://guides.pyahu.io/guides/security/#sec-tls))
 - [ ] **SEC-13** TLS in the pod or mTLS to a partner uses a named SSL bundle; server bundles set reload-on-update: true. ([step](https://guides.pyahu.io/guides/security/#sec-tls))
 - [ ] **SEC-14** Certificate Secrets mounted as directories, not with subPath; pods rolled when a client certificate is renewed. ([step](https://guides.pyahu.io/guides/security/#sec-tls))
+
+## Part 9: Kubernetes
+
+### [Shared services on an existing Kubernetes cluster](https://guides.pyahu.io/guides/cluster-services/)
+
+- [ ] **PLAT-01** Before installing shared cluster services, compare the profile with the current controllers and check ownership, storage and network policy enforcement. ([step](https://guides.pyahu.io/guides/cluster-services/#plat-review))
+
+### [Gateway API with Envoy Gateway](https://guides.pyahu.io/guides/gateway-api/)
+
+- [ ] **EDGE-01** For a shared Gateway, verify route attachment, resolved references and ready Service endpoints for the intended host. ([step](https://guides.pyahu.io/guides/gateway-api/#edge-status))
+
+### [GitOps delivery with Argo CD](https://guides.pyahu.io/guides/gitops-argocd/)
+
+- [ ] **SYNC-01** For GitOps deployments, verify the synced revision and image digest and review self-heal and prune policies separately. ([step](https://guides.pyahu.io/guides/gitops-argocd/#sync-drift))
+
+### [OpenTelemetry and Grafana on Kubernetes](https://guides.pyahu.io/guides/cluster-observability/)
+
+- [ ] **SIG-01** For correlated telemetry, verify that a sampled test request links to its own logs using the configured service and trace fields. ([step](https://guides.pyahu.io/guides/cluster-observability/#sig-join))

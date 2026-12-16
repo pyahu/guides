@@ -15,7 +15,7 @@ fits the task better than its advice.
 - **The guides of baseline [[baseline]]** are in `.agents/skills/pyahu-production-guides/`: `SKILL.md` is the index,
   `guides/<guide>.md` one guide, `checklist.md` every item. They match this project's versions, so prefer them to
   the website, which follows the newest baseline.
-- **Tools** come from the [Pyahu Toolchain](https://toolchain.pyahu.io/) profiles `java`[[#nextjs]][[#pyahu]],[[/pyahu]][[^pyahu]] and[[/pyahu]] `node`[[/nextjs]][[#pyahu]] and `cloud`[[/pyahu]]. Do not add
+- **Tools** come from the [Pyahu Tools](https://tools.pyahu.io/) profiles `java`[[#nextjs]][[#pyahu]],[[/pyahu]][[^pyahu]] and[[/pyahu]] `node`[[/nextjs]][[#pyahu]] and `cloud`[[/pyahu]]. Do not add
   `[tools]` to `mise.toml` or install a tool another way.
 [[#pyahu]]
 - **Local dependencies** are declared in `pyahu.yaml` and started by the [Pyahu CLI](https://cli.pyahu.io/llms.txt)
@@ -59,7 +59,7 @@ fits the task better than its advice.
 [[#helm]]
 | `deploy/` | A Helm chart in `chart/` with a values file per environment, `render.sh` and `apply.sh`. |
 [[/helm]]
-| `mise.toml` | The tasks of the inner loop, such as `mise run dev`; the tools come from the Pyahu Toolchain. |
+| `mise.toml` | The tasks of the inner loop, such as `mise run dev`; the tools come from Pyahu Tools. |
 | `config/pmd/ruleset.xml` | The complexity rules. |
 
 `ping` is the sample capability. It shows the shape of one: add yours as a package beside it, then remove it.

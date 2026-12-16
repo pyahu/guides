@@ -97,7 +97,7 @@ stop the web dev server, leave the stack and services running, install Chromium 
 ## Work on it
 
 `mise.toml` holds the tasks of the inner loop (local development guide, step 9). The tools come from the
-[Pyahu Toolchain](https://toolchain.pyahu.io/) with the `java` and `cloud` profiles; [mise](https://mise.jdx.dev/)
+[Pyahu Tools](https://tools.pyahu.io/) with the `java` and `cloud` profiles; [mise](https://mise.jdx.dev/)
 [[miseVersion]] or later runs the tasks.
 
 ```sh

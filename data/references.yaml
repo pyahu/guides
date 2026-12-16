@@ -612,13 +612,13 @@ entries:
     guides: [ "local-development" ]
     baselines: [ v0.1-b10 ]
   - id: local-pyahu-toolchain
-    title: "Pyahu Toolchain"
+    title: "Pyahu Tools"
     component: null
     docVersion: "n/a"
     match: "none"
     kind: "guide"
     area: "build"
-    url: "https://toolchain.pyahu.io/docs/"
+    url: "https://tools.pyahu.io/docs/"
     pinned: false
     pinNote: "Ours: the community's mise setup, profiles java, node and cloud."
     purpose: "The tools a generated project uses, installed by mise from shared profiles; the project's mise.toml holds only its tasks."
@@ -5337,4 +5337,112 @@ entries:
     pinned: false
     purpose: "How to check the audience, tenant, subject and calling application."
     guides: [ "security" ]
+    baselines: []
+  - id: k8s-storage
+    title: "Kubernetes storage classes"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://kubernetes.io/docs/concepts/storage/storage-classes/"
+    pinned: false
+    purpose: "How default storage classes and provisioners affect volume claims."
+    guides: [ "cluster-services" ]
+    baselines: []
+  - id: k8s-network
+    title: "Network policy enforcement"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+    pinned: false
+    purpose: "What the network plugin must enforce and how policies combine."
+    guides: [ "cluster-services" ]
+    baselines: []
+  - id: k8s-attachment
+    title: "Gateway API cross-namespace routing"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://gateway-api.sigs.k8s.io/guides/user-guides/multiple-ns/"
+    pinned: false
+    purpose: "How a listener permits routes in other namespaces."
+    guides: [ "gateway-api" ]
+    baselines: []
+  - id: k8s-envoy
+    title: "HTTP routing with Envoy Gateway"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://gateway.envoyproxy.io/docs/tasks/traffic/http-routing/"
+    pinned: false
+    purpose: "How a Gateway, HTTPRoute and backend Service work together."
+    guides: [ "gateway-api" ]
+    baselines: []
+  - id: k8s-argocd-projects
+    title: "Argo CD projects"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://argo-cd.readthedocs.io/en/stable/user-guide/projects/"
+    pinned: false
+    purpose: "Limit source repositories, destinations and permitted resource kinds."
+    guides: [ "gitops-argocd" ]
+    baselines: []
+  - id: k8s-argocd-auto
+    title: "Argo CD automated sync"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+    pinned: false
+    purpose: "Self-healing, pruning and automatic synchronization semantics."
+    guides: [ "gitops-argocd" ]
+    baselines: []
+  - id: k8s-otlp
+    title: "OpenTelemetry OTLP exporter"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://opentelemetry.io/docs/specs/otel/protocol/exporter/"
+    pinned: false
+    purpose: "Endpoint construction for generic and per-signal settings."
+    guides: [ "cluster-observability" ]
+    baselines: []
+  - id: k8s-tempo
+    title: "Configure the Grafana Tempo data source"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/"
+    pinned: false
+    purpose: "Configure links between spans, logs and metrics."
+    guides: [ "cluster-observability" ]
+    baselines: []
+  - id: k8s-alloy
+    title: "Grafana Alloy Kubernetes log collection"
+    component: null
+    docVersion: "latest"
+    match: "none"
+    kind: "guide"
+    area: "kubernetes"
+    url: "https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.kubernetes/"
+    pinned: false
+    purpose: "How the log source discovers and tails selected pods."
+    guides: [ "cluster-observability" ]
     baselines: []

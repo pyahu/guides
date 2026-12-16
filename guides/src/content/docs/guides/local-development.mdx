@@ -485,7 +485,7 @@ and the wiki page drifts. A task runner writes the order down once, in the repos
 
 mise runs the tasks of `mise.toml`. A task waits for the tasks it `depends` on, tasks with no dependency between them
 run in parallel, and each output line carries the name of its task. When a task fails or you press Ctrl-C, mise stops
-the others. The file holds only the project's tasks: the tools come from the Pyahu Toolchain, a mise setup with
+the others. The file holds only the project's tasks: the tools come from Pyahu Tools, a mise setup with
 profiles such as `java`, `node` and `cloud`, so a project never pins its own copy of Java or the Pyahu CLI.
 
 The compiler is half the loop. Devtools restarts the service when a compiled class changes (step 8), and outside the
@@ -500,12 +500,12 @@ The logs need a person to read them. In every environment the console writes JSO
 hard to read in a terminal. `bootRun` sets `app.logs.console` to `text`, so `logback-spring.xml` picks Spring Boot's
 text pattern on the laptop only; Grafana LGTM still gets every line, structured, over OTLP.
 
-mise is our choice because it also installs the tools, which is what the Pyahu Toolchain uses it for. Make, just or
+We use mise because it also installs the versions pinned by Pyahu Tools. Make, just or
 Task can hold the same tasks.
 
 ### Do this
 
-1. Install the Pyahu Toolchain with the `java` and `cloud` profiles, and `node` for a frontend. Run `mise trust`
+1. Install Pyahu Tools with the `java` and `cloud` profiles, and `node` for a frontend. Run `mise trust`
    once in the repository, so mise reads its `mise.toml`.
 2. Run `mise run dev`. In a monorepo, `mise run dev:<vertical>` starts the stack and one vertical.
 3. Attach the IDE's remote JVM debugger to `localhost:5005`, or to the port of the vertical in the README.

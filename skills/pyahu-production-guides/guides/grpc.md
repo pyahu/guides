@@ -4,7 +4,7 @@
 
 Serve and call gRPC from Spring Boot 4.2 as the default API, with a checked contract, tokens, deadlines, honest errors and calls spread across pods.
 
-On the web: https://initializer.pyahu.io/guides/grpc/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/grpc/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 You moved two internal services from JSON to gRPC and the first week looks great. Then you scale the server to
 four pods and one of them runs hot while three sit idle. A slow call hangs for minutes because nothing told it to
@@ -63,7 +63,7 @@ Next.js server calls the service and the browser only talks to Next.js, as
 - Your only callers are outside partners: start with REST and skip gRPC.
 - Your gateway is Envoy and you want one contract for both: Envoy's gRPC-JSON transcoder serves REST from
   `google.api.http` annotations in the `.proto` file. The field names then become a public JSON contract
-  ([Protobuf contracts, step 7](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-breaking)).
+  ([Protobuf contracts, step 7](https://guides.pyahu.io/guides/protobuf-contracts/#proto-breaking)).
 - The callers cannot generate code from a `.proto` file, such as scripts and no-code tools: give them REST.
 
 ## 2. Where does the contract live and how is it checked?
@@ -90,14 +90,14 @@ that breaks old clients.
 ### Do this
 
 1. Keep the `.proto` files in the owner's contract project, under `src/main/proto`
-   ([Protobuf contracts, step 1](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-home)).
+   ([Protobuf contracts, step 1](https://guides.pyahu.io/guides/protobuf-contracts/#proto-home)).
 2. Run `buf lint` and `buf format -d --exit-code` in CI, from the contract project, where `buf.yaml` is.
 3. Run `buf breaking` in CI against the commit the change starts from: the pull request's base, or the commit
    before the push on `main`, fetched first. Comparing with `main` itself after a push to `main` compares the change
-   with itself ([Protobuf contracts, step 7](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-breaking) shows the commands).
+   with itself ([Protobuf contracts, step 7](https://guides.pyahu.io/guides/protobuf-contracts/#proto-breaking) shows the commands).
 4. Never change a field's type or reuse a number. Add a new field with a new number instead.
 5. Removing a field fails the check on purpose. Do it only once no client reads it, and approve that change
-   explicitly ([Protobuf contracts, step 7](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-breaking)).
+   explicitly ([Protobuf contracts, step 7](https://guides.pyahu.io/guides/protobuf-contracts/#proto-breaking)).
 
 ### When this is not for you
 
@@ -167,7 +167,7 @@ that way (`Could not find com.google.protobuf:protoc:.`), so they name both vers
 - You must serve gRPC through Tomcat on one port: Boot can switch to the servlet transport, with HTTP/2 on and
   `grpc-servlet-jakarta` added. Keep the separate port unless something forces you.
 - You do not use Boot's Gradle plugin, such as in a contract library: set the same versions and also add the
-  generator to the generation tasks yourself ([Protobuf contracts, step 1](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-home)).
+  generator to the generation tasks yourself ([Protobuf contracts, step 1](https://guides.pyahu.io/guides/protobuf-contracts/#proto-home)).
 
 ## 4. How does the service know who is calling?
 
@@ -214,7 +214,7 @@ and the service can no longer tell which user a call is for. A token says who is
    ```
 
 3. When a service calls another one for a user, forward the user's token. The receiving service must accept its
-   audience ([Security hardening, step 1](https://initializer.pyahu.io/guides/security/#sec-token-audience)).
+   audience ([Security hardening, step 1](https://guides.pyahu.io/guides/security/#sec-token-audience)).
 4. When a service calls for itself, such as a scheduled job, get its own token with the client credentials grant
    and reuse it until it expires. Spring gRPC's `BearerTokenAuthenticationInterceptor` takes a supplier of the
    token; back it with Spring Security's `OAuth2AuthorizedClientManager`, which caches the token, instead of asking
@@ -258,7 +258,7 @@ the next call by itself, as long as the gRPC `Context` of the incoming call is c
 
 - Long lived streams, such as a subscription: see step 7.
 - A call the user waits for in a browser: the frontend sets the deadline and the service passes it on
-  ([gRPC behind a Next.js frontend, step 4](https://initializer.pyahu.io/guides/grpc-frontend/#gweb-deadlines)).
+  ([gRPC behind a Next.js frontend, step 4](https://guides.pyahu.io/guides/grpc-frontend/#gweb-deadlines)).
 
 ## 6. Which errors should I return and which calls can be retried?
 
@@ -315,7 +315,7 @@ only `UNAVAILABLE`; `DEADLINE_EXCEEDED` may come back even when the work was don
 ### When this is not for you
 
 - For a write that can run twice, retry only after the server implements [deduplication by
-  request ID](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-methods). Sending the field alone cannot prevent a second write.
+  request ID](https://guides.pyahu.io/guides/protobuf-contracts/#proto-methods). Sending the field alone cannot prevent a second write.
 - A service mesh retries for you: configure retries in one place, the mesh or the channel, never both, or the
   attempts multiply.
 
@@ -336,7 +336,7 @@ Buf's style guide says to avoid streaming unless you need it.
 ### Do this
 
 1. Keep request and response calls unary, long lists included: page them instead
-   ([Protobuf contracts, step 4](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-methods)).
+   ([Protobuf contracts, step 4](https://guides.pyahu.io/guides/protobuf-contracts/#proto-methods)).
 2. Use a server stream for progress, logs and live status.
 3. On the server, register `setOnCancelHandler` on the `ServerCallStreamObserver` and stop the work there.
 4. For a fast producer, write only while `isReady()` is true and resume in `setOnReadyHandler`.
@@ -459,7 +459,7 @@ Boot instruments gRPC servers and clients with Micrometer observations, on by de
 and a timer, so the pipeline from [Observability](observability.md) covers gRPC with no extra work.
 
 For encryption, gRPC uses the same TLS as HTTPS. Boot reads certificates from an SSL bundle, a named set of
-certificates and keys ([security guide, step 9](https://initializer.pyahu.io/guides/security/#sec-tls)), on the server and on each client
+certificates and keys ([security guide, step 9](https://guides.pyahu.io/guides/security/#sec-tls)), on the server and on each client
 channel. With mutual TLS, the server also checks the client's certificate.
 
 ### Do this

@@ -4,7 +4,7 @@
 
 Write the OpenAPI contract first, generate the Spring interfaces from it and serve errors, writes, lists and new versions the same way everywhere.
 
-On the web: https://initializer.pyahu.io/guides/rest-apis/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/rest-apis/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 The frontend team asks what `POST /orders` returns when the stock runs out. Nobody knows for sure: the answer is
 somewhere in a controller, a few exception handlers and a wiki page from last year. Each endpoint returns errors
@@ -52,7 +52,7 @@ against it, reviewers see every change to the promise in one file and the server
 - A throwaway prototype with a single consumer you sit next to: code first is faster and you can extract the
   contract later.
 - An API that only your own services and frontends call: gRPC is the default there and the contract is a `.proto`
-  file ([gRPC services, step 1](https://initializer.pyahu.io/guides/grpc/#grpc-when)). Add REST next to it when an outside caller needs it.
+  file ([gRPC services, step 1](https://guides.pyahu.io/guides/grpc/#grpc-when)). Add REST next to it when an outside caller needs it.
 
 ## 2. How do I turn the contract into code?
 
@@ -70,7 +70,7 @@ with generated code. With `interfaceOnly` it writes just the interface: every pa
 from the contract, with the Spring annotations already on it.
 
 Your controller implements that interface. If the contract changes and the code does not follow, the build fails
-instead of the client. In a [hexagonal service](https://initializer.pyahu.io/guides/architecture/#arch-hexagonal) the controller stays a thin adapter: it maps the request, calls the
+instead of the client. In a [hexagonal service](https://guides.pyahu.io/guides/architecture/#arch-hexagonal) the controller stays a thin adapter: it maps the request, calls the
 application through a port and maps the answer back.
 
 > **Diagram:** Contract first: one OpenAPI file, a generated interface, a thin web adapter and a domain that never sees the contract. Five numbered stages from left to right. 1, contract: api.yaml in OpenAPI 3.1, kept in the repository and reviewed in pull requests, highlighted. 2, build: the openApiGenerate Gradle task with interfaceOnly writes the API interface and the request and response models, no controllers, highlighted. 3, web adapter: your controller implements the generated interface and maps the generated models to your own types, highlighted. 4, application: a port, the use case, with your own types. 5, domain: the business rules, with no web or contract types. Below the contract, clients such as the frontend and partners read the same file. A note says the build fails when the controller no longer matches the contract.
@@ -170,7 +170,7 @@ shape.
 2. Define a `Problem` schema in the contract and reference it from every error response.
 3. For your own errors, return a `ProblemDetail` with a stable `type` URI per kind of problem, such as
    `https://api.example.com/problems/out-of-stock`.
-4. Never put stack traces or internal messages in `detail`. The [security guide](https://initializer.pyahu.io/guides/security/#sec-errors)
+4. Never put stack traces or internal messages in `detail`. The [security guide](https://guides.pyahu.io/guides/security/#sec-errors)
    explains what an error may reveal.
 
 ### When this is not for you
@@ -208,7 +208,7 @@ the client tries again. HTTP calls `PUT` and `DELETE` idempotent: sending them t
 
 - Reads only: `GET` is already safe to repeat.
 - `Idempotency-Key` is still an IETF draft. The pattern is widely used but name the header in your contract
-  rather than assuming every client knows it. The [HTTP clients guide](https://initializer.pyahu.io/guides/http-clients/#http-idempotency)
+  rather than assuming every client knows it. The [HTTP clients guide](https://guides.pyahu.io/guides/http-clients/#http-idempotency)
   covers the calling side.
 
 ## 6. How do I return a long list?

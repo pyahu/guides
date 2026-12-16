@@ -4,7 +4,7 @@
 
 Size memory, CPU, GC and startup for a Java 25 service in a pod and prove each choice.
 
-On the web: https://initializer.pyahu.io/guides/jvm-in-containers/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/jvm-in-containers/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 Your Spring Boot service runs fine on your laptop. In Kubernetes it restarts every few hours, takes ages to start
 and pauses for no reason. Usually the code is fine: the JVM is guessing the size of a machine it cannot see.
@@ -51,7 +51,7 @@ The JVM default makes the opposite mistake: it uses only 25%, so a 1 GiB pod get
 3. Add `-XX:+ExitOnOutOfMemoryError`, so a real `OutOfMemoryError` restarts the pod cleanly.
 4. Under a load test, confirm that everything outside the heap fits in the remaining quarter. Start the JVM with
    `-XX:NativeMemoryTracking=summary` and read `jcmd 1 VM.native_memory summary` from a debug container
-   ([deployment guide, step 9](https://initializer.pyahu.io/guides/kubernetes-deployment/#kube-diagnose)). Its `Total: committed` line is
+   ([deployment guide, step 9](https://guides.pyahu.io/guides/kubernetes-deployment/#kube-diagnose)). Its `Total: committed` line is
    what the JVM holds; it must stay below the pod's memory limit with room to spare.
 
 ### When this is not for you

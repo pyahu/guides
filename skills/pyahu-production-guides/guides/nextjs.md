@@ -4,7 +4,7 @@
 
 A production Next.js frontend in the same repository as the Spring Boot service, with its own image and Deployment.
 
-On the web: https://initializer.pyahu.io/guides/nextjs/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/nextjs/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -347,7 +347,7 @@ The frontend lives in `frontends/web`, next to the service, with its own build, 
 generated with the Next.js option has every file listed here. When the service serves gRPC, the default, the
 frontend calls it over gRPC instead: it has `src/gen` from the `.proto` files, a tracing interceptor in place of
 `propagateContextUrls` and `API_GRPC_URL` in place of `API_BASE_URL`
-([gRPC behind a Next.js frontend](https://initializer.pyahu.io/guides/grpc-frontend/#put-it-all-together)).
+([gRPC behind a Next.js frontend](https://guides.pyahu.io/guides/grpc-frontend/#put-it-all-together)).
 
 ### In the repository
 

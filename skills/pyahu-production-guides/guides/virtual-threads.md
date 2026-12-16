@@ -4,7 +4,7 @@
 
 Turn on virtual threads in Spring Boot 4.2 and put back the limits that protect your database and the services you call.
 
-On the web: https://initializer.pyahu.io/guides/virtual-threads/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/virtual-threads/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 You turn on virtual threads with one property and the benchmark looks great. Then production gets slower: the
 database pool is always full, a service you call starts failing and the slowest requests take longer than before.
@@ -123,11 +123,11 @@ deadline for admission. Connect and read timeouts start after admission, so they
 3. Give every outbound call a connect timeout and a read timeout. The limit stops the flood; the timeouts stop one
    slow call from holding a slot forever, if the read timeout is a deadline. With Apache HttpClient it only
    measures silence between packets, so a server that answers slowly can still hold the slot: see
-   [HTTP clients, step 4](https://initializer.pyahu.io/guides/http-clients/#http-deadline) for a hard deadline.
+   [HTTP clients, step 4](https://guides.pyahu.io/guides/http-clients/#http-deadline) for a hard deadline.
 4. Limit retries and add jitter: retries times replicas times layers multiply the load on a service that is
    already struggling.
 5. Map `InvocationRejectedException` to 503 or 429. Do not retry it locally: that would add work back to a
-   saturated client. The [HTTP clients guide](https://initializer.pyahu.io/guides/http-clients/#http-bulkhead) uses the same policy.
+   saturated client. The [HTTP clients guide](https://guides.pyahu.io/guides/http-clients/#http-bulkhead) uses the same policy.
 
 ### When this is not for you
 
@@ -166,7 +166,7 @@ so it gets 1 carrier and behaves like a single threaded server.
    task per worker; tune this budget to your latency target and map rejection to an overload response.
 2. Give the pod a CPU request of at least 1. Then set either `-XX:ActiveProcessorCount` of 2 or more with no
    CPU limit or a CPU limit of at least 2.
-   [The JVM in containers, step 3](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-cpu-count) explains the flag.
+   [The JVM in containers, step 3](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-cpu-count) explains the flag.
 3. Never run blocking I/O on `ForkJoinPool.commonPool()`. It is shared by the whole JVM and sized for CPU work.
 
 ### When this is not for you

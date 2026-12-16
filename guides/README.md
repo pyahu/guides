@@ -1,8 +1,8 @@
 # Guide analytics
 
-The static sites share `public/signals-v1.js`. They send a page category and an
+The static sites share `public/signals-v2.js`. They send a page category and an
 event name in the path of a bodyless POST to `/events/v1/<site>/<page>/<event>`
-on the Initializer site. The Worker checks the site against the origin, the page
+on the Guides site. The Worker checks the site against the origin, the page
 against known guide slugs or categories and the action against the allowed set.
 Only validated requests write a point to the private Analytics Engine dataset
 `pyahu_product` and return 204. The index is the site. The three blobs are

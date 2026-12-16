@@ -3,9 +3,9 @@ import { runInNewContext } from "node:vm";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const source = readFileSync(new URL("../public/signals-v1.js", import.meta.url), "utf8");
+const source = readFileSync(new URL("../public/signals-v2.js", import.meta.url), "utf8");
 
-function visit(hostname = "initializer.pyahu.io", navigator = {}) {
+function visit(hostname = "guides.pyahu.io", navigator = {}) {
   const calls = [];
   const handlers = {};
   const on = (name, handler) => { handlers[name] = handler; };
@@ -46,7 +46,7 @@ test("feedback and outbound actions are counted once and strip query strings", (
   }
   assert.deepEqual(calls.map(c => c.url.split("/").pop()), ["page_view", "guide_unhelpful", "generator_clicked"]);
   for (const { url, options } of calls) {
-    assert.match(url, /^https:\/\/initializer\.pyahu\.io\/events\/v1\/initializer\/testing\/[a-z_]+$/);
+    assert.match(url, /^https:\/\/guides\.pyahu\.io\/events\/v1\/initializer\/testing\/[a-z_]+$/);
     assert.equal(options.body, undefined);
     assert.equal(options.credentials, "omit");
     assert.equal(options.referrerPolicy, "no-referrer");

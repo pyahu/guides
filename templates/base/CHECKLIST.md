@@ -1,7 +1,7 @@
 [[={{ }}=]]
 # Production checklist
 
-The items of the [Pyahu Initializer guides](https://initializer.pyahu.io/guides/) that apply to this project.
+The items of the [Pyahu Guides](https://guides.pyahu.io/guides/) that apply to this project.
 Mark each one pass, fail or not applicable and write down the reason for every exception. The link on an item
 explains why it matters. Much of the generated configuration already passes; the rest is yours.
 {{#parts}}

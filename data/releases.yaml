@@ -8,6 +8,7 @@ releases:
     status: unreleased
     previous: v0.1-b10
     summary: >-
+      Pyahu Start now links generated projects to guides.pyahu.io. Existing guide URLs remain valid.
       A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root
       `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running
       the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System

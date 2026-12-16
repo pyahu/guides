@@ -17,7 +17,7 @@ Read the root `AGENTS.md` first: its rules hold here.
 [[#grpc]]
 - **gRPC contract: `api/src/main/proto/[[protoFile]]`.** Change it first: the build generates the base classes the
   gRPC services implement, in `[[grpcPackage]]`, and the stubs other verticals call. CI runs `buf lint`,
-  `buf format` and `buf breaking` on it ([Protobuf contracts](https://initializer.pyahu.io/guides/protobuf-contracts/)).
+  `buf format` and `buf breaking` on it ([Protobuf contracts](https://guides.pyahu.io/guides/protobuf-contracts/)).
 [[/grpc]]
 [[#rest]]
 - **REST contract: `api/src/main/openapi/[[name]].yaml`.** Change it first: the build generates the interfaces the

@@ -56,13 +56,13 @@ changes show up in your diff like any other code review.
 
 The site publishes the same Markdown for tools that read a URL:
 
-- [llms.txt](https://initializer.pyahu.io/llms.txt), the index, with a link to each guide's Markdown;
+- [llms.txt](https://guides.pyahu.io/llms.txt), the index, with a link to each guide's Markdown;
 - each guide at its page's address with `.md`, such as
-  [/guides/database.md](https://initializer.pyahu.io/guides/database.md), and every guide page names it in a
+  [/guides/database.md](https://guides.pyahu.io/guides/database.md), and every guide page names it in a
   `<link rel="alternate" type="text/markdown">`;
-- [checklist.md](https://initializer.pyahu.io/checklist.md), every checklist item;
+- [checklist.md](https://guides.pyahu.io/checklist.md), every checklist item;
 - one file per part of the guides, listed at the end of `llms.txt`, and
-  [llms-full.txt](https://initializer.pyahu.io/llms-full.txt) with every guide, too large for most context windows.
+  [llms-full.txt](https://guides.pyahu.io/llms-full.txt) with every guide, too large for most context windows.
 
 These copies follow `main`. A project generated on a baseline reads the guides of that baseline from the git tag,
 for example `https://github.com/pyahu/initializer/tree/v0.1-b9/skills/pyahu-production-guides`.

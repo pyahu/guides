@@ -16,11 +16,11 @@ const webAnalytics = `if (location.hostname === 'start.pyahu.io') {
   document.body.appendChild(s);
 }`;
 
-const title = 'Generate a Spring Boot service | Pyahu Initializer';
+const title = 'Pyahu Start | Generate a Spring Boot project';
 const description =
-  'Generate a Spring Boot service that already follows the Pyahu Initializer guides: choose the database, the APIs and the local stack, then download.';
+  'Generate a Spring Boot service or a monorepo with an optional Next.js frontend. Download the source, tests and deployment files.';
 
-// Its own title, so search does not mix it up with the guides at initializer.pyahu.io. Every combination of options
+// Its own title, so search does not mix it up with the guides at guides.pyahu.io. Every combination of options
 // is the same page: the canonical drops the query.
 export const metadata: Metadata = {
   metadataBase: new URL('https://start.pyahu.io'),
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    siteName: 'Pyahu Initializer',
+    siteName: 'Pyahu Start',
     title,
     description,
     images: [{ url: '/og.png', width: 1200, height: 630, alt: 'Generate a Spring Boot service that follows the guides' }],
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <img src="/logo.svg" alt="Pyahu" width="96" height="30" />
             </a>
             <span className="brand-divider" aria-hidden="true">/</span>
-            <a className="brand-product" href="/" aria-label="Pyahu Initializer start">
+            <a className="brand-product" href="/" aria-label="Pyahu Start">
               start
             </a>
           </span>
@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Public preview
           </span>
           <nav aria-label="Primary navigation">
-            <a href="https://initializer.pyahu.io/guides/">Guides</a>
+            <a href="https://guides.pyahu.io/guides/">Guides</a>
             <a href="https://github.com/pyahu/initializer">GitHub</a>
           </nav>
         </header>

@@ -29,7 +29,7 @@ const usage = `guidekit <command> [flags]
   audit     [--dir guides]           npm audit, high and critical, with expiring exceptions
 `
 
-const defaultSite = "https://initializer.pyahu.io"
+const defaultSite = "https://guides.pyahu.io"
 
 func main() {
 	if len(os.Args) < 2 {

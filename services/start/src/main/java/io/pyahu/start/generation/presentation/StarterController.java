@@ -39,7 +39,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class StarterController implements StarterApi {
 
-    private static final URI MAINTENANCE = URI.create("https://initializer.pyahu.io/maintenance/");
+    private static final URI MAINTENANCE = URI.create("https://guides.pyahu.io/maintenance/");
     private static final Set<String> FIELDS =
             Set.copyOf(ProjectField.ALL.stream().map(ProjectField::id).toList());
 

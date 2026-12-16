@@ -4,7 +4,7 @@
 
 Work queues and commands with Spring AMQP on Spring Boot 4.2, with no message lost on the way in and none stuck forever on the way out.
 
-On the web: https://initializer.pyahu.io/guides/rabbitmq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/rabbitmq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 

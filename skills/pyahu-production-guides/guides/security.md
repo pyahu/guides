@@ -4,7 +4,7 @@
 
 Tokens, permissions, headers, errors, outbound calls and the pod, locked down for a Spring Boot 4.2 service.
 
-On the web: https://initializer.pyahu.io/guides/security/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/security/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 A security review lands on your desk. A token issued to another app opens your API, an error body shows a SQL
 query and the pod runs as root with a writable disk. Nobody broke in with an exotic exploit: each finding is a
@@ -69,7 +69,7 @@ identity provider does not stop the pod from starting.
 ## 2. How do token claims become permissions?
 
 **In short:** map the permissions your issuer provides. Spring uses `sub` as the principal name by default.
-For a generated portal, follow [the ZITADEL grant check](https://initializer.pyahu.io/guides/application-authorization/#grant-enforcement).
+For a generated portal, follow [the ZITADEL grant check](https://guides.pyahu.io/guides/application-authorization/#grant-enforcement).
 The example below uses Microsoft Entra ID.
 
 ### What's going on
@@ -133,7 +133,7 @@ on the method, where the order ID is at hand.
 
 1. End the API filter chain with `anyRequest().denyAll()`.
 2. Allow the probe paths `/livez` and `/readyz` on the main port, plus `/error`. Keep Actuator on its own port, as
-   [Observability, step 8](https://initializer.pyahu.io/guides/observability/#obs-actuator) explains.
+   [Observability, step 8](https://guides.pyahu.io/guides/observability/#obs-actuator) explains.
 3. Turn on `@EnableMethodSecurity` and write ownership checks with `@PreAuthorize`.
 4. If you have an `@ExceptionHandler(Exception.class)` that catches everything, rethrow security exceptions from it. Otherwise
    every denied call becomes a 500.

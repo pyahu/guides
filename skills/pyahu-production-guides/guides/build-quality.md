@@ -4,7 +4,7 @@
 
 A Gradle build for a Spring Boot 4.2 service that is the same on every machine and stops bugs, nulls and drift before they ship.
 
-On the web: https://initializer.pyahu.io/guides/build-quality/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/build-quality/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 The build passes on your laptop and fails in CI. A teammate gets a different Spring version than you. A
 `NullPointerException` reaches production from a method everyone was sure never returned null. Half of every code

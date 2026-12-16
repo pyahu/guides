@@ -4,7 +4,7 @@
 
 A fast local loop for a Spring Boot 4.2 service, with the real database, identity provider and telemetry running next to it.
 
-On the web: https://initializer.pyahu.io/guides/local-development/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/local-development/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 A new developer clones the service and asks how to run it. The answer is a wiki page from last year: install
 PostgreSQL by hand, copy a properties file from a colleague and do not worry about the failing tests. Two days
@@ -140,7 +140,7 @@ with Docker Compose.
 4. Keep what `pyahu up` writes for one checkout out of git: `.pyahu/` and, with a frontend, its
    `.env.development.local` (step 5).
 5. In a monorepo, one `pyahu.yaml` at the root starts every service's dependencies, with a database per service;
-   see the [monorepo guide](https://initializer.pyahu.io/guides/monorepo/#mono-one-service).
+   see the [monorepo guide](https://guides.pyahu.io/guides/monorepo/#mono-one-service).
 
 ### When this is not for you
 

@@ -4,7 +4,7 @@
 
 Probes, shutdown, resources, rollouts, disruption, scaling and placement for a Spring Boot 4.2 service in a pod.
 
-On the web: https://initializer.pyahu.io/guides/kubernetes-deployment/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/kubernetes-deployment/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 The database fails over at 3 a.m. Thirty seconds later every pod of your service restarts at once and each one
 hits the database while it is still recovering. Next day a routine deploy returns a burst of 502s. Nothing in the
@@ -59,10 +59,10 @@ gateway returns 503 even for routes that never touch the database.
    management port would still pass while the main connector is stuck.
 2. Point liveness at `/livez` and readiness at `/readyz`. Leave both groups at their defaults, with one exception:
    a service with a migration Job adds its pending migrations check to readiness, so a pod gets no traffic
-   before its schema is there ([database guide, step 5](https://initializer.pyahu.io/guides/database/#db-migrations)). It reads the
+   before its schema is there ([database guide, step 5](https://guides.pyahu.io/guides/database/#db-migrations)). It reads the
    migration history once, not the health of the database.
 3. Use a `startupProbe` instead of `initialDelaySeconds`, sized from measured startup, as in
-   [step 8 of the JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-startup-probe).
+   [step 8 of the JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-startup-probe).
 4. Set `timeoutSeconds: 2` on every probe. The default of 1 second can fail during a long GC pause.
 5. If Spring Security is on, let `/livez` and `/readyz` through without authentication.
 
@@ -134,10 +134,10 @@ The request is what the scheduler reserves for you and under contention it guara
 ### Do this
 
 1. Set the memory request equal to the limit and size the heap from it as in
-   [step 1 of the JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-heap-sizing).
+   [step 1 of the JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-heap-sizing).
 2. Set an honest CPU request. The autoscaler measures CPU as a percentage of it.
 3. Leave out the CPU limit and set `-XX:ActiveProcessorCount`, as in
-   [step 3 of the JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-cpu-count).
+   [step 3 of the JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-cpu-count).
 
 ### When this is not for you
 
@@ -225,7 +225,7 @@ By default the autoscaler adds pods right away and waits 5 minutes before scalin
 2. Set `behavior` explicitly: cap how many pods may be added per minute when scaling up and remove at most one
    pod per minute when scaling down.
 3. Set `minReplicas` to at least 3 in production.
-4. Shorten the warmup with the AOT cache from [step 6 of the JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache)
+4. Shorten the warmup with the AOT cache from [step 6 of the JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache)
    or warm hot paths in an `ApplicationRunner`, which runs before the pod turns ready.
 
 ### When this is not for you
@@ -314,7 +314,7 @@ is the first clue:
 | `Pending` | No node has room for the requests or a spread rule cannot be met | The events in `kubectl describe pod` |
 | `ImagePullBackOff` | A wrong tag or digest, no pull rights or an image for another CPU architecture | The events in `kubectl describe pod` |
 | `CrashLoopBackOff` | A missing setting or secret or the database unreachable at startup | `kubectl logs --previous` |
-| `OOMKilled`, exit code 137 | The limit is too small for the heap plus native memory | The container's last state, then the [JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-heap-sizing) |
+| `OOMKilled`, exit code 137 | The limit is too small for the heap plus native memory | The container's last state, then the [JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-heap-sizing) |
 | Running but not ready | The readiness probe fails or times out | The events, then the probe itself |
 
 The `--previous` flag matters. After a crash, plain `kubectl logs` shows the new container, which has not failed

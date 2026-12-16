@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker/events.mjs";
 
-const origin = "https://initializer.pyahu.io";
+const origin = "https://guides.pyahu.io";
 function post(path, headers = {}, body, writeDataPoint = assert.fail) {
   const request = new Request(origin + "/events/v1/" + path, {
     method: "POST", body, headers: { Origin: origin, ...headers },
@@ -54,4 +54,25 @@ test("ordinary asset requests keep the existing response", async () => {
   const asset = new Request(origin + "/guides/testing/");
   const result = await worker.fetch(asset, { ASSETS: { fetch: request => request } });
   assert.equal(result, asset);
+});
+
+test("old guide links preserve paths and queries, pinned assets stay fetchable", async () => {
+  const request = new Request("https://initializer.pyahu.io/guides/security/?via=zip");
+  const reply = await worker.fetch(request, {});
+  assert.equal(reply.status, 308);
+  assert.equal(reply.headers.get("location"), "https://guides.pyahu.io/guides/security/?via=zip");
+  const env = { ASSETS: { fetch: request => new Response(request.url) } };
+  for (const url of ["https://initializer.pyahu.io/signals-v1.js", "https://guides.pyahu.io/"]) {
+    assert.equal(await (await worker.fetch(new Request(url), env)).text(), url);
+  }
+});
+
+test("new sites keep the existing report dimensions without trusting mismatched origins", async () => {
+  for (const [prefix, site] of [["guides", "initializer"], ["tools", "toolchain"], ["k8s", "ocf"]]) {
+    const headers = { Origin: "https://" + prefix + ".pyahu.io" };
+    const points = [];
+    assert.equal((await post(site + "/home/page_view", headers, undefined, p => points.push(p))).status, 204);
+    assert.deepEqual(points[0].blobs, [site, "home", "page_view"]);
+    assert.equal((await post("cli/home/page_view", headers)).status, 403);
+  }
 });

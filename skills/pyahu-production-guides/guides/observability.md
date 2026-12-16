@@ -4,7 +4,7 @@
 
 Traces, metrics and logs over OTLP with Spring Boot 4.2, correlated by one trace ID.
 
-On the web: https://initializer.pyahu.io/guides/observability/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/observability/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 A customer says checkout is slow. The dashboard agrees: latency is up. But which request? The logs have no request
 ID and the trace you need was never kept. Three tools and no thread to pull.

@@ -4,7 +4,7 @@
 
 Package, vary per environment, validate and apply the manifests of a Spring Boot service.
 
-On the web: https://initializer.pyahu.io/guides/kubernetes-manifests/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/kubernetes-manifests/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -237,7 +237,7 @@ does not delete objects you removed from Git: its pruning is still alpha.
 4. To delete objects removed from Git, use a GitOps controller, Helm or an explicit delete step.
 5. When one object must finish before another starts, such as a migration Job before the Deployment, apply in
    phases and wait in between. One apply of the whole overlay does not wait. The generated `deploy/apply.sh` does
-   this ([database guide, step 6](https://initializer.pyahu.io/guides/database/#db-migration-job)).
+   this ([database guide, step 6](https://guides.pyahu.io/guides/database/#db-migration-job)).
 
 ### When this is not for you
 
@@ -275,7 +275,7 @@ rollback.
    default) and leave `spec.replicas` to the HPA.
 5. Order what must come first, such as a database migration before the app: an Argo CD sync wave
    (`argocd.argoproj.io/sync-wave`) or a Flux `Kustomization` with `dependsOn`. The
-   [database guide](https://initializer.pyahu.io/guides/database/#db-migration-job) shows the migration Job.
+   [database guide](https://guides.pyahu.io/guides/database/#db-migration-job) shows the migration Job.
 
 ### When this is not for you
 

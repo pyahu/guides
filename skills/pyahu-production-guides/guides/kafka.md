@@ -4,7 +4,7 @@
 
 Publish and consume events from Spring Boot 4.2 without losing them or sending them twice.
 
-On the web: https://initializer.pyahu.io/guides/kafka/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/kafka/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 

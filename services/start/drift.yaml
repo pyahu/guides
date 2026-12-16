@@ -11,7 +11,7 @@
 options:
   name: start
   group: io.pyahu
-  description: Generates services that follow the Pyahu Initializer guides
+  description: Generates services that follow Pyahu Guides
   architecture: ddd-layered
   database: none
   auth: none

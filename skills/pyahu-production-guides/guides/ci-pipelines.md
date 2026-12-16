@@ -4,7 +4,7 @@
 
 A GitHub Actions pipeline for a Spring Boot service that builds in the pinned JDK, tests the real image and publishes something others can verify.
 
-On the web: https://initializer.pyahu.io/guides/ci-pipelines/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/ci-pipelines/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 Every check is green and the release still breaks. The tests ran on a different JDK than the image, the image itself
 was never started and a popular action changed overnight because its tag now points somewhere else. CI said yes to
@@ -115,7 +115,7 @@ docker run --rm -v "$PWD:/w" -w /w \
 
 A setup action on a runner installs whatever JDK patch is current that day. The image may be built with another one.
 Then the tests pass on one JDK while production runs a different one and anything tied to the exact JDK build, such
-as the [AOT cache](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache), behaves differently.
+as the [AOT cache](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache), behaves differently.
 
 Running Gradle inside the pinned JDK image removes the gap. The image digest names one exact JDK build, the same one
 the Dockerfile's build stage uses.

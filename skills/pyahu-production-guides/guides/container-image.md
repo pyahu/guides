@@ -4,7 +4,7 @@
 
 Build a small layered image for a Spring Boot service, run it without root and know what it ships and who built it.
 
-On the web: https://initializer.pyahu.io/guides/container-image/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/container-image/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 A security alert lands: a library with a known hole is out there. Which of your services ship it? Nobody knows,
 because the images are opaque boxes. Meanwhile every small commit pushes 50 MB, the app runs as root and the base
@@ -49,7 +49,7 @@ less often than code, a normal commit only pushes the small top layers.
 1. Use a Dockerfile with several stages: one builds the jar, one extracts it, the last one only runs it. The final
    image has no JDK, no Gradle and no source code.
 2. Extract with `java -Djarmode=tools -jar application.jar extract --layers`, without `--launcher`. The startup
-   cache of the [JVM guide](https://initializer.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache) needs that layout.
+   cache of the [JVM guide](https://guides.pyahu.io/guides/jvm-in-containers/#jvm-aot-cache) needs that layout.
 3. Copy the layers in this order: `dependencies`, `spring-boot-loader`, `snapshot-dependencies`, `application`.
 4. Cache Gradle downloads with `RUN --mount=type=cache,target=/root/.gradle`, so builds do not fetch everything again.
 

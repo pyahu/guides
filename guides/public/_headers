@@ -1,3 +1,7 @@
 /signals-v1.js
   Access-Control-Allow-Origin: *
   X-Content-Type-Options: nosniff
+
+/signals-v2.js
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff

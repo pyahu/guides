@@ -4,7 +4,7 @@
 
 Write the .proto contract of a gRPC service so it stays readable, validates its input and can change for years without breaking a client.
 
-On the web: https://initializer.pyahu.io/guides/protobuf-contracts/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/protobuf-contracts/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 Three teams call the orders service. Each copied `orders.proto` into its own repository a year ago, and now each
 copy is a little different. `GetOrder` returns an `Order` directly, so there is no room to add the warnings field
@@ -47,7 +47,7 @@ plugin does not compile them again.
 ### Do this
 
 1. Give the service a contract project, a small Java library next to it. In a monorepo it is
-   `verticals/<vertical>/api/` ([Monorepos, step 4](https://initializer.pyahu.io/guides/monorepo/#mono-contracts)).
+   `verticals/<vertical>/api/` ([Monorepos, step 4](https://guides.pyahu.io/guides/monorepo/#mono-contracts)).
 2. Put the files under `src/main/proto`, in folders that match their package (step 2).
 3. Apply `java-library` and `com.google.protobuf` there, and set the compiler and the gRPC generator to the
    versions Spring Boot's BOM manages, so the contract and the services use the same Protocol Buffers:
@@ -72,7 +72,7 @@ plugin does not compile them again.
   `src/main/proto`, as in a project of one service from start.pyahu.io, whose frontend generates its TypeScript from
   them. Move them out when the first other service needs them.
 - Clients in other languages need the contract too: they generate their own code from the same files, as
-  [gRPC behind a Next.js frontend](https://initializer.pyahu.io/guides/grpc-frontend/#gweb-codegen) does for TypeScript.
+  [gRPC behind a Next.js frontend](https://guides.pyahu.io/guides/grpc-frontend/#gweb-codegen) does for TypeScript.
 
 ## 2. How should I name packages, services and messages?
 
@@ -274,7 +274,7 @@ will notice.
 1. List the codes and reasons in the comment above each method.
 2. Use one `domain` per service, such as `orders.shop.example.com`.
 3. Add new reasons when you need them. Never rename or reuse one.
-4. Return them from the server as the [gRPC services guide, step 6](https://initializer.pyahu.io/guides/grpc/#grpc-status) shows.
+4. Return them from the server as the [gRPC services guide, step 6](https://guides.pyahu.io/guides/grpc/#grpc-status) shows.
 
 ### When this is not for you
 
@@ -318,7 +318,7 @@ field names travel too: Buf calls `WIRE_JSON` the minimum then.
    buf breaking api --against ".git#ref=$BASE_SHA,subdir=api"
    ```
 4. Remove the field only once no client reads it. That change fails the check: approve it explicitly, as the
-   [Monorepos guide, step 4](https://initializer.pyahu.io/guides/monorepo/#mono-contracts) does, and reserve both its number and its name:
+   [Monorepos guide, step 4](https://guides.pyahu.io/guides/monorepo/#mono-contracts) does, and reserve both its number and its name:
 
    ```proto
    reserved 4;

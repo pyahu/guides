@@ -71,7 +71,7 @@ What the runs showed:
   Caching is better known: 15 of 16 against 10 of 16.
 - **A name an agent cannot guess breaks a change.** `AGENTS.md` now lists the stack file's keys, and
   `pyahu validate` (CLI 0.19.0) names the fix; a Claude Code hook that runs it turned a `valkey:` into `redis:` in
-  the same turn ([AI coding agents](https://initializer.pyahu.io/agents/)).
+  the same turn ([AI coding agents](https://guides.pyahu.io/agents/)).
 
 Limits: exploratory and file-only, with no build or runtime test; nine checklist items chosen by us and rated
 repeatedly, not 36 independent items; two runs per cell; round 1 ran before `AGENTS.md` named the stack file's

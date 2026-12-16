@@ -1,4 +1,4 @@
-# Every version of the build, from baseline v0.1-b10 of the Pyahu Initializer.
+# Every version of the build, from baseline v0.1-b10 of Pyahu Start.
 [versions]
 spring-boot = "4.2.0"
 spring-modulith = "2.2.0"

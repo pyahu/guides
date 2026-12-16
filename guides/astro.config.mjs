@@ -4,7 +4,7 @@ import starlight from "@astrojs/starlight";
 import starlightLlmsTxt from "starlight-llms-txt";
 import { readFileSync } from "node:fs";
 
-const site = "https://initializer.pyahu.io";
+const site = "https://guides.pyahu.io";
 
 // The parts and their guides, in the order of the guides index page. llms.txt links each guide to its Markdown
 // copy (src/pages/guides/[slug].md.ts) and offers one file per part.
@@ -33,17 +33,17 @@ export default defineConfig({
   integrations: [
     sitemap({ filter: url => !new URL(url).pathname.startsWith("/feedback/") }),
     starlight({
-      title: "Pyahu Initializer",
-      description: "Production practices for Java services with Spring Boot and a generator for tested starter projects.",
+      title: "Pyahu Guides",
+      description: "Practical guides to Spring Boot, Next.js, security and Kubernetes with tested examples from Pyahu Start.",
       // The site's card when a page is shared; Starlight already sets twitter:card to summary_large_image.
       head: [
-        { tag: "script", attrs: { src: "/signals-v1.js", defer: true } },
+        { tag: "script", attrs: { src: "/signals-v2.js", defer: true } },
         { tag: "meta", attrs: { property: "og:image", content: `${site}/og.png` } },
         { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
         { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-        { tag: "meta", attrs: { property: "og:image:alt", content: "Pyahu Initializer: production Java, explained, then generated" } },
+        { tag: "meta", attrs: { property: "og:image:alt", content: "Pyahu Guides: engineering decisions, explained" } },
       ],
-      logo: { src: "./src/assets/mark.svg", alt: "Pyahu Initializer", replacesTitle: false },
+      logo: { src: "./src/assets/mark.svg", alt: "Pyahu Guides", replacesTitle: false },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/pyahu/initializer" }],
       // The header also links the hub of every Pyahu Community project's docs, as visible text.

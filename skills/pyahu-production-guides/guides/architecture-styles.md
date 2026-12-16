@@ -4,14 +4,14 @@
 
 Hexagonal, DDD layered, classic layered, Onion, Clean, vertical slice, BCE and MVC, compared on one scenario and on their consequences.
 
-On the web: https://initializer.pyahu.io/guides/architecture-styles/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/architecture-styles/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 Every team meeting about architecture ends the same way. One person draws hexagons, another draws circles, a third
 says "we just need controllers, services and repositories". Each picture looks reasonable and nobody can say what
 would actually change in the code.
 
 This guide compares eight styles on the same small problem and on what each one costs when the code changes. It
-explains; it does not generate. For the two styles Pyahu Initializer generates,
+explains; it does not generate. For the two styles Pyahu Start generates,
 hexagonal and domain-driven design (DDD) layered, read [Architecture: hexagonal and DDD layered](architecture.md).
 
 ## What you'll learn
@@ -201,7 +201,7 @@ brings you back toward the other styles.
 ### When this is not for you
 
 - Rules shared by many requests: they get copied or pulled into a common layer anyway.
-- You want a generated starting point: the Initializer has none for this style.
+- You want a generated starting point: Pyahu Start has none for this style.
 
 ## 7. What are BCE and MVC and are they service architectures?
 
@@ -272,7 +272,7 @@ The eight styles side by side, for the same scenario.
 | BCE | A design method | Control objects | Yes, if entities are plain | Low | You need a package layout |
 | MVC | A UI pattern | Not its concern | Not its concern | Low | You are designing a backend |
 
-### What the Initializer offers
+### What Pyahu Start offers
 
 - Hexagonal and DDD layered, inverted, are generated and checked by tests.
 - Classic layered, organised by capability, is explained here and not generated.

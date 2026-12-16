@@ -7,7 +7,7 @@ import { resolve } from "node:path";
 export const skillDir = resolve(process.cwd(), "../skills/pyahu-production-guides");
 
 const index =
-  "> Every Pyahu Initializer guide: https://initializer.pyahu.io/llms.txt. " +
+  "> Pyahu Guides: https://guides.pyahu.io/llms.txt. " +
   "Every Pyahu Community project: https://pyahu.io/llms.txt.\n\n";
 
 export function skillMarkdown(file: string): Response {

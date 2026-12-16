@@ -4,7 +4,7 @@
 
 What to test at each layer and with which tool, from fast domain tests to tests against the built image.
 
-On the web: https://initializer.pyahu.io/guides/testing/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/testing/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 The build takes twelve minutes and half of that is tests that start the whole application to check one `if`. A
 change to a controller breaks a test about the database. A bug still reaches production, because the one thing
@@ -144,7 +144,7 @@ The jMolecules rule fails when a port depends on an adapter. Your own ArchUnit r
 1. Add `spring-modulith-starter-test`, `archunit-junit5` and `jmolecules-archunit`.
 2. Write one test that calls `ApplicationModules.of(Application.class).verify()`.
 3. Add an ArchUnit test class. For hexagonal, use the jMolecules rule; for DDD layered, write the layer rules
-   yourself, as in [step 4 of the architecture guide](https://initializer.pyahu.io/guides/architecture/#arch-ddd-layered). Add a rule for
+   yourself, as in [step 4 of the architecture guide](https://guides.pyahu.io/guides/architecture/#arch-ddd-layered). Add a rule for
    anything else the checks miss, such as what the domain may depend on.
 4. Run both in the normal build. The [architecture guide](architecture.md) explains the rules themselves.
 

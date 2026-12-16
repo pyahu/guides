@@ -279,7 +279,7 @@ export function Starter({
             {monorepo
               ? 'Spring Boot verticals in one Gradle build that keeps them apart, with build-logic, contracts, images and CI, as the '
               : 'Spring Boot with build, contract, telemetry, image, manifests and CI, as the '}
-            <a href={monorepo ? 'https://initializer.pyahu.io/guides/monorepo/' : 'https://initializer.pyahu.io/guides/'}>
+            <a href={monorepo ? 'https://guides.pyahu.io/guides/monorepo/' : 'https://guides.pyahu.io/guides/'}>
               {monorepo ? 'monorepo guide' : 'guides'}
             </a>{' '}
             do it.

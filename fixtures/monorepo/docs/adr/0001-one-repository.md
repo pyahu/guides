@@ -9,7 +9,7 @@ contract and the vertical that reads it.
 
 ## Decision
 
-Keep them in one repository and one Gradle build, as the Pyahu Initializer's monorepo guide describes. Each
+Keep them in one repository and one Gradle build, as the Pyahu monorepo guide describes. Each
 vertical owns its code, contract, database, image and deployment; they share build rules, versions, libraries and
 contracts only, and the build enforces it.
 

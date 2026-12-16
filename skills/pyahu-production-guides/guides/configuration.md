@@ -4,7 +4,7 @@
 
 Typed settings that fail fast, one source per kind of value and secrets that never show up in logs or manifests.
 
-On the web: https://initializer.pyahu.io/guides/configuration/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/configuration/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 A typo in a ConfigMap key matches no property, so the default quietly wins. A missing secret leaves the text
 `${payment-api-key}` in a request header. A property that only exists in `application-prod.yaml` was never run
@@ -296,7 +296,7 @@ Manifests leak too. A secret written as a literal `env.value` shows up in `kubec
 2. If you must show values, add a `SanitizingFunction` bean, such as
    `SanitizingFunction.sanitizeValue().ifLikelySensitive()`.
 3. Never expose `env`, `configprops` or `heapdump` on the public port. Keep Actuator on its own port, as in the
-   [observability guide](https://initializer.pyahu.io/guides/observability/#obs-actuator).
+   [observability guide](https://guides.pyahu.io/guides/observability/#obs-actuator).
 4. Give secrets to the pod as files (step 5) or at least through `secretKeyRef`, never as `env.value`.
 5. Add a CI check that fails on a literal `value:` under `env:` whose name contains password, secret, token or key.
 

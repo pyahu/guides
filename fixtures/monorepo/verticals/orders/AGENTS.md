@@ -6,12 +6,12 @@ Read the root `AGENTS.md` first: its rules hold here.
 
 - **Architecture: Hexagonal.** `ArchitectureTest` keeps each layer to what it may use, and
   `ModulithTest` keeps one capability to the public API of another
-  ([Architecture](https://initializer.pyahu.io/guides/architecture/#arch-hexagonal)).
+  ([Architecture](https://guides.pyahu.io/guides/architecture/#arch-hexagonal)).
 - **Service: `service/`.** Its code, its image (`Dockerfile`), its manifests (`deploy/`) and its smoke test
   (`ci/smoke.sh`). Its local dependencies are in the root `pyahu.yaml`.
 - **gRPC contract: `api/src/main/proto/io/pyahu/fixture/orders/v1/ping_service.proto`.** Change it first: the build generates the base classes the
   gRPC services implement, in `io.pyahu.fixture.api.orders.v1`, and the stubs other verticals call. CI runs `buf lint`,
-  `buf format` and `buf breaking` on it ([Protobuf contracts](https://initializer.pyahu.io/guides/protobuf-contracts/)).
+  `buf format` and `buf breaking` on it ([Protobuf contracts](https://guides.pyahu.io/guides/protobuf-contracts/)).
 - **REST contract: `api/src/main/openapi/orders.yaml`.** Change it first: the build generates the interfaces the
   controllers implement, in `io.pyahu.fixture.api.orders`, and other verticals call the same interfaces.
 - **Never depend on another vertical** other than through its `api` project.

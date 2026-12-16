@@ -7,13 +7,13 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const canonical = new URL("/", "https://initializer.pyahu.io");
+const canonical = new URL("/", "https://guides.pyahu.io");
 const image = new URL("/og.png", canonical);
 // The project for search engines: its name, code, license and publisher (schema.org).
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
-  name: "Pyahu Initializer",
+  name: "Pyahu Guides",
   description,
   url: canonical.href,
   subjectOf: { "@type": "WebPage", url: new URL("/guides/", canonical).href },
@@ -26,7 +26,7 @@ const structuredData = {
 <!doctype html>
 <html lang="en">
   <head>
-    <script is:inline defer src="/signals-v1.js"></script>
+    <script is:inline defer src="/signals-v2.js"></script>
     <link rel="help" type="text/plain" href="/llms.txt" title="Documentation index for AI tools" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,11 +39,11 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content="Pyahu Initializer" />
+    <meta property="og:site_name" content="Pyahu Guides" />
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pyahu Initializer: production Java, explained, then generated" />
+    <meta property="og:image:alt" content="Pyahu Guides: engineering decisions, explained" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{title}</title>
@@ -55,12 +55,12 @@ const structuredData = {
         <div class="brand">
           <a href="https://pyahu.io/"><img src="/pyahu-logo.svg" alt="Pyahu" width="96" height="30" /></a>
           <span aria-hidden="true">/</span>
-          <a href="/">initializer</a>
+          <a href="/">guides</a>
         </div>
         <nav aria-label="Main">
           <a href="https://pyahu.io/docs">Search all docs</a>
           <a href={structuredData.codeRepository}>GitHub</a>
-          <a href="/guides/">Guides <span aria-hidden="true">→</span></a>
+          <a href="https://start.pyahu.io/">Start a project <span aria-hidden="true">→</span></a>
         </nav>
       </div>
     </header>

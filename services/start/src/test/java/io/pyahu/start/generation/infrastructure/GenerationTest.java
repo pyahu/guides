@@ -130,7 +130,7 @@ class GenerationTest {
             }
         });
         String releaseNotes =
-                "https://initializer.pyahu.io/releases/#" + baseline.id().replace('.', '-');
+                "https://guides.pyahu.io/releases/#" + baseline.id().replace('.', '-');
         assertThat(files.get("README.md")).contains("(" + releaseNotes + ")");
         assertThat(files.get("AGENTS.md")).contains("(" + releaseNotes + ")");
         boolean postgres = options.get("database").equals("postgres");

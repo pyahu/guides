@@ -4,7 +4,7 @@
 
 Connection pools, timeouts, roles, migrations and tests for a Spring Boot service on PostgreSQL.
 
-On the web: https://initializer.pyahu.io/guides/database/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/database/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 You deploy on a Friday afternoon. Halfway through the rollout the new pods stop getting ready and PostgreSQL
 answers `FATAL: sorry, too many clients already`. Nothing changed in the database. The deployment itself used up

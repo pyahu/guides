@@ -4,7 +4,7 @@
 
 Choose components, change a theme and test an accessible Next.js screen without rebuilding the design system.
 
-On the web: https://initializer.pyahu.io/guides/frontend-design-system/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/frontend-design-system/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -33,7 +33,7 @@ A sortable table also needs sort state and an accessible name for each control.
 2. In a single service, use the bundled stylesheet and native HTML for simple controls. In the portal,
    compose `AppShell`, `PageHeader` and `DataState` from `@pyahu/react` in `packages/platform-ui`.
 3. Keep order-specific fields in the Orders app. For complex widgets, use an existing integration.
-   A table can use TanStack Table for sorting without changing [how data is fetched](https://initializer.pyahu.io/guides/nextjs/#next-caching).
+   A table can use TanStack Table for sorting without changing [how data is fetched](https://guides.pyahu.io/guides/nextjs/#next-caching).
 
 ### When this is not for you
 
@@ -92,7 +92,7 @@ an empty response looks identical to a failed request.
 1. Open a row on a phone-sized viewport. Zoom in and tab through the actions. Keep the primary action reachable.
 2. Exercise loading, empty, forbidden and unavailable states. Show a recovery action only when the user can take it.
 3. Run `npm run verify` and the browser suite. In the single-service starter, review the first-load
-   script budget in [Next.js](https://initializer.pyahu.io/guides/nextjs/#next-kubernetes) before adding a rich editor or chart.
+   script budget in [Next.js](https://guides.pyahu.io/guides/nextjs/#next-kubernetes) before adding a rich editor or chart.
 
 ### When this is not for you
 

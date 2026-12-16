@@ -173,7 +173,7 @@ For a library default, cite its official documentation instead of reproducing it
 
 ## Baselines
 
-The process, step by step, is public at https://initializer.pyahu.io/maintenance/. Renovate
+The process, step by step, is public at https://guides.pyahu.io/maintenance/. Renovate
 (`renovate.json`) opens pull requests for tooling only; baseline and toolchain updates wait on the
 Dependency Dashboard.
 
@@ -189,7 +189,7 @@ of the Pyahu CLI; nothing resolves it automatically.
 
 A release is a baseline revision with its notes, and its git tag has the same name (`v0.1-b3`). `data/releases.yaml`
 has one entry per release, newest first, down to an `initial` entry that only keeps its pins. `guidekit generate`
-writes the [Release notes](https://initializer.pyahu.io/releases/) page, the Agent Skill's `releases.md`, the GitHub
+writes the [Release notes](https://guides.pyahu.io/releases/) page, the Agent Skill's `releases.md`, the GitHub
 release bodies in `releases/` and the snapshot `data/baselines/<active>.yaml`; the version table always comes from
 two snapshots, never from text.
 
@@ -369,7 +369,7 @@ same ref.
 | `start.yml` | the Initializer: build, image, smoke, then the 16 combinations with gRPC, three with REST, two with Docker Compose and five with Helm or Azure Pipelines through their own CI, every chart against its overlays, and one local stack with each | no |
 | `links.yml` | online: external links, BOM pins, `npm audit` of the site; also every Monday | no |
 
-The site is published at https://initializer.pyahu.io by Cloudflare Workers Builds (root directory `guides`,
+The site is published at https://guides.pyahu.io by Cloudflare Workers Builds (root directory `guides`,
 branch `main`, `NODE_VERSION=24.22.3`). Its deploy command, `npm run deploy`, first runs `publication:check`,
 which waits up to 30 minutes for successful Guides and fixture runs whose inputs match the commit and refuses a
 dirty checkout or a commit superseded on `main`. `guides/wrangler.jsonc` declares the Worker and its domain; the

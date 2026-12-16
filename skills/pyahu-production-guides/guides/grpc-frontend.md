@@ -4,7 +4,7 @@
 
 Let the Next.js server call your gRPC services with typed clients, the user's token, deadlines, readable errors and live updates, while the browser never speaks gRPC.
 
-On the web: https://initializer.pyahu.io/guides/grpc-frontend/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/grpc-frontend/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -50,7 +50,7 @@ change it and both run on the server.
 
 1. Call the services only from server code: Server Components, Server Actions and Route Handlers.
 2. Keep the session in an `httpOnly` cookie and the tokens on the server
-   ([Next.js next to the service, step 3](https://initializer.pyahu.io/guides/nextjs/#next-auth)).
+   ([Next.js next to the service, step 3](https://guides.pyahu.io/guides/nextjs/#next-auth)).
 3. Reach the services by their cluster names. They need no public route, no CORS and no gRPC-Web proxy.
 
 ### When this is not for you
@@ -82,7 +82,7 @@ you copies that drift. The first sign is a field that is always empty.
 1. Add `@bufbuild/buf` and `@bufbuild/protoc-gen-es` as exact dev dependencies, and `@bufbuild/protobuf`,
    `@connectrpc/connect` and `@connectrpc/connect-node` as dependencies.
 2. Add a `buf.gen.yaml` to the frontend that reads the contract project in the same repository, here the
-   vertical's `api/` next to its `web/` ([Monorepos, step 2](https://initializer.pyahu.io/guides/monorepo/#mono-layout)):
+   vertical's `api/` next to its `web/` ([Monorepos, step 2](https://guides.pyahu.io/guides/monorepo/#mono-layout)):
 
    ```yaml
    version: v2
@@ -102,7 +102,7 @@ you copies that drift. The first sign is a field that is always empty.
 3. Commit `src/gen`. In CI, run `npx buf generate` and fail when
    `git status --porcelain --untracked-files=all -- src/gen` prints anything, so a stale or missing file fails the
    build, the same rule as for OpenAPI types
-   ([Next.js next to the service, step 2](https://initializer.pyahu.io/guides/nextjs/#next-typed-client)). Where the CI container has no git,
+   ([Next.js next to the service, step 2](https://guides.pyahu.io/guides/nextjs/#next-typed-client)). Where the CI container has no git,
    generate into another folder with `npx buf generate -o <folder>` and compare it with `diff -r`.
 4. Do not set `import_extension=js`: Next.js does not resolve a `.js` import to a `.ts` file.
 
@@ -155,7 +155,7 @@ The transport is shared by every user, so the token cannot live in it. It belong
 2. Export functions like `getOrder` that check the session and return plain data, the data access layer Next.js
    recommends. Pages and actions call those, never the client.
 3. Read the service URL from a server environment variable at run time, never a `NEXT_PUBLIC_` one
-   ([Next.js next to the service, step 4](https://initializer.pyahu.io/guides/nextjs/#next-env)).
+   ([Next.js next to the service, step 4](https://guides.pyahu.io/guides/nextjs/#next-env)).
 4. Keep the default Node.js runtime: the transport needs `node:http2`, which the Edge runtime does not have.
 
 ### When this is not for you
@@ -177,7 +177,7 @@ request, and the service may still be working on an answer nobody will read.
 
 Connect sends the timeout in `grpc-timeout`. The Java handler can still be running after the caller
 receives `DEADLINE_EXCEEDED`. Check for cancellation and pass the remaining time to downstream calls
-as shown in [gRPC services, step 5](https://initializer.pyahu.io/guides/grpc/#grpc-deadlines). A timeout does not roll back a write.
+as shown in [gRPC services, step 5](https://guides.pyahu.io/guides/grpc/#grpc-deadlines). A timeout does not roll back a write.
 
 ### Do this
 
@@ -207,7 +207,7 @@ For Server Actions, its docs say to return expected errors as values instead of 
 with `useActionState`.
 
 For a read, the starter maps `Unauthenticated`, `PermissionDenied` and `DeadlineExceeded` in
-`src/api/ping.ts` to the [same page states as REST](https://initializer.pyahu.io/guides/nextjs/#next-typed-client). The transport owns
+`src/api/ping.ts` to the [same page states as REST](https://guides.pyahu.io/guides/nextjs/#next-typed-client). The transport owns
 the deadline. The page decides whether to offer sign-in or a retry.
 
 ### Do this
@@ -288,7 +288,7 @@ works locally disconnects every 15 seconds in production, and every reconnect op
    ```
 
    `timeoutMs: 0` turns off the default deadline for this call; the service ends the stream after a fixed time
-   ([gRPC services, step 7](https://initializer.pyahu.io/guides/grpc/#grpc-streaming)).
+   ([gRPC services, step 7](https://guides.pyahu.io/guides/grpc/#grpc-streaming)).
 2. When events can be minutes apart, let the service send a heartbeat message on the stream and forward it as a
    comment line, `: ping`, so idle timers along the way do not close the connection.
 3. Set a request timeout for the stream's route on the gateway, such as `timeouts.request` on the Gateway API
@@ -309,7 +309,7 @@ pod. Balance per request with a service mesh, or make the service close old conn
 ### What's going on
 
 The Kubernetes Service balances connections, not calls, the same problem as between Java services
-([gRPC services, step 9](https://initializer.pyahu.io/guides/grpc/#grpc-load-balancing)). The Java client fixes it with `round_robin` over a
+([gRPC services, step 9](https://guides.pyahu.io/guides/grpc/#grpc-load-balancing)). The Java client fixes it with `round_robin` over a
 headless Service. The Connect transport cannot: it has no name resolver or load balancer, so it opens one
 connection to one address.
 
@@ -347,7 +347,7 @@ const tracing: Interceptor = (next) => (req) => {
 ### What's going on
 
 The Next.js server starts a trace for each request
-([Next.js next to the service, step 8](https://initializer.pyahu.io/guides/nextjs/#next-tracing)). Its built-in spans cover `fetch`. The
+([Next.js next to the service, step 8](https://guides.pyahu.io/guides/nextjs/#next-tracing)). Its built-in spans cover `fetch`. The
 Connect transport uses Node's `http2` module, which the OpenTelemetry HTTP instrumentation does not patch, so the
 call leaves without a `traceparent` header and the service starts a new, unrelated trace. A service mesh does not
 fix this: its proxy sees the call leave but cannot tell which incoming request caused it, so the application has to

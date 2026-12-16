@@ -1,4 +1,4 @@
-# Every version of the build, from baseline [[baseline]] of the Pyahu Initializer.
+# Every version of the build, from baseline [[baseline]] of Pyahu Start.
 [versions]
 [[#versions]]
 [[alias]] = "[[version]]"

@@ -4,7 +4,7 @@
 
 Follow an OpenID Connect sign-in from ZITADEL to a server-side portal session and test logout across Next.js apps.
 
-On the web: https://initializer.pyahu.io/guides/portal-authentication/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/portal-authentication/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -29,7 +29,7 @@ PKCE binds the code to its verifier. State binds the response to the login attem
 
 ### Do this
 
-1. Start the [portal workspace](https://initializer.pyahu.io/guides/frontend-portal/#zone-split) with the generated README.
+1. Start the [portal workspace](https://guides.pyahu.io/guides/frontend-portal/#zone-split) with the generated README.
    Use Pyahu CLI 0.21.0 or later locally. The web client returns to `https://localhost:3443/api/auth/callback/oidc`.
 2. For deployment, register the exact public HTTPS callback, set `BETTER_AUTH_URL` to the portal origin
    and keep the client secret on the portal server. Use a separate client for each environment.
@@ -38,7 +38,7 @@ PKCE binds the code to its verifier. State binds the response to the login attem
 
 ### When this is not for you
 
-- For a single Next.js service, follow [the single-app flow](https://initializer.pyahu.io/guides/nextjs/#next-auth).
+- For a single Next.js service, follow [the single-app flow](https://guides.pyahu.io/guides/nextjs/#next-auth).
 - A machine calling an API needs a workload identity. It has no interactive browser callback.
 
 ## 2. Where do tokens live when several apps share a session?

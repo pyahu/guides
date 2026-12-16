@@ -4,7 +4,7 @@
 
 Choose between Spring Data JDBC, JPA and jOOQ and use each one well in production.
 
-On the web: https://initializer.pyahu.io/guides/jpa-and-jooq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/jpa-and-jooq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -85,7 +85,7 @@ must stay off. Spring Boot 4.2.0 defaults `ddl-auto` to `none` unless the databa
 
 ### Do this
 
-1. Let Liquibase own the schema ([database guide, step 5](https://initializer.pyahu.io/guides/database/#db-migrations)).
+1. Let Liquibase own the schema ([database guide, step 5](https://guides.pyahu.io/guides/database/#db-migrations)).
 2. Set `spring.jpa.hibernate.ddl-auto: validate`, so the app fails at startup when entities and tables disagree.
 3. Change entities only inside a transaction that means to write them; mark read paths
    `@Transactional(readOnly = true)`.

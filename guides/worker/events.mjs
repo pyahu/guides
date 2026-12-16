@@ -1,6 +1,10 @@
 import data from "../src/generated/guides.json" with { type: "json" };
 
 const sites = new Map([
+  // Stable dimensions keep the historical reports comparable across domain changes.
+  ["https://guides.pyahu.io", "initializer"],
+  ["https://tools.pyahu.io", "toolchain"],
+  ["https://k8s.pyahu.io", "ocf"],
   ["https://pyahu.io", "home"],
   ["https://initializer.pyahu.io", "initializer"],
   ["https://toolchain.pyahu.io", "toolchain"],
@@ -24,7 +28,14 @@ function valid(site, page, event) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith("/events/v1/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/events/v1/")) {
+      // Old pages pin the original cross-origin script with subresource integrity.
+      if (url.hostname === "initializer.pyahu.io" && url.pathname !== "/signals-v1.js") {
+        url.hostname = "guides.pyahu.io";
+        return Response.redirect(url, 308);
+      }
+      return env.ASSETS.fetch(request);
+    }
     if (request.method !== "POST") return new Response(null, { status: 405 });
     const origin = request.headers.get("Origin");
     const site = sites.get(origin);

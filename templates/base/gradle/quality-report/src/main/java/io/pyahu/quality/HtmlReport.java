@@ -57,7 +57,7 @@ final class HtmlReport {
 
         h.append("<footer><p>Written by the build on every run: <code>build/reports/pyahu/quality.html</code>, with the same ")
                 .append("data for tools and AI agents in <a href=\"quality.json\">quality.json</a>.</p>")
-                .append("<p><a href=\"https://initializer.pyahu.io/quality/\">Pyahu Initializer: the quality checks</a></p></footer>\n")
+                .append("<p><a href=\"https://guides.pyahu.io/quality/\">Pyahu Start: the quality checks</a></p></footer>\n")
                 .append("</div>\n</body>\n</html>\n");
         return h.toString();
     }

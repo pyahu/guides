@@ -4,7 +4,7 @@
 
 Call other services from Spring Boot 4.2 with timeouts, bounded retries and a limit per downstream service.
 
-On the web: https://initializer.pyahu.io/guides/http-clients/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/http-clients/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 The payments service did not go down. It just got slow. Within a minute your own service stops answering: every
 request is stuck waiting on payments and the retries you added to be safe triple the load on a service that is
@@ -318,7 +318,7 @@ This section lists where each step lands.
   `redirects: dont-follow` per group (steps 1 and 2).
 - Histograms for `http.client.requests` (step 8).
 - `spring.http.serviceclient.<group>.ssl.bundle` when a downstream system requires mTLS.
-  [Security hardening, step 9](https://initializer.pyahu.io/guides/security/#sec-tls) explains SSL bundles and why a renewed client
+  [Security hardening, step 9](https://guides.pyahu.io/guides/security/#sec-tls) explains SSL bundles and why a renewed client
   certificate needs a pod restart.
 
 ### In the code

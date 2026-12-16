@@ -14,7 +14,7 @@ projects get.
 
 ## Unreleased, on start.pyahu.io now
 
-A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System and follows the system theme. The styles and fonts ship with the project and need no private registry. The exported stylesheet carries its SHA-256. Invalid REST responses log only the failed check. The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load. In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal, sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo. Use Pyahu CLI 0.21.0 or later for the portal. Users and access now writes directly to ZITADEL. Grant portal.manage only to designated project owners. The local CLI seeds the developer once. Apply the session migration, regenerate session types and update clients to use the provider subject as userId. Before upgrading an existing portal, recreate its grants in ZITADEL, set OIDC_ORGANIZATION_ID on the portal and web services, and remove PORTAL_BOOTSTRAP_ISSUER and PORTAL_BOOTSTRAP_SUBJECT. Local permission rows no longer grant access. See the Frontend and Security guides. The service now waits up to 2 seconds for ZITADEL UserInfo within the portal's 2.5 second deadline. The checklist distinguishes issuer-specific permissions and the rules for each architecture.
+Pyahu Start now links generated projects to guides.pyahu.io. Existing guide URLs remain valid. A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends coding tools to the root `AGENTS.md` and the frontend's guides, and holds the block `next dev` writes for AI coding agents, so running the frontend no longer leaves a new file in the working tree. The sample page uses the Pyahu Design System and follows the system theme. The styles and fonts ship with the project and need no private registry. The exported stylesheet carries its SHA-256. Invalid REST responses log only the failed check. The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load. In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal, sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo. Use Pyahu CLI 0.21.0 or later for the portal. Users and access now writes directly to ZITADEL. Grant portal.manage only to designated project owners. The local CLI seeds the developer once. Apply the session migration, regenerate session types and update clients to use the provider subject as userId. Before upgrading an existing portal, recreate its grants in ZITADEL, set OIDC_ORGANIZATION_ID on the portal and web services, and remove PORTAL_BOOTSTRAP_ISSUER and PORTAL_BOOTSTRAP_SUBJECT. Local permission rows no longer grant access. See the Frontend and Security guides. The service now waits up to 2 seconds for ZITADEL UserInfo within the portal's 2.5 second deadline. The checklist distinguishes issuer-specific permissions and the rules for each architecture.
 
 ### Upgrade a project generated on v0.1-b10
 
@@ -26,7 +26,7 @@ A project with the Next.js frontend gets `frontends/web/AGENTS.md`: it sends cod
 - Files: `frontends/web/AGENTS.md`
 - Needed when: `test -d frontends/web && ! grep -q 'Read the root' frontends/web/AGENTS.md 2>/dev/null`
 - Check: `grep -q 'Read the root' frontends/web/AGENTS.md && grep -q 'BEGIN:nextjs-agent-rules' frontends/web/AGENTS.md`
-- Why: [Next.js next to the service](https://initializer.pyahu.io/guides/nextjs/)
+- Why: [Next.js next to the service](https://guides.pyahu.io/guides/nextjs/)
 
 Take `frontends/web/AGENTS.md` from a project generated again on start.pyahu.io with the same options. If
 `next dev` already wrote one, replace it: the new file keeps the same block between the
@@ -39,7 +39,7 @@ Take `frontends/web/AGENTS.md` from a project generated again on start.pyahu.io 
 - Files: `Dockerfile`, `verticals/*/service/Dockerfile`
 - Needed when: `for f in Dockerfile verticals/*/service/Dockerfile; do test -f "$f" && ! grep -q 'libc6=2.39-0ubuntu8.13' "$f" && exit 0; done; exit 1`
 - Check: `for f in Dockerfile verticals/*/service/Dockerfile; do test -f "$f" || continue; grep -q 'libc6=2.39-0ubuntu8.13' "$f" || exit 1; done`
-- Why: [The container image and supply chain](https://initializer.pyahu.io/guides/container-image/)
+- Why: [The container image and supply chain](https://guides.pyahu.io/guides/container-image/)
 
 The JRE image of the baseline carries glibc 2.39-0ubuntu8.12, which has a fixed high vulnerability
 (CVE-2026-136270), so the image scan fails. In each Dockerfile, right after `FROM ... AS runtime`, add:
@@ -59,7 +59,7 @@ RUN apt-get update \
 - Files: `frontends/web/Dockerfile`
 - Needed when: `test -f frontends/web/Dockerfile && ! grep -q 'passwd=1:4.17.5-0+deb13u1' frontends/web/Dockerfile`
 - Check: `grep -q 'libc6=2.41-12+deb13u6' frontends/web/Dockerfile && grep -q 'libssl3t64=3.5.10-1~deb13u1' frontends/web/Dockerfile && grep -q 'login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1' frontends/web/Dockerfile`
-- Why: [Next.js next to the service](https://initializer.pyahu.io/guides/nextjs/)
+- Why: [Next.js next to the service](https://guides.pyahu.io/guides/nextjs/)
 
 The runtime needs fixes for glibc, OpenSSL and shadow (CVE-2026-136270, CVE-2026-107494,
 CVE-2026-124709, CVE-2026-150246). In `frontends/web/Dockerfile`, add these packages
@@ -115,7 +115,7 @@ Generate the project again on start.pyahu.io with the same options and take from
 - Files: `README.md`, `AGENTS.md`
 - Needed when: `test -f pyahu.yaml && ! grep -q 'pyahu validate' AGENTS.md`
 - Check: `grep -q 'pyahu validate' AGENTS.md && pyahu validate`
-- Why: [Local development, step 2](https://initializer.pyahu.io/guides/local-development/#local-stack)
+- Why: [Local development, step 2](https://guides.pyahu.io/guides/local-development/#local-stack)
 
 Install the Pyahu CLI 0.19.0 or later: the Pyahu Toolchain's `cloud` profile from release 1.1.2 has it, or
 `mise use -g github:pyahu/cli@0.19.0`. In `README.md` and `AGENTS.md`, replace `0.18.0 or later` with
@@ -152,7 +152,7 @@ A generated project runs its service in the local cluster with its own manifests
 - Files: `pyahu.yaml`, `deploy/apply.sh`, `deploy/overlays/local/kustomization.yaml`, `deploy/overlays/local/Dockerfile`, `deploy/overlays/local/deploy.sh`, `mise.toml`
 - Needed when: `test -f pyahu.yaml && test ! -f deploy/overlays/local/deploy.sh`
 - Check: `test -x deploy/overlays/local/deploy.sh && grep -q 'registry:' pyahu.yaml && grep -q 'local)' deploy/apply.sh`
-- Why: [Local development, step 11](https://initializer.pyahu.io/guides/local-development/#local-kubernetes)
+- Why: [Local development, step 11](https://guides.pyahu.io/guides/local-development/#local-kubernetes)
 
 Install the Pyahu CLI 0.18.0 or later. Generate the project again on start.pyahu.io with the same options and
 take from it:
@@ -173,7 +173,7 @@ The registry belongs to the cluster, so recreate it once: `pyahu down`, then `mi
 - Files: `pyahu.yaml`, `mise.toml`, `verticals/<vertical>/service/deploy/apply.sh`, `verticals/<vertical>/service/deploy/overlays/local/`
 - Needed when: `test -f pyahu.yaml && ! grep -q 'registry:' pyahu.yaml`
 - Check: `grep -q 'registry:' pyahu.yaml && grep -q 'cluster:deploy:' mise.toml`
-- Why: [Local development, step 11](https://initializer.pyahu.io/guides/local-development/#local-kubernetes)
+- Why: [Local development, step 11](https://guides.pyahu.io/guides/local-development/#local-kubernetes)
 
 Install the Pyahu CLI 0.18.0 or later. Generate the monorepo again on start.pyahu.io with the same name,
 group and verticals and take from it:
@@ -196,7 +196,7 @@ The registry belongs to the cluster, so recreate it once: `pyahu down`, then
 
 ### Guide steps that changed
 
-- [Local development, step 11](https://initializer.pyahu.io/guides/local-development/#local-kubernetes): Step 11 runs the service in the local cluster with `mise run cluster:deploy`: a registry next to the cluster, a `local` overlay of the service's own manifests applied by `deploy/apply.sh`, the same issuer inside the cluster and the roles as Secrets. The frontend stays on the laptop.
+- [Local development, step 11](https://guides.pyahu.io/guides/local-development/#local-kubernetes): Step 11 runs the service in the local cluster with `mise run cluster:deploy`: a registry next to the cluster, a `local` overlay of the service's own manifests applied by `deploy/apply.sh`, the same issuer inside the cluster and the roles as Secrets. The frontend stays on the laptop.
 
 ### Other changes
 
@@ -220,7 +220,7 @@ A generated project runs its inner loop with one command (ADR 0008): `mise run d
 - Files: `mise.toml`, `build.gradle.kts`, `src/main/resources/logback-spring.xml`
 - Needed when: `test ! -f mise.toml`
 - Check: `test -f mise.toml && grep -q 'port = 5005' build.gradle.kts`
-- Why: [Local development, step 9](https://initializer.pyahu.io/guides/local-development/#local-tasks)
+- Why: [Local development, step 9](https://guides.pyahu.io/guides/local-development/#local-tasks)
 
 Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles (`node` too
 with a frontend; `cloud` only with the Pyahu CLI). Generate the project again on start.pyahu.io with the same
@@ -240,7 +240,7 @@ Run `mise trust` once, then `mise run dev`.
 - Files: `mise.toml`, `build-logic/src/main/kotlin/platform.service.gradle.kts`, `verticals/<vertical>/service/build.gradle.kts`, `verticals/<vertical>/service/src/main/resources/logback-spring.xml`
 - Needed when: `test ! -f mise.toml`
 - Check: `test -f mise.toml && grep -q 'debugOptions' build-logic/src/main/kotlin/platform.service.gradle.kts`
-- Why: [Local development, step 9](https://initializer.pyahu.io/guides/local-development/#local-tasks)
+- Why: [Local development, step 9](https://guides.pyahu.io/guides/local-development/#local-tasks)
 
 Install mise 2026.11.12 or later and the Pyahu Toolchain with the `java` and `cloud` profiles. Generate the
 monorepo again on start.pyahu.io with the same name, group and verticals and take from it:
@@ -264,9 +264,9 @@ Run `mise trust` once, then `mise run dev`, or `mise run dev:<vertical>` for one
 
 ### Guide steps that changed
 
-- [Local development, step 9](https://initializer.pyahu.io/guides/local-development/#local-tasks): New step 9: the project's tasks in `mise.toml`, `mise run dev` with a compiler that makes devtools restart the service outside the IDE, and a debug port per service on localhost. Sample data is now step 10 and the local cluster step 11.
-- [Local development, step 8](https://initializer.pyahu.io/guides/local-development/#local-devtools): Step 8 names `./gradlew classes --continuous` as the way to compile outside the IDE.
-- [Monorepos with several services, step 8](https://initializer.pyahu.io/guides/monorepo/#mono-one-service): `mise run dev:<vertical>` starts the stack and one vertical, and each vertical has its own debug port.
+- [Local development, step 9](https://guides.pyahu.io/guides/local-development/#local-tasks): New step 9: the project's tasks in `mise.toml`, `mise run dev` with a compiler that makes devtools restart the service outside the IDE, and a debug port per service on localhost. Sample data is now step 10 and the local cluster step 11.
+- [Local development, step 8](https://guides.pyahu.io/guides/local-development/#local-devtools): Step 8 names `./gradlew classes --continuous` as the way to compile outside the IDE.
+- [Monorepos with several services, step 8](https://guides.pyahu.io/guides/monorepo/#mono-one-service): `mise run dev:<vertical>` starts the stack and one vertical, and each vertical has its own debug port.
 
 ### Other changes
 
@@ -291,7 +291,7 @@ A generated project starts its local dependencies with the Pyahu CLI by default 
 - Files: `pyahu.yaml`, `compose.yml`, `build.gradle.kts`, `gradle/libs.versions.toml`, `src/main/resources/application.yaml`, `.gitignore`
 - Needed when: `test -f compose.yml && test ! -f pyahu.yaml`
 - Check: `test -f pyahu.yaml && test ! -f compose.yml && ! grep -q 'spring.boot.docker.compose' build.gradle.kts gradle/libs.versions.toml`
-- Why: [Local development, step 2](https://initializer.pyahu.io/guides/local-development/#local-stack)
+- Why: [Local development, step 2](https://guides.pyahu.io/guides/local-development/#local-stack)
 
 Install the Pyahu CLI 0.17.0 or later. Generate the project again on start.pyahu.io with the same options
 (the Pyahu CLI is the default) and take from it:
@@ -318,7 +318,7 @@ still start Compose and its service connections would replace the roles of `boot
 - Files: `pyahu.yaml`, `compose.yaml`, `platform.compose.yaml`, `build-logic/src/main/kotlin/platform.service.gradle.kts`, `gradle/libs.versions.toml`, `.gitignore`
 - Needed when: `test -f platform.compose.yaml && test ! -f pyahu.yaml`
 - Check: `test -f pyahu.yaml && test ! -f platform.compose.yaml && ! grep -rq 'spring-boot-docker-compose' build-logic/src gradle/libs.versions.toml`
-- Why: [Monorepos with several services, step 8](https://initializer.pyahu.io/guides/monorepo/#mono-one-service)
+- Why: [Monorepos with several services, step 8](https://guides.pyahu.io/guides/monorepo/#mono-one-service)
 
 Install the Pyahu CLI 0.17.0 or later. Generate the monorepo again on start.pyahu.io with the same name,
 group and verticals and take from it:
@@ -347,9 +347,9 @@ Then remove `compose.yaml`, `platform.compose.yaml`, each `verticals/<vertical>/
 
 ### Guide steps that changed
 
-- [Local development, step 2](https://initializer.pyahu.io/guides/local-development/#local-stack): New step 2: the dependencies in `pyahu.yaml`, started by `pyahu up`, and `bootRun` passing the database roles and the OTLP endpoint. Docker Compose is now step 3 and the later steps move down.
-- [Local development, step 5](https://initializer.pyahu.io/guides/local-development/#local-sign-in): New step 5: a real identity provider over HTTPS on the laptop, the local CA trusted by the JVM and Node through the files `pyahu up` writes, and `pyahu token` for curl and grpcurl.
-- [Monorepos with several services, step 8](https://initializer.pyahu.io/guides/monorepo/#mono-one-service): One `pyahu.yaml` at the root replaces a Compose file per vertical and `platform.compose.yaml`.
+- [Local development, step 2](https://guides.pyahu.io/guides/local-development/#local-stack): New step 2: the dependencies in `pyahu.yaml`, started by `pyahu up`, and `bootRun` passing the database roles and the OTLP endpoint. Docker Compose is now step 3 and the later steps move down.
+- [Local development, step 5](https://guides.pyahu.io/guides/local-development/#local-sign-in): New step 5: a real identity provider over HTTPS on the laptop, the local CA trusted by the JVM and Node through the files `pyahu up` writes, and `pyahu token` for curl and grpcurl.
+- [Monorepos with several services, step 8](https://guides.pyahu.io/guides/monorepo/#mono-one-service): One `pyahu.yaml` at the root replaces a Compose file per vertical and `platform.compose.yaml`.
 
 ### Other changes
 
@@ -373,8 +373,8 @@ A project of one service serves gRPC by default too, REST when asked, as each ve
 
 ### Guide steps that changed
 
-- [gRPC services, step 3](https://initializer.pyahu.io/guides/grpc/#grpc-boot-setup): The build names `protoc` and the gRPC generator at the versions Boot manages: with protobuf Gradle plugin 0.10.1, Boot's own setting left `protoc` without a version.
-- [gRPC behind a Next.js frontend, step 2](https://initializer.pyahu.io/guides/grpc-frontend/#gweb-codegen): The input path for a project of one service, and how CI compares the output where it has no git.
+- [gRPC services, step 3](https://guides.pyahu.io/guides/grpc/#grpc-boot-setup): The build names `protoc` and the gRPC generator at the versions Boot manages: with protobuf Gradle plugin 0.10.1, Boot's own setting left `protoc` without a version.
+- [gRPC behind a Next.js frontend, step 2](https://guides.pyahu.io/guides/grpc-frontend/#gweb-codegen): The input path for a project of one service, and how CI compares the output where it has no git.
 
 ### Other changes
 
@@ -398,7 +398,7 @@ A security release. gRPC Java 1.84.1 brings Guava 33.6.0-jre, which has a fixed 
 - Files: `gradle/libs.versions.toml`, `build-logic/src/main/kotlin/platform.java.gradle.kts`
 - Needed when: `! grep -q '^guava = ' gradle/libs.versions.toml`
 - Check: `grep -q '^guava = "33.8.0-jre"' gradle/libs.versions.toml && grep -q 'lib("guava")' build-logic/src/main/kotlin/platform.java.gradle.kts`
-- Why: [The container image and supply chain, step 7](https://initializer.pyahu.io/guides/container-image/#img-scanning)
+- Why: [The container image and supply chain, step 7](https://guides.pyahu.io/guides/container-image/#img-scanning)
 
 In `gradle/libs.versions.toml`, add `guava = "33.8.0-jre"` under `[versions]` and
 `guava = { module = "com.google.guava:guava", version.ref = "guava" }` under `[libraries]`. In the
@@ -442,7 +442,7 @@ start.pyahu.io generates a monorepo: a platform of verticals in one Gradle build
 - Files: `CHECKLIST.md`
 - Needed when: `grep -q 'MONO-01' CHECKLIST.md`
 - Check: `! grep -q 'MONO-' CHECKLIST.md`
-- Why: [Monorepos with several services, step 1](https://initializer.pyahu.io/guides/monorepo/#mono-when)
+- Why: [Monorepos with several services, step 1](https://guides.pyahu.io/guides/monorepo/#mono-when)
 
 The monorepo items (MONO-01 to MONO-13) now go only into generated monorepos. Delete the "Monorepos with
 several services" section of `CHECKLIST.md`.
@@ -460,15 +460,15 @@ several services" section of `CHECKLIST.md`.
 
 ### Guide steps that changed
 
-- [Monorepos with several services, step 2](https://initializer.pyahu.io/guides/monorepo/#mono-layout): A new step on the layout: one folder per vertical, `verticals/<name>/`, with its service in `service/` and its contract in `api/`, and room for its web app in `web/` (not generated yet); flat project names and an owner for every vertical.
-- [Monorepos with several services, step 3](https://initializer.pyahu.io/guides/monorepo/#mono-boundaries-rule): The service convention plugin fails the build when a service depends on another service's project.
-- [Monorepos with several services, step 4](https://initializer.pyahu.io/guides/monorepo/#mono-contracts): A contract lives in its service's `api` project, generated once and checked against `main` in CI.
-- [Monorepos with several services, step 7](https://initializer.pyahu.io/guides/monorepo/#mono-fast-build): A new step on the configuration cache and a build cache that only builds of `main` save.
-- [Monorepos with several services, step 8](https://initializer.pyahu.io/guides/monorepo/#mono-one-service): Each vertical has its own `AGENTS.md` and its service its own `compose.yaml`.
-- [Monorepos with several services, step 9](https://initializer.pyahu.io/guides/monorepo/#mono-ci): One workflow builds every project with the cache of `main` and runs the convention plugins' tests.
-- [gRPC services, step 1](https://initializer.pyahu.io/guides/grpc/#grpc-when): gRPC is the default API for what your own services and frontends call; REST is added next to it for outside callers. The guide gains steps on tokens (`grpc-auth`) and streams (`grpc-streaming`) and corrects the versions Boot 4.2 manages: Spring gRPC 1.1.2, gRPC Java 1.84.1, Protocol Buffers 4.36.2.
-- [Protobuf contracts, step 1](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-home): A new guide on the `.proto` contract, from who owns it to how it changes without breaking clients.
-- [gRPC behind a Next.js frontend, step 1](https://initializer.pyahu.io/guides/grpc-frontend/#gweb-bff): A new guide on calling gRPC services from the Next.js server, never from the browser.
+- [Monorepos with several services, step 2](https://guides.pyahu.io/guides/monorepo/#mono-layout): A new step on the layout: one folder per vertical, `verticals/<name>/`, with its service in `service/` and its contract in `api/`, and room for its web app in `web/` (not generated yet); flat project names and an owner for every vertical.
+- [Monorepos with several services, step 3](https://guides.pyahu.io/guides/monorepo/#mono-boundaries-rule): The service convention plugin fails the build when a service depends on another service's project.
+- [Monorepos with several services, step 4](https://guides.pyahu.io/guides/monorepo/#mono-contracts): A contract lives in its service's `api` project, generated once and checked against `main` in CI.
+- [Monorepos with several services, step 7](https://guides.pyahu.io/guides/monorepo/#mono-fast-build): A new step on the configuration cache and a build cache that only builds of `main` save.
+- [Monorepos with several services, step 8](https://guides.pyahu.io/guides/monorepo/#mono-one-service): Each vertical has its own `AGENTS.md` and its service its own `compose.yaml`.
+- [Monorepos with several services, step 9](https://guides.pyahu.io/guides/monorepo/#mono-ci): One workflow builds every project with the cache of `main` and runs the convention plugins' tests.
+- [gRPC services, step 1](https://guides.pyahu.io/guides/grpc/#grpc-when): gRPC is the default API for what your own services and frontends call; REST is added next to it for outside callers. The guide gains steps on tokens (`grpc-auth`) and streams (`grpc-streaming`) and corrects the versions Boot 4.2 manages: Spring gRPC 1.1.2, gRPC Java 1.84.1, Protocol Buffers 4.36.2.
+- [Protobuf contracts, step 1](https://guides.pyahu.io/guides/protobuf-contracts/#proto-home): A new guide on the `.proto` contract, from who owns it to how it changes without breaking clients.
+- [gRPC behind a Next.js frontend, step 1](https://guides.pyahu.io/guides/grpc-frontend/#gweb-bff): A new guide on calling gRPC services from the Next.js server, never from the browser.
 
 ### Other changes
 
@@ -493,7 +493,7 @@ Spring Boot 4.2.0 with Spring Framework 7.1, Spring Security 7.2, Spring Data 20
 - Files: `gradle/libs.versions.toml`, `Dockerfile`, `.github/workflows/ci.yml`, `compose.yml`, `src/test/java/**/Postgres.java`, `src/test/java/**/PendingMigrationsTest.java`
 - Needed when: `grep -rqsF -e '"4.1.2"' -e '"2.1.1"' -e '"2.28.1-alpha"' -e '"2.50.0"' -e '"0.14.2"' -e '"2.102.0"' -e '"5.1.1"' -e '"8.10.4"' -e '"3.5.1"' -e '"7.26.0"' -e '"2.3.0"' -e 'eclipse-temurin:25.0.5_8-jdk-noble' -e 'sha256:80f67fb3d6f76e2d817d98a4cc2a9cf05f054d4e6adc5e2144bde671d722e63f' -e 'eclipse-temurin:25.0.5_8-jre-noble' -e 'sha256:e3b6f7887a50f20d8f07abf279d8a81a5953fb398a9555bd9edd56b9bd15968c' -e 'postgres:18.6' -e 'sha256:74935e72241653ca55e0414067e6d8763aceb8a810eb51b452253ec3dcfc4336' -e 'grafana/otel-lgtm:0.37.0' -e 'sha256:57b5ab1ca6619beb180174e2fccce04762470750669d043f544b4726d0582d07' gradle/libs.versions.toml Dockerfile .github/workflows/ci.yml compose.yml src/test/java`
 - Check: `./gradlew build`
-- Why: [Build and code quality, step 2](https://initializer.pyahu.io/guides/build-quality/#bld-version-catalog)
+- Why: [Build and code quality, step 2](https://guides.pyahu.io/guides/build-quality/#bld-version-catalog)
 
 Replace each `-` value below with the `+` value under it. Image references and digests are unique strings:
 replace them in every file of the project (`Dockerfile`, `.github/workflows/ci.yml`, `compose.yml` and the
@@ -564,7 +564,7 @@ finds any old value still there, also after Renovate moved some of them.
 - Files: `.github/workflows/ci.yml`
 - Needed when: `grep -qF 'aquasec/trivy:0.76.0@' .github/workflows/ci.yml`
 - Check: `! grep -qF 'aquasec/trivy:0.76.0@' .github/workflows/ci.yml`
-- Why: [The container image and supply chain, step 7](https://initializer.pyahu.io/guides/container-image/#img-scanning)
+- Why: [The container image and supply chain, step 7](https://guides.pyahu.io/guides/container-image/#img-scanning)
 
 The Trivy image is pinned in the workflow, not in the catalog. Replace it in every step that uses it:
 
@@ -580,7 +580,7 @@ The Trivy image is pinned in the workflow, not in the catalog. Replace it in eve
 - Files: `gradle/wrapper/gradle-wrapper.properties`, `gradle/wrapper/gradle-wrapper.jar`, `gradlew`, `gradlew.bat`
 - Needed when: `! grep -q 'gradle-9.9.2-bin.zip' gradle/wrapper/gradle-wrapper.properties`
 - Check: `./gradlew --version | grep -q 'Gradle 9.9.2'`
-- Why: [Build and code quality, step 1](https://initializer.pyahu.io/guides/build-quality/#bld-wrapper)
+- Why: [Build and code quality, step 1](https://guides.pyahu.io/guides/build-quality/#bld-wrapper)
 
 Run the wrapper task twice: the first run writes the new version and checksum, the second runs on 9.9.2 and
 writes its own wrapper jar and scripts.
@@ -599,7 +599,7 @@ writes its own wrapper jar and scripts.
 - Files: `src/main/resources/application.yaml`
 - Needed when: `grep -q 'forward-headers-strategy' src/main/resources/application.yaml`
 - Check: `./gradlew build`
-- Why: [Security hardening, step 5](https://initializer.pyahu.io/guides/security/#sec-headers)
+- Why: [Security hardening, step 5](https://guides.pyahu.io/guides/security/#sec-headers)
 
 Spring Boot 4.2 deprecates `server.forward-headers-strategy`. Its `native` value is now `web-server`, and
 setting both properties stops the application at startup.
@@ -624,7 +624,7 @@ Do the same in any profile file or Deployment environment variable that sets it
 - Files: `frontends/web/Dockerfile`
 - Needed when: `test -f frontends/web/Dockerfile && ! grep -q 'libzstd1=1.5.7+dfsg-1+deb13u1' frontends/web/Dockerfile`
 - Check: `docker build --build-arg DEPLOYMENT_ID=check -t web-check frontends/web && docker run --rm --entrypoint dpkg-query web-check -W libzstd1 | grep -q deb13u1`
-- Why: [The container image and supply chain, step 7](https://initializer.pyahu.io/guides/container-image/#img-scanning)
+- Why: [The container image and supply chain, step 7](https://guides.pyahu.io/guides/container-image/#img-scanning)
 
 The Node base image still ships zstd 1.5.7+dfsg-1, which Trivy reports as HIGH (CVE-2026-124851), so the
 image scan in CI fails. Install Debian's fixed package next to the zlib patch in the runtime stage, and keep
@@ -642,7 +642,7 @@ the zlib pin:
 - Files: `CHECKLIST.md`
 - Needed when: `grep -qE 'server.forward-headers-strategy pinned|otel-lgtm 0.37.0' CHECKLIST.md`
 - Check: `! grep -qE 'server.forward-headers-strategy pinned|otel-lgtm 0.37.0' CHECKLIST.md`
-- Why: [Security hardening, step 5](https://initializer.pyahu.io/guides/security/#sec-headers)
+- Why: [Security hardening, step 5](https://guides.pyahu.io/guides/security/#sec-headers)
 
 SEC-06 names `server.request.header.forwarded.strategy` instead of `server.forward-headers-strategy`, and
 LOCAL-05 names `grafana/otel-lgtm` 0.41.1. Edit both lines and keep your ticks.
@@ -655,7 +655,7 @@ LOCAL-05 names `grafana/otel-lgtm` 0.41.1. Edit both lines and keep your ticks.
 - Files: `gradle/libs.versions.toml`, `build.gradle.kts`
 - Needed when: `grep -q 'spring-boot-starter-amqp' gradle/libs.versions.toml build.gradle.kts`
 - Check: `./gradlew build`
-- Why: [RabbitMQ, step 1](https://initializer.pyahu.io/guides/rabbitmq/#rmq-when)
+- Why: [RabbitMQ, step 1](https://guides.pyahu.io/guides/rabbitmq/#rmq-when)
 
 In Spring Boot 4.2, `spring-boot-starter-amqp` is generic AMQP 1.0. Depend on `spring-boot-starter-rabbitmq`
 for RabbitMQ's AMQP 0.9.1 client, and `spring-boot-starter-amqp-rabbitmq` only for RabbitMQ's AMQP 1.0
@@ -670,7 +670,7 @@ client. Auto-configuration classes moved from `org.springframework.boot.amqp` to
 - Files: `src/main/java`, `src/test/java`
 - Needed when: `grep -rqE 'RestTemplate' src`
 - Check: `./gradlew compileJava compileTestJava`
-- Why: [HTTP clients and resilience, step 1](https://initializer.pyahu.io/guides/http-clients/#http-client-choice)
+- Why: [HTTP clients and resilience, step 1](https://guides.pyahu.io/guides/http-clients/#http-client-choice)
 
 Spring Framework 7.1 deprecates `RestTemplate` for removal in 8.0 and Spring Boot 4.2 deprecates
 `RestTemplateBuilder` and `TestRestTemplate`. The code keeps working with deprecation warnings. Move each
@@ -684,7 +684,7 @@ client to `RestClient` when you touch it, and tests to `RestTestClient` with `@A
 - Files: `build.gradle.kts`, `settings.gradle.kts`, `gradle/libs.versions.toml`, `gradle/quality-report/`, `config/pmd/ruleset.xml`, `.github/workflows/ci.yml`, `src/test/java`, `CHECKLIST.md`, `README.md`
 - Needed when: `test ! -d gradle/quality-report`
 - Check: `./gradlew check && jq -e '.status == "passed"' build/reports/pyahu/quality.json`
-- Why: [CI pipelines, step 9](https://initializer.pyahu.io/guides/ci-pipelines/#ci-quality-report)
+- Why: [CI pipelines, step 9](https://guides.pyahu.io/guides/ci-pipelines/#ci-quality-report)
 
 New projects fail the build on complex code (PMD), untested business rules (JaCoCo, 80% of lines and 70% of
 branches in the domain and application packages), tests that notice no mistake (PIT, 70% of mutations) and
@@ -803,11 +803,11 @@ whoever picks the upgrade up starts from these notes again.
 
 ### Guide steps that changed
 
-- [Security hardening, step 5](https://initializer.pyahu.io/guides/security/#sec-headers): Pins `server.request.header.forwarded.strategy` (`web-server`), the Spring Boot 4.2 name.
-- [HTTP clients and resilience, step 1](https://initializer.pyahu.io/guides/http-clients/#http-client-choice): RestTemplate is deprecated for removal; RestTemplateBuilder and TestRestTemplate with it.
-- [RabbitMQ, step 1](https://initializer.pyahu.io/guides/rabbitmq/#rmq-when): Adds `spring-boot-starter-rabbitmq`, no longer `spring-boot-starter-amqp`.
-- [Build and code quality, step 1](https://initializer.pyahu.io/guides/build-quality/#bld-wrapper): Gradle 9.9.2 and its checksum.
-- [Observability, step 3](https://initializer.pyahu.io/guides/observability/#obs-logs-otlp): The OpenTelemetry Logback appender 2.34.0-alpha for SDK 1.68.0.
+- [Security hardening, step 5](https://guides.pyahu.io/guides/security/#sec-headers): Pins `server.request.header.forwarded.strategy` (`web-server`), the Spring Boot 4.2 name.
+- [HTTP clients and resilience, step 1](https://guides.pyahu.io/guides/http-clients/#http-client-choice): RestTemplate is deprecated for removal; RestTemplateBuilder and TestRestTemplate with it.
+- [RabbitMQ, step 1](https://guides.pyahu.io/guides/rabbitmq/#rmq-when): Adds `spring-boot-starter-rabbitmq`, no longer `spring-boot-starter-amqp`.
+- [Build and code quality, step 1](https://guides.pyahu.io/guides/build-quality/#bld-wrapper): Gradle 9.9.2 and its checksum.
+- [Observability, step 3](https://guides.pyahu.io/guides/observability/#obs-logs-otlp): The OpenTelemetry Logback appender 2.34.0-alpha for SDK 1.68.0.
 
 ### Other changes
 

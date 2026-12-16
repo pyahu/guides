@@ -4,7 +4,7 @@
 
 Keep several Spring Boot services in one Gradle build without turning them into one distributed monolith.
 
-On the web: https://initializer.pyahu.io/guides/monorepo/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/monorepo/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 Your team owns five services, so you put them in one repository. A year later, a change in billing breaks the
 orders build, every pull request waits for every test, a CI file lists forty paths nobody dares to touch and
@@ -224,7 +224,7 @@ contract sits in the producer's folder, the producer's owners review every chang
 The `api` project holds the contract files (Protocol Buffers, OpenAPI or an event schema) and generates the code
 from them once. For Protocol Buffers, the producer's gRPC service extends the generated base class and a consumer
 calls the generated stub; the jar also carries the `.proto` files
-([Protobuf contracts, step 1](https://initializer.pyahu.io/guides/protobuf-contracts/#proto-home)). For OpenAPI, Spring's HTTP service
+([Protobuf contracts, step 1](https://guides.pyahu.io/guides/protobuf-contracts/#proto-home)). For OpenAPI, Spring's HTTP service
 interfaces serve both sides: the producer's controller implements the interface and a consumer calls the same
 interface as a client. A consumer declares
 `implementation(project(":orders-api"))`, so Gradle knows that a contract change affects billing, rebuilds it and
@@ -458,7 +458,7 @@ orders never touches billing. That holds because of the boundaries from step 3.
 Running a service locally needs its dependencies, and in a platform most of them are shared: one identity
 provider whose tokens every service accepts, one telemetry backend, one database server with a database per
 service. The [Pyahu CLI](https://cli.pyahu.io) starts them all from one `pyahu.yaml` at the root, in a local
-cluster that stays up while you start and stop services (see [Local development](https://initializer.pyahu.io/guides/local-development/#local-stack),
+cluster that stays up while you start and stop services (see [Local development](https://guides.pyahu.io/guides/local-development/#local-stack),
 step 2). Each service's database has its own seed, the `db/roles.sql` of that service, so each keeps the two roles
 of production. One file per platform replaces a Compose file per service that each had to share containers and
 ports with the others.
@@ -484,7 +484,7 @@ vertical gives its style, its commands and its owner, while the root one keeps t
    service passes, the OTLP endpoint, the trust store of the local CA and the debug settings, in the service
    convention plugin (step 5).
 4. Add each service's `run:` and `dev:` tasks to the root `mise.toml`, next to `dev`, which runs them all (see
-   [Local development](https://initializer.pyahu.io/guides/local-development/#local-tasks), step 9).
+   [Local development](https://guides.pyahu.io/guides/local-development/#local-tasks), step 9).
 5. Write a root `AGENTS.md` with the layout and the rules, and an `AGENTS.md` at the root of each vertical,
    `verticals/<vertical>/AGENTS.md`, with its architecture style, its commands and what it must never depend on, so
    it covers the service, the contract and the web app alike.

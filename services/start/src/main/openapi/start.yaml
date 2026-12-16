@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
-  title: Pyahu Initializer
+  title: Pyahu Start
   version: 0.1.0
   description: >-
-    Generates a Spring Boot service, or a monorepo of verticals, that follows the Pyahu Initializer guides.
+    Generates a Spring Boot service, or a monorepo of verticals, that follows Pyahu Guides.
     Every error is an RFC 9457 problem detail.
 servers:
   - url: https://start.pyahu.io

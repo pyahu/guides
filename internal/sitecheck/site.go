@@ -447,7 +447,7 @@ func containsStr(list []string, s string) bool {
 }
 
 // MarkdownIndex opens every Markdown copy the site serves, so a tool that lands on one finds the rest.
-const MarkdownIndex = "> Every Pyahu Initializer guide: https://initializer.pyahu.io/llms.txt. " +
+const MarkdownIndex = "> Pyahu Guides: https://guides.pyahu.io/llms.txt. " +
 	"Every Pyahu Community project: https://pyahu.io/llms.txt.\n\n"
 
 // checkMarkdown checks that each guide and the checklist are served as Markdown, with the Agent Skill's text.

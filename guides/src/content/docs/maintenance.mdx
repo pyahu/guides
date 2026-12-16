@@ -67,7 +67,7 @@ These are the steps we follow, in order.
 2. **Change the pins** in `data/versions.yaml`, with updated versions and image digests. Give the baseline a
    new `id` (`v0.1-b4` after `v0.1-b3`) and set `active` to the same value, so pages and generated projects say
    which list they follow.
-3. **Update the services** to the same versions: the fixtures in `fixtures/` and the Initializer's own build
+3. **Update the services** to the same versions: the fixtures in `fixtures/` and the generator's own build
    (`gradle/libs.versions.toml`, the Gradle wrapper and each Dockerfile).
 4. **Run both test tracks.** The fixture workflow runs every required test and checks every resolved pin. The
    Start workflow builds and runs all 16 supported project combinations with gRPC, three more with REST or both

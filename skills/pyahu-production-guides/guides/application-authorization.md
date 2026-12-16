@@ -4,7 +4,7 @@
 
 Grant viewer or operator access in ZITADEL and verify the same decision in the portal and Spring Boot APIs.
 
-On the web: https://initializer.pyahu.io/guides/application-authorization/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
+On the web: https://guides.pyahu.io/guides/application-authorization/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
 **Draft:** no step of this guide is tested here yet.
 
@@ -25,7 +25,7 @@ Use ZITADEL project roles to explain each result and verify the decision with a 
 ### What's going on
 
 Authentication identifies a person. Authorization decides what that person may do.
-In the [portal example](https://initializer.pyahu.io/guides/frontend-portal/#zone-split), `orders.viewer` opens Orders and
+In the [portal example](https://guides.pyahu.io/guides/frontend-portal/#zone-split), `orders.viewer` opens Orders and
 `orders.operator` also enables its service operation. Neither role opens Billing.
 
 The portal has no permission database. It calls ZITADEL as the signed-in project owner.

@@ -18,7 +18,7 @@ const SkillName = "pyahu-production-guides"
 const SkillDir = "skills/" + SkillName
 
 // Site is the public site the skill links back to.
-const Site = "https://initializer.pyahu.io"
+const Site = "https://guides.pyahu.io"
 
 // StarterSite is the public project generator.
 const StarterSite = "https://start.pyahu.io"
@@ -135,7 +135,7 @@ func baselineLine(r *guidedata.Repo) string {
 func skillIndex(r *guidedata.Repo, parts []Part, byID map[string]*guidedata.Guide) []byte {
 	var b strings.Builder
 	b.WriteString("---\nname: " + SkillName + "\n")
-	b.WriteString("description: Production practices for Spring Boot " + bootLine(r) + " services on Java 25 and Kubernetes, from the Pyahu Initializer guides. Use when building, configuring, reviewing or deploying a Spring Boot service, including build and architecture, tests, REST and gRPC APIs, PostgreSQL with JDBC, JPA or jOOQ, Kafka, RabbitMQ, caching, JVM sizing, configuration, observability, security, container images, CI, Kubernetes, local development, monorepos, Next.js portals, the Pyahu Design System, OIDC sessions and ZITADEL application roles.\n---\n\n")
+	b.WriteString("description: Production practices for Spring Boot " + bootLine(r) + " services on Java 25 and Kubernetes, from Pyahu Guides. Use when building, configuring, reviewing or deploying a Spring Boot service, including build and architecture, tests, REST and gRPC APIs, PostgreSQL with JDBC, JPA or jOOQ, Kafka, RabbitMQ, caching, JVM sizing, configuration, observability, security, container images, CI, Kubernetes, local development, monorepos, Next.js portals, the Pyahu Design System, OIDC sessions and ZITADEL application roles.\n---\n\n")
 	b.WriteString(Header + "\n\n")
 	b.WriteString("# Pyahu production guides\n\n")
 	b.WriteString("The practices Pyahu follows in every service it generates, written as guides for people and tools alike.\n")

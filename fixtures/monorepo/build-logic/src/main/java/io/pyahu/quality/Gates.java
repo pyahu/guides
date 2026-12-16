@@ -5,7 +5,7 @@ import java.util.List;
 /** The gates in the order the build runs them, each with the guide step that explains it. */
 final class Gates {
 
-    static final String GUIDES = "https://initializer.pyahu.io/guides/";
+    static final String GUIDES = "https://guides.pyahu.io/guides/";
 
     record Definition(
             String id,

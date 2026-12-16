@@ -179,7 +179,7 @@ class MustacheProjectWriter implements ProjectWriter {
         Map<String, ChecklistGuide> guides = new LinkedHashMap<>();
         for (ChecklistEntry entry : entries) {
             ChecklistItem item = entry.item();
-            String guideUrl = "https://initializer.pyahu.io/guides/" + item.guide() + "/";
+            String guideUrl = "https://guides.pyahu.io/guides/" + item.guide() + "/";
             ChecklistPart part = parts.computeIfAbsent(
                     item.part(), p -> new ChecklistPart("Part " + item.partNumber() + ": " + p, new ArrayList<>()));
             ChecklistGuide guide = guides.computeIfAbsent(item.guide(), g -> {

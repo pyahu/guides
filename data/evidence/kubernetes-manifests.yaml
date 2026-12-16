@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-man-image-digest-1
+  card: man-image-digest
+  claim: "Setting the Orders image by digest in the production overlay puts that exact reference in the rendered Deployment."
+  badge: reproduced
+  test: acceptance/kubernetes::TestProductionImageByDigest
+  result: "Kustomize replaces the placeholder with the supplied sha256 digest on the app container."
+  limitations: "The test renders a temporary copy with a sample digest. It does not push an image or contact a cluster."

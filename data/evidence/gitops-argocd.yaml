@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-sync-drift-1
+  card: sync-drift
+  claim: "The production manifests leave the Orders replica count to the autoscaler so the desired Deployment does not declare a competing value."
+  badge: reproduced
+  test: acceptance/kubernetes::TestAutoscalerOwnsReplicas
+  result: "The rendered HorizontalPodAutoscaler targets Deployment/orders and the Deployment omits spec.replicas."
+  limitations: "This checks the desired manifests only. It does not run Argo CD, reconcile live drift or exercise pruning."

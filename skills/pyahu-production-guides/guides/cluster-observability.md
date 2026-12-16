@@ -6,8 +6,6 @@ Diagnose missing traces, logs and metrics across Tempo, Loki, Prometheus and Gra
 
 On the web: https://guides.pyahu.io/guides/cluster-observability/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 A slow request appears in the latency chart. You open the trace, click through to the logs and get an empty result. Which system lost the connection?
 
 Use one request to check collection, storage and correlation separately. For Spring configuration, start with [application observability](https://guides.pyahu.io/guides/observability/#obs-otlp-config).

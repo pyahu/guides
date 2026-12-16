@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-sig-join-1
+  card: sig-join
+  claim: "For a sampled request, querying Tempo and Loki independently finds the server span and a log with the same trace ID."
+  badge: reproduced
+  test: acceptance/observability::TestSignalsArrive
+  result: "Tempo returns the /ping server span for single-hexagonal. Filtering Loki by service_name and the same trace_id returns the ping line."
+  limitations: "The local Grafana LGTM stack receives OTLP logs. The test does not check Alloy pod labels, the Kubernetes profile or Grafana's trace link."

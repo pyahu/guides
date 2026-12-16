@@ -6,8 +6,6 @@ Split a Next.js frontend by URL path, share the design system and deploy each ap
 
 On the web: https://guides.pyahu.io/guides/frontend-portal/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 Orders needs to ship today. Billing is in the middle of a migration. Should a change to one block both?
 
 Start with the release decision. Then give each app a path, an owner and a contract that survives a deployment.

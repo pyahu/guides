@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-edge-status-1
+  card: edge-status
+  claim: "The route filter requires current Accepted and ResolvedRefs conditions from the intended Gateway listener and controller."
+  badge: reproduced
+  test: acceptance/kubernetes::TestRouteStatus
+  result: "The filter accepts a matching parent among two entries and rejects stale status, failed references, absent parents and other gateways, listeners or controllers."
+  limitations: "The input is sample HTTPRoute JSON. The test does not run Envoy or check the Gateway, endpoints or network path."

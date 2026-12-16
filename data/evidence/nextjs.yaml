@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-next-headers-1
+  card: next-headers
+  claim: "The portal, Orders and Billing disable the Next.js powered-by header and configure protection against content sniffing and framing on every path."
+  badge: reproduced
+  test: acceptance/portal::TestNextHeaders
+  result: "Each Next.js configuration returns a /:path* rule with nosniff, DENY and a frame-ancestors directive set to 'none'."
+  limitations: "The test loads the configurations. It does not inspect HTTP responses from a running server or proxy."

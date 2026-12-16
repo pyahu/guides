@@ -6,8 +6,6 @@ Separate deployment ownership from application builds. Decide when to synchroniz
 
 On the web: https://guides.pyahu.io/guides/gitops-argocd/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 A hotfix worked for two minutes. Then an older image came back. A pipeline and a GitOps controller both thought they owned the Deployment.
 
 Trace a release from image digest to running workload. This guide applies when a team has chosen Argo CD.

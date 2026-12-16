@@ -6,8 +6,6 @@ Choose between Spring Data JDBC, JPA and jOOQ and use each one well in productio
 
 On the web: https://guides.pyahu.io/guides/jpa-and-jooq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The orders page was fast in review. In production it takes four seconds and the database log shows why: one
 query for the orders, then one more for every order on the page. Nobody wrote those queries. The mapping did.
 

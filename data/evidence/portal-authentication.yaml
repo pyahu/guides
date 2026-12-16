@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-login-callback-1
+  card: login-callback
+  claim: "The portal's return path policy accepts registered pages and rejects external destinations and extra parameters."
+  badge: reproduced
+  test: acceptance/portal::TestLoginReturnPath
+  result: "Both / and /account are accepted. An absolute URL, a protocol-relative URL and a return path with an extra parameter are rejected."
+  limitations: "This exercises the destination check in isolation. It does not complete an OIDC login."

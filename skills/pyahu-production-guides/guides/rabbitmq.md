@@ -6,8 +6,6 @@ Work queues and commands with Spring AMQP on Spring Boot 4.2, with no message lo
 
 On the web: https://guides.pyahu.io/guides/rabbitmq/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 An order is paid, the service publishes "send the receipt" and moves on. The receipt never arrives. The broker
 restarted a second after the publish, the message lived only in memory and nobody noticed. A week later the
 opposite happens: one malformed message fails, goes back to the queue, fails again and keeps a consumer busy all

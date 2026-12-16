@@ -80,6 +80,8 @@ configurations[databaseTest.implementationConfigurationName].extendsFrom(configu
 configurations[databaseTest.runtimeOnlyConfigurationName].extendsFrom(configurations.testRuntimeOnly.get())
 
 dependencies {
+    add(databaseTest.implementationConfigurationName, libs.spring.context.support)
+    add(databaseTest.implementationConfigurationName, libs.hibernate.core)
     add(databaseTest.implementationConfigurationName, libs.spring.boot.starter.jdbc)
     add(databaseTest.implementationConfigurationName, libs.spring.boot.testcontainers)
 }

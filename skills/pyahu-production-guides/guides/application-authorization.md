@@ -6,8 +6,6 @@ Grant viewer or operator access in ZITADEL and verify the same decision in the p
 
 On the web: https://guides.pyahu.io/guides/application-authorization/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 A reviewer can sign in but sees no apps. Another can open Orders but cannot run its service test. Both sessions can be valid.
 
 Use ZITADEL project roles to explain each result and verify the decision with a direct API request.

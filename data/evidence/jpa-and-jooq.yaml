@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-orm-persistence-context-1
+  card: orm-persistence-context
+  claim: "Hibernate writes a change to a managed entity when the transaction commits without an explicit save."
+  badge: reproduced
+  test: gradle/single-hexagonal::DirtyCheckingTest
+  result: "After the transaction increments the counter, a separate JDBC connection reads 11 in place of 10."
+  limitations: "One entity on PostgreSQL with schema validation enabled. The test does not cover associations or jOOQ."

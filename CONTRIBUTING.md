@@ -12,8 +12,9 @@ of change, with what regenerates itself, what you update by hand and which check
 | Tool | Version | Where |
 | ---- | ------- | ----- |
 | Go | 1.27.2 | `go.mod` (`toolchain go1.27.2`); all tooling |
-| Node.js | 24.22.3, with npm 11.19.1 | `guides/.node-version`; only inside `guides/` |
+| Node.js | 24.22.3, with npm 11.19.1 | `guides/.node-version`; also used by `examples/portal/` |
 | Docker | with Buildx | fixture builds and acceptance tests |
+| jq | 1.6 or newer | Gateway API route check |
 
 Site packages are pinned exactly in `guides/package.json`, lock file committed.
 
@@ -38,6 +39,7 @@ docker run --rm -v "$PWD:/repo" -w /repo/fixtures/single-hexagonal \
   -v /var/run/docker.sock:/var/run/docker.sock \
   eclipse-temurin@sha256:c7eef3dfeb81468533ea48c67bddaa8c7ca916454259e4d0d734d12bcff8e125 ./gradlew --no-daemon build
 docker buildx build --load -t single-hexagonal:ci fixtures/single-hexagonal
+(cd examples/portal && npm ci --no-fund --no-audit)
 go test -tags acceptance -count=1 -p 1 ./acceptance/...
 ```
 

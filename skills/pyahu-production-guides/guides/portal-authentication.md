@@ -6,8 +6,6 @@ Follow an OpenID Connect sign-in from ZITADEL to a server-side portal session an
 
 On the web: https://guides.pyahu.io/guides/portal-authentication/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 A user opens a saved Orders link, signs in and switches to Billing. A second login prompt usually means two apps are managing the same session.
 
 Follow the browser, the portal and ZITADEL through a single sign-in. Then test what happens when the user leaves.

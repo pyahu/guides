@@ -10,6 +10,9 @@ on:
       - templates/postgres/db/**
       - templates/postgres/src/main/resources/db/changelog/**
       - acceptance/**
+      - examples/portal/**
+      - docs/contracts/portal-session.openapi.yaml
+      - fixtures/monorepo/verticals/orders/service/deploy/**
       - data/versions.yaml
       - data/schemas/**
       - cmd/guidekit/**
@@ -25,6 +28,9 @@ on:
       - templates/postgres/db/**
       - templates/postgres/src/main/resources/db/changelog/**
       - acceptance/**
+      - examples/portal/**
+      - docs/contracts/portal-session.openapi.yaml
+      - fixtures/monorepo/verticals/orders/service/deploy/**
       - data/versions.yaml
       - data/schemas/**
       - cmd/guidekit/**
@@ -90,6 +96,14 @@ jobs:
         uses: docker://aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
         with:
           args: image --input out/fixture-image.tar --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 --cache-dir out/trivy-cache
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.0
+        with:
+          node-version-file: examples/portal/.node-version
+          cache: npm
+          cache-dependency-path: examples/portal/package-lock.json
+      - name: Install reference portal dependencies
+        working-directory: examples/portal
+        run: npm ci --no-fund --no-audit
       - name: Acceptance
         id: acceptance
         # -p 1: one package at a time, so the observability containers never disturb the startup measurement.

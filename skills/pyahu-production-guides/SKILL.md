@@ -136,7 +136,7 @@ Expose an API, store data and call other services without surprises.
 8. How do I test against a real database?
 9. How do I know the pool is in trouble?
 
-**[JPA and jOOQ](guides/jpa-and-jooq.md)** (Draft): Choose between Spring Data JDBC, JPA and jOOQ and use each one well in production.
+**[JPA and jOOQ](guides/jpa-and-jooq.md)**: Choose between Spring Data JDBC, JPA and jOOQ and use each one well in production.
 
 1. Spring Data JDBC, JPA or jOOQ: which one fits my service?
 2. What does JPA do behind my back?
@@ -173,7 +173,7 @@ Expose an API, store data and call other services without surprises.
 
 Move data between services reliably and keep hot data close.
 
-**[Kafka with the outbox](guides/kafka.md)** (Draft): Publish and consume events from Spring Boot 4.2 without losing them or sending them twice.
+**[Kafka with the outbox](guides/kafka.md)**: Publish and consume events from Spring Boot 4.2 without losing them or sending them twice.
 
 1. Why do events get lost or sent twice?
 2. How do I run the outbox without losing events?
@@ -184,7 +184,7 @@ Move data between services reliably and keep hot data close.
 7. What happens to a message that keeps failing?
 8. How do I spot trouble and replay events?
 
-**[RabbitMQ](guides/rabbitmq.md)** (Draft): Work queues and commands with Spring AMQP on Spring Boot 4.2, with no message lost on the way in and none stuck forever on the way out.
+**[RabbitMQ](guides/rabbitmq.md)**: Work queues and commands with Spring AMQP on Spring Boot 4.2, with no message lost on the way in and none stuck forever on the way out.
 
 1. When should I use RabbitMQ instead of Kafka?
 2. Which kind of queue should I declare?
@@ -195,7 +195,7 @@ Move data between services reliably and keep hot data close.
 7. How do I stop a queue from growing forever?
 8. What should I watch in production?
 
-**[Caching with Valkey](guides/caching.md)** (Draft): When a cache helps a Spring Boot 4.2 service and how to run one on Valkey with TTLs, safe keys, fresh data and a plan for when it goes down.
+**[Caching with Valkey](guides/caching.md)**: When a cache helps a Spring Boot 4.2 service and how to run one on Valkey with TTLs, safe keys, fresh data and a plan for when it goes down.
 
 1. Do I need a cache and where should it live?
 2. Should I use @Cacheable or write the cache code myself?
@@ -282,7 +282,7 @@ Turn a commit into a running pod you can trust.
 8. Where should scheduled jobs run?
 9. Why is my pod not ready?
 
-**[Kubernetes manifests: plain, Helm or Kustomize](guides/kubernetes-manifests.md)** (Draft): Package, vary per environment, validate and apply the manifests of a Spring Boot service.
+**[Kubernetes manifests: plain, Helm or Kustomize](guides/kubernetes-manifests.md)**: Package, vary per environment, validate and apply the manifests of a Spring Boot service.
 
 1. Plain YAML, Helm or Kustomize: which one should I use?
 2. How do I change a few values per environment without copying everything?
@@ -328,7 +328,7 @@ Develop locally and organize several services in one repository.
 
 Choose one Next.js application or a portal of independently deployed applications.
 
-**[Next.js next to the service](guides/nextjs.md)** (Draft): A production Next.js frontend in the same repository as the Spring Boot service, with its own image and Deployment.
+**[Next.js next to the service](guides/nextjs.md)**: A production Next.js frontend in the same repository as the Spring Boot service, with its own image and Deployment.
 
 1. What runs on the server and what runs in the browser?
 2. How does the frontend call the Spring Boot service?
@@ -339,7 +339,7 @@ Choose one Next.js application or a portal of independently deployed application
 7. Which security headers does the frontend need?
 8. How do I follow a click into the service's trace?
 
-**[gRPC behind a Next.js frontend](guides/grpc-frontend.md)** (Draft): Let the Next.js server call your gRPC services with typed clients, the user's token, deadlines, readable errors and live updates, while the browser never speaks gRPC.
+**[gRPC behind a Next.js frontend](guides/grpc-frontend.md)**: Let the Next.js server call your gRPC services with typed clients, the user's token, deadlines, readable errors and live updates, while the browser never speaks gRPC.
 
 1. Why does the browser not call the gRPC service?
 2. How does the frontend get typed clients?
@@ -350,13 +350,13 @@ Choose one Next.js application or a portal of independently deployed application
 7. Why do the frontend's calls land on one pod?
 8. How do I follow a page into the service's trace?
 
-**[Build with the Pyahu Design System](guides/frontend-design-system.md)** (Draft): Choose components, change a theme and test an accessible Next.js screen without rebuilding the design system.
+**[Build with the Pyahu Design System](guides/frontend-design-system.md)**: Choose components, change a theme and test an accessible Next.js screen without rebuilding the design system.
 
 1. Which parts of a screen should I reuse?
 2. How do I use my team's colors in light and dark mode?
 3. What should I test before shipping a screen?
 
-**[One portal with Next.js applications](guides/frontend-portal.md)** (Draft): Split a Next.js frontend by URL path, share the design system and deploy each app independently.
+**[One portal with Next.js applications](guides/frontend-portal.md)**: Split a Next.js frontend by URL path, share the design system and deploy each app independently.
 
 1. When is a microfrontend worth the extra build?
 2. How do the apps share one domain and navigation?
@@ -366,13 +366,13 @@ Choose one Next.js application or a portal of independently deployed application
 
 Follow a request from sign-in to the service that enforces access.
 
-**[Sign in once with OIDC](guides/portal-authentication.md)** (Draft): Follow an OpenID Connect sign-in from ZITADEL to a server-side portal session and test logout across Next.js apps.
+**[Sign in once with OIDC](guides/portal-authentication.md)**: Follow an OpenID Connect sign-in from ZITADEL to a server-side portal session and test logout across Next.js apps.
 
 1. Who handles the OIDC callback?
 2. Where do tokens live when several apps share a session?
 3. What happens on refresh and sign-out?
 
-**[Manage application access in ZITADEL](guides/application-authorization.md)** (Draft): Grant viewer or operator access in ZITADEL and verify the same decision in the portal and Spring Boot APIs.
+**[Manage application access in ZITADEL](guides/application-authorization.md)**: Grant viewer or operator access in ZITADEL and verify the same decision in the portal and Spring Boot APIs.
 
 1. Where do I give a user access to an app?
 2. What stops someone calling the service directly?
@@ -394,22 +394,22 @@ Follow a request from sign-in to the service that enforces access.
 
 Choose shared services for an existing cluster. For commands and installation profiles, go to [Pyahu K8s](https://k8s.pyahu.io/docs/).
 
-**[Shared services on an existing Kubernetes cluster](guides/cluster-services.md)** (Draft): Decide which controllers to keep, what to install and when to stop before two teams manage the same resources.
+**[Shared services on an existing Kubernetes cluster](guides/cluster-services.md)**: Decide which controllers to keep, what to install and when to stop before two teams manage the same resources.
 
 1. Who owns each shared service?
 2. What should block an installation?
 
-**[Gateway API with Envoy Gateway](guides/gateway-api.md)** (Draft): Follow a request from a shared Gateway to an HTTPRoute and Service. Diagnose attachment and backend failures separately.
+**[Gateway API with Envoy Gateway](guides/gateway-api.md)**: Follow a request from a shared Gateway to an HTTPRoute and Service. Diagnose attachment and backend failures separately.
 
 1. Who can attach a route to a shared gateway?
 2. Where did the request stop?
 
-**[GitOps delivery with Argo CD](guides/gitops-argocd.md)** (Draft): Separate deployment ownership from application builds. Decide when to synchronize, repair drift and remove resources.
+**[GitOps delivery with Argo CD](guides/gitops-argocd.md)**: Separate deployment ownership from application builds. Decide when to synchronize, repair drift and remove resources.
 
 1. Who should update a Deployment?
 2. Should Argo CD fix every difference automatically?
 
-**[OpenTelemetry and Grafana on Kubernetes](guides/cluster-observability.md)** (Draft): Diagnose missing traces, logs and metrics across Tempo, Loki, Prometheus and Grafana using one request.
+**[OpenTelemetry and Grafana on Kubernetes](guides/cluster-observability.md)**: Diagnose missing traces, logs and metrics across Tempo, Loki, Prometheus and Grafana using one request.
 
 1. Where does each signal go?
 2. Why does a trace have no matching logs?

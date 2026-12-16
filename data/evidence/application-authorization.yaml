@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-grant-revoke-1
+  card: grant-revoke
+  claim: "The portal rechecks the grant and drops operator access when the same subject no longer has the role."
+  badge: reproduced
+  test: acceptance/portal::TestRoleRevocation
+  result: "The first lookup grants operator access. The next lookup returns no applications. A changed subject and an outage both cause errors."
+  limitations: "The test uses simulated provider responses. It does not edit ZITADEL grants or invoke a protected backend."

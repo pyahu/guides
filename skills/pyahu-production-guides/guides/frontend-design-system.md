@@ -6,8 +6,6 @@ Choose components, change a theme and test an accessible Next.js screen without 
 
 On the web: https://guides.pyahu.io/guides/frontend-design-system/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The new Orders page looks right in light mode. In dark mode, the total disappears and the keyboard focus is hard to see.
 
 Use one screen to decide which styles belong to the brand, which interactions need React and which checks belong in CI.

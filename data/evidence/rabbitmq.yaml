@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-rmq-idempotent-1
+  card: rmq-idempotent
+  claim: "Recording a unique message ID and applying the credit in the same PostgreSQL transaction allows retry after rollback and skips a duplicate after commit."
+  badge: reproduced
+  test: gradle/single-hexagonal::TransactionBoundariesTest
+  result: "A rolled-back credit leaves the balance at zero. Processing message 42 twice more credits 10 in total."
+  limitations: "The test repeats the consumer operation directly. It does not exercise RabbitMQ delivery or acknowledgements."

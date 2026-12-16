@@ -6,8 +6,6 @@ Publish and consume events from Spring Boot 4.2 without losing them or sending t
 
 On the web: https://guides.pyahu.io/guides/kafka/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 An order is saved and the "order placed" event never reaches billing. Or it reaches billing twice and the customer
 is charged twice. Nobody sees an error: the database committed and Kafka said yes. The gap was in between.
 

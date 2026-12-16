@@ -6,8 +6,6 @@ When a cache helps a Spring Boot 4.2 service and how to run one on Valkey with T
 
 On the web: https://guides.pyahu.io/guides/caching/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The product page got slow, so someone added a cache. It was fast for a week. Then a price change took an hour to
 show up and a deploy filled the cache with values the new code could not read. The day Valkey restarted, every pod
 hammered the database at once.

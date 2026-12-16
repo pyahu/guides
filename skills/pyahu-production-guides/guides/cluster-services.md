@@ -6,8 +6,6 @@ Decide which controllers to keep, what to install and when to stop before two te
 
 On the web: https://guides.pyahu.io/guides/cluster-services/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The platform team already runs a gateway and monitoring. Your new service also comes with a list of infrastructure requirements. Which pieces can you reuse?
 
 Start with the capabilities the application needs. Use the existing cluster as the source of facts and a rendered profile as a proposal.

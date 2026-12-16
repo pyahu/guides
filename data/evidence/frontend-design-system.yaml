@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-ui-theme-1
+  card: ui-theme
+  claim: "The portal and both application zones render the same initial Pyahu theme on the root element."
+  badge: reproduced
+  test: acceptance/portal::TestSharedTheme
+  result: "The server-rendered HTML for the portal, Orders and Billing has data-py-theme set to dark on html."
+  limitations: "Static rendering checks the initial theme only. It does not evaluate colors, keyboard behavior or theme changes in a browser."

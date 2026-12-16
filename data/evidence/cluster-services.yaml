@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-plat-review-1
+  card: plat-review
+  claim: "Changing the namespace in Kustomize gives a Role a different namespace but leaves a same-named ClusterRole shared."
+  badge: reproduced
+  test: acceptance/kubernetes::TestNamespaceDoesNotIsolateClusterRole
+  result: "The two renders place the reader Role in platform and orders. Both declare the same reader ClusterRole without a namespace."
+  limitations: "This compares rendered identities only. It does not discover installed releases, permissions or controller ownership."

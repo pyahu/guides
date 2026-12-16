@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-gweb-codegen-1
+  card: gweb-codegen
+  claim: "Buf and protoc-gen-es regenerate the checked-in TypeScript contract from Billing's Protobuf source."
+  badge: reproduced
+  test: acceptance/portal::TestBillingCodeGeneration
+  result: "The portal's api:check command generates invoice_pb.ts in a temporary directory and diff finds no changes."
+  limitations: "The check covers generated types and service descriptors. It does not call the gRPC server."

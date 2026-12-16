@@ -6,8 +6,6 @@ Package, vary per environment, validate and apply the manifests of a Spring Boot
 
 On the web: https://guides.pyahu.io/guides/kubernetes-manifests/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 A label added to "every object" breaks the next deploy, because it also landed in the Deployment's selector. A
 config change sits in the cluster for a week and no pod ever reads it. Someone ran `kubectl edit` in production and
 nobody knows what is really running.

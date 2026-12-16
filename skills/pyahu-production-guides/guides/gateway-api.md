@@ -6,8 +6,6 @@ Follow a request from a shared Gateway to an HTTPRoute and Service. Diagnose att
 
 On the web: https://guides.pyahu.io/guides/gateway-api/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 Your application works through its Service. The public hostname still returns a 404. Restarting the application tells you little about how the gateway chose a route.
 
 Trace the request across the platform and application namespaces. The example uses an existing Envoy Gateway installation.
@@ -73,6 +71,33 @@ endpoints. Status belongs to a specific parent and controller. A stale condition
 ## Put it all together
 
 Use an isolated test hostname and a harmless health endpoint.
+
+### Check the route parent
+
+Save this filter as `route.jq`. It checks the `http` listener of `platform-system/public-gateway`.
+Set `CONTROLLER` to the GatewayClass's `spec.controllerName`.
+
+From [`route.jq`](https://github.com/pyahu/guides/blob/main/fixtures/single-hexagonal/checks/route.jq):
+
+```text
+def current($type; $generation):
+  any(.conditions[]?;
+    .type == $type and .status == "True" and .observedGeneration == $generation);
+
+.metadata.generation as $gen
+| any(.status.parents[]?;
+    .controllerName == $controller and
+    (.parentRef.group // "gateway.networking.k8s.io") == "gateway.networking.k8s.io" and
+    (.parentRef.kind // "Gateway") == "Gateway" and
+    .parentRef.namespace == "platform-system" and
+    .parentRef.name == "public-gateway" and
+    .parentRef.sectionName == "http" and
+    current("Accepted"; $gen) and current("ResolvedRefs"; $gen))
+```
+
+**Check it:** Run `kubectl -n orders get httproute orders -o json | jq -e --arg controller "$CONTROLLER" -f route.jq`.
+A result of `true` means the matching parent reports both conditions for the current route generation.
+Check the Gateway and backend separately.
 
 ### Compare two requests
 

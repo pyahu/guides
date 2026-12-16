@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-cache-consistency-1
+  card: cache-consistency
+  claim: "Spring's transaction-aware cache keeps the entry visible until commit and discards a pending eviction on rollback."
+  badge: reproduced
+  test: gradle/single-hexagonal::TransactionBoundariesTest
+  result: "The original value survives a rollback and remains readable inside the next transaction. After commit the key is absent."
+  limitations: "The Spring decorator wraps an in-memory cache. Valkey, expiration and concurrent repopulation are outside this test."

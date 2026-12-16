@@ -14,6 +14,7 @@ guide:
       text: "Where did the request stop?"
       answeredIn: edge-status
 ---
+import Recipe from '../../../components/Recipe.astro';
 import GuideStatus from '../../../components/GuideStatus.astro';
 import Checklist from '../../../components/Checklist.astro';
 import GuideReferences from '../../../components/GuideReferences.astro';
@@ -84,6 +85,17 @@ endpoints. Status belongs to a specific parent and controller. A stale condition
 ## Put it all together
 
 Use an isolated test hostname and a harmless health endpoint.
+
+### Check the route parent
+
+Save this filter as `route.jq`. It checks the `http` listener of `platform-system/public-gateway`.
+Set `CONTROLLER` to the GatewayClass's `spec.controllerName`.
+
+<Recipe id="edge-current-parent" path="fixtures/single-hexagonal/checks/route.jq" start="def current" end="current(" lang="text" />
+
+**Check it:** Run `kubectl -n orders get httproute orders -o json | jq -e --arg controller "$CONTROLLER" -f route.jq`.
+A result of `true` means the matching parent reports both conditions for the current route generation.
+Check the Gateway and backend separately.
 
 ### Compare two requests
 

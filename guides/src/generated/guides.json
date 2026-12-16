@@ -7,8 +7,8 @@
       "title": "Manage application access in ZITADEL",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 3 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 3 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -38,8 +38,15 @@
         },
         "grant-revoke": {
           "title": "3. How do I check that removing a role works?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-grant-revoke-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-grant-revoke-1 · reproduced by acceptance/portal::TestRoleRevocation. The portal rechecks the grant and drops operator access when the same subject no longer has the role. Result: The first lookup grants operator access. The next lookup returns no applications. A changed subject and an outage both cause errors. Limitations: The test uses simulated provider responses. It does not edit ZITADEL grants or invoke a protected backend.",
+              "test": "acceptance/portal::TestRoleRevocation"
+            }
+          ]
         },
         "grant-roles": {
           "title": "1. Where do I give a user access to an app?",
@@ -1240,8 +1247,8 @@
       "title": "Caching with Valkey",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -1301,8 +1308,15 @@
         },
         "cache-consistency": {
           "title": "5. How do I keep the cache in step with the database?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-cache-consistency-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-cache-consistency-1 · reproduced by gradle/single-hexagonal::TransactionBoundariesTest. Spring's transaction-aware cache keeps the entry visible until commit and discards a pending eviction on rollback. Result: The original value survives a rollback and remains readable inside the next transaction. After commit the key is absent. Limitations: The Spring decorator wraps an in-memory cache. Valkey, expiration and concurrent repopulation are outside this test.",
+              "test": "gradle/single-hexagonal::TransactionBoundariesTest"
+            }
+          ]
         },
         "cache-degraded": {
           "title": "7. What if Valkey is slow or down?",
@@ -2044,8 +2058,8 @@
       "title": "OpenTelemetry and Grafana on Kubernetes",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 2 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 2 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -2064,8 +2078,15 @@
       "cards": {
         "sig-join": {
           "title": "2. Why does a trace have no matching logs?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-sig-join-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-sig-join-1 · reproduced by acceptance/observability::TestSignalsArrive. For a sampled request, querying Tempo and Loki independently finds the server span and a log with the same trace ID. Result: Tempo returns the /ping server span for single-hexagonal. Filtering Loki by service_name and the same trace_id returns the ping line. Limitations: The local Grafana LGTM stack receives OTLP logs. The test does not check Alloy pod labels, the Kubernetes profile or Grafana's trace link.",
+              "test": "acceptance/observability::TestSignalsArrive"
+            }
+          ]
         },
         "sig-paths": {
           "title": "1. Where does each signal go?",
@@ -2130,8 +2151,8 @@
       "title": "Shared services on an existing Kubernetes cluster",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 2 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 2 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -2155,8 +2176,15 @@
         },
         "plat-review": {
           "title": "2. What should block an installation?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-plat-review-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-plat-review-1 · reproduced by acceptance/kubernetes::TestNamespaceDoesNotIsolateClusterRole. Changing the namespace in Kustomize gives a Role a different namespace but leaves a same-named ClusterRole shared. Result: The two renders place the reader Role in platform and orders. Both declare the same reader ClusterRole without a namespace. Limitations: This compares rendered identities only. It does not discover installed releases, permissions or controller ownership.",
+              "test": "acceptance/kubernetes::TestNamespaceDoesNotIsolateClusterRole"
+            }
+          ]
         }
       },
       "contents": [
@@ -3463,8 +3491,8 @@
       "title": "Build with the Pyahu Design System",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 3 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 3 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -3499,8 +3527,15 @@
         },
         "ui-theme": {
           "title": "2. How do I use my team's colors in light and dark mode?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-ui-theme-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-ui-theme-1 · reproduced by acceptance/portal::TestSharedTheme. The portal and both application zones render the same initial Pyahu theme on the root element. Result: The server-rendered HTML for the portal, Orders and Billing has data-py-theme set to dark on html. Limitations: Static rendering checks the initial theme only. It does not evaluate colors, keyboard behavior or theme changes in a browser.",
+              "test": "acceptance/portal::TestSharedTheme"
+            }
+          ]
         }
       },
       "contents": [
@@ -3574,8 +3609,8 @@
       "title": "One portal with Next.js applications",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 3 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 3 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -3605,8 +3640,15 @@
         },
         "zone-routes": {
           "title": "2. How do the apps share one domain and navigation?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-zone-routes-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-zone-routes-1 · reproduced by acceptance/portal::TestZoneRouting. The reference edge routes Orders pages to the current zone and keeps requests for a previous release's static assets on that release. Result: The Orders page reaches the new server even with the old deployment ID. The matching static script reaches the old server. The session endpoint reaches the portal. Limitations: The test runs the local edge against HTTP test servers. It does not roll out Next.js containers.",
+              "test": "acceptance/portal::TestZoneRouting"
+            }
+          ]
         },
         "zone-split": {
           "title": "1. When is a microfrontend worth the extra build?",
@@ -3678,8 +3720,8 @@
       "title": "Gateway API with Envoy Gateway",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 2 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 2 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -3703,8 +3745,15 @@
         },
         "edge-status": {
           "title": "2. Where did the request stop?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-edge-status-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-edge-status-1 · reproduced by acceptance/kubernetes::TestRouteStatus. The route filter requires current Accepted and ResolvedRefs conditions from the intended Gateway listener and controller. Result: The filter accepts a matching parent among two entries and rejects stale status, failed references, absent parents and other gateways, listeners or controllers. Limitations: The input is sample HTTPRoute JSON. The test does not run Envoy or check the Gateway, endpoints or network path.",
+              "test": "acceptance/kubernetes::TestRouteStatus"
+            }
+          ]
         }
       },
       "contents": [
@@ -3754,8 +3803,8 @@
       "title": "GitOps delivery with Argo CD",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 2 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 2 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -3774,8 +3823,15 @@
       "cards": {
         "sync-drift": {
           "title": "2. Should Argo CD fix every difference automatically?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-sync-drift-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-sync-drift-1 · reproduced by acceptance/kubernetes::TestAutoscalerOwnsReplicas. The production manifests leave the Orders replica count to the autoscaler so the desired Deployment does not declare a competing value. Result: The rendered HorizontalPodAutoscaler targets Deployment/orders and the Deployment omits spec.replicas. Limitations: This checks the desired manifests only. It does not run Argo CD, reconcile live drift or exercise pruning.",
+              "test": "acceptance/kubernetes::TestAutoscalerOwnsReplicas"
+            }
+          ]
         },
         "sync-owner": {
           "title": "1. Who should update a Deployment?",
@@ -4503,8 +4559,8 @@
       "title": "gRPC behind a Next.js frontend",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -4574,8 +4630,15 @@
         },
         "gweb-codegen": {
           "title": "2. How does the frontend get typed clients?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-gweb-codegen-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-gweb-codegen-1 · reproduced by acceptance/portal::TestBillingCodeGeneration. Buf and protoc-gen-es regenerate the checked-in TypeScript contract from Billing's Protobuf source. Result: The portal's api:check command generates invoice_pb.ts in a temporary directory and diff finds no changes. Limitations: The check covers generated types and service descriptors. It does not call the gRPC server.",
+              "test": "acceptance/portal::TestBillingCodeGeneration"
+            }
+          ]
         },
         "gweb-deadlines": {
           "title": "4. How long does a page wait for the service?",
@@ -5362,8 +5425,8 @@
       "title": "JPA and jOOQ",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -5448,8 +5511,15 @@
         },
         "orm-persistence-context": {
           "title": "2. What does JPA do behind my back?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-orm-persistence-context-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-orm-persistence-context-1 · reproduced by gradle/single-hexagonal::DirtyCheckingTest. Hibernate writes a change to a managed entity when the transaction commits without an explicit save. Result: After the transaction increments the counter, a separate JDBC connection reads 11 in place of 10. Limitations: One entity on PostgreSQL with schema validation enabled. The test does not cover associations or jOOQ.",
+              "test": "gradle/single-hexagonal::DirtyCheckingTest"
+            }
+          ]
         },
         "orm-projections": {
           "title": "5. How do I read data without loading entities?",
@@ -6297,8 +6367,8 @@
       "title": "Kafka with the outbox",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -6388,8 +6458,15 @@
         },
         "kafka-why-outbox": {
           "title": "1. Why do events get lost or sent twice?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-kafka-why-outbox-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-kafka-why-outbox-1 · reproduced by gradle/single-hexagonal::TransactionBoundariesTest. Writing the order and its outbox row in the same PostgreSQL transaction keeps both changes on commit and neither on rollback. Result: After rolling back order 1 and committing order 2, both tables contain only the entry for order 2. Limitations: The test covers the database write. It does not publish to Kafka or run Debezium.",
+              "test": "gradle/single-hexagonal::TransactionBoundariesTest"
+            }
+          ]
         }
       },
       "contents": [
@@ -7043,8 +7120,8 @@
       "title": "Kubernetes manifests: plain, Helm or Kustomize",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [
         {
           "title": "10 · Kubernetes manifests: plain YAML, Helm and Kustomize",
@@ -7118,8 +7195,15 @@
         },
         "man-image-digest": {
           "title": "5. How do I make sure the cluster runs the image I tested?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-man-image-digest-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-man-image-digest-1 · reproduced by acceptance/kubernetes::TestProductionImageByDigest. Setting the Orders image by digest in the production overlay puts that exact reference in the rendered Deployment. Result: Kustomize replaces the placeholder with the supplied sha256 digest on the app container. Limitations: The test renders a temporary copy with a sample digest. It does not push an image or contact a cluster.",
+              "test": "acceptance/kubernetes::TestProductionImageByDigest"
+            }
+          ]
         },
         "man-labels": {
           "title": "3. Which labels go on every object and which go in the selector?",
@@ -8615,8 +8699,8 @@
       "title": "Next.js next to the service",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -8686,8 +8770,15 @@
         },
         "next-headers": {
           "title": "7. Which security headers does the frontend need?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-next-headers-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-next-headers-1 · reproduced by acceptance/portal::TestNextHeaders. The portal, Orders and Billing disable the Next.js powered-by header and configure protection against content sniffing and framing on every path. Result: Each Next.js configuration returns a /:path* rule with nosniff, DENY and a frame-ancestors directive set to 'none'. Limitations: The test loads the configurations. It does not inspect HTTP responses from a running server or proxy.",
+              "test": "acceptance/portal::TestNextHeaders"
+            }
+          ]
         },
         "next-kubernetes": {
           "title": "6. How do I run the frontend in Kubernetes?",
@@ -9615,8 +9706,8 @@
       "title": "Sign in once with OIDC",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 3 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 3 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -9641,8 +9732,15 @@
       "cards": {
         "login-callback": {
           "title": "1. Who handles the OIDC callback?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-login-callback-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-login-callback-1 · reproduced by acceptance/portal::TestLoginReturnPath. The portal's return path policy accepts registered pages and rejects external destinations and extra parameters. Result: Both / and /account are accepted. An absolute URL, a protocol-relative URL and a return path with an extra parameter are rejected. Limitations: This exercises the destination check in isolation. It does not complete an OIDC login.",
+              "test": "acceptance/portal::TestLoginReturnPath"
+            }
+          ]
         },
         "login-logout": {
           "title": "3. What happens on refresh and sign-out?",
@@ -10243,8 +10341,8 @@
       "title": "RabbitMQ",
       "state": "draft",
       "baseline": "v0.1-b10",
-      "coverage": "None of its 8 steps is tested here yet",
-      "draft": true,
+      "coverage": "1 of 8 steps is tested here (1 tested claim: 1 reproduced)",
+      "draft": false,
       "sources": [],
       "questions": [
         {
@@ -10304,8 +10402,15 @@
         },
         "rmq-idempotent": {
           "title": "6. Why was the same message processed twice?",
-          "coverage": "not tested here",
-          "records": []
+          "coverage": "1 tested claim: 1 reproduced",
+          "records": [
+            {
+              "id": "ev-rmq-idempotent-1",
+              "badge": "reproduced",
+              "canonical": "Evidence ev-rmq-idempotent-1 · reproduced by gradle/single-hexagonal::TransactionBoundariesTest. Recording a unique message ID and applying the credit in the same PostgreSQL transaction allows retry after rollback and skips a duplicate after commit. Result: A rolled-back credit leaves the balance at zero. Processing message 42 twice more credits 10 in total. Limitations: The test repeats the consumer operation directly. It does not exercise RabbitMQ delivery or acknowledgements.",
+              "test": "gradle/single-hexagonal::TransactionBoundariesTest"
+            }
+          ]
         },
         "rmq-limits": {
           "title": "7. How do I stop a queue from growing forever?",

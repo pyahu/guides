@@ -6,8 +6,6 @@ A production Next.js frontend in the same repository as the Spring Boot service,
 
 On the web: https://guides.pyahu.io/guides/nextjs/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The new screen works on your laptop. In staging it calls the production API, the access token shows up in the
 browser's developer tools and a deploy drops every open request. The frontend is fine. It runs in more places than you
 thought, and each place sees different things.

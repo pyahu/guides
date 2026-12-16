@@ -110,14 +110,21 @@
       "fixture": "single-hexagonal",
       "baseline": "v0.1-b10",
       "lang": "kotlin",
-      "sha256": "c2aaf20f66af7b6eb31b8c1bb9ce44df5ef8d0ea3c0a1b2333bbe959e5be8977"
+      "sha256": "031c1a0c889cb3ef9ed33db1bc0104802f773d0b83620479aa93bad9adc5de72"
+    },
+    {
+      "path": "fixtures/single-hexagonal/checks/route.jq",
+      "fixture": "single-hexagonal",
+      "baseline": "v0.1-b10",
+      "lang": "text",
+      "sha256": "ce35cf0aba92dfdf2e9119589eb3a70d990216ca756aed8078fc24030dbe0f98"
     },
     {
       "path": "fixtures/single-hexagonal/gradle/libs.versions.toml",
       "fixture": "single-hexagonal",
       "baseline": "v0.1-b10",
       "lang": "toml",
-      "sha256": "0146fa2204e419ceeac8bcd7a8ae91af55c6e36dec42841f5221f4c79d411477"
+      "sha256": "b236825cd1995c68777b7c5f4949f55dd8b37f12e9362eb3b22d2d50fea17208"
     },
     {
       "path": "fixtures/single-hexagonal/gradle/wrapper/gradle-wrapper.properties",

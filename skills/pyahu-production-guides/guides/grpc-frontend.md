@@ -6,8 +6,6 @@ Let the Next.js server call your gRPC services with typed clients, the user's to
 
 On the web: https://guides.pyahu.io/guides/grpc-frontend/. Written for baseline v0.1-b10: Java 25, Spring Boot 4.2.0.
 
-**Draft:** no step of this guide is tested here yet.
-
 The orders service speaks gRPC and the frontend team wants to call it from the browser. They add a proxy, open
 CORS, put the access token in JavaScript and copy the generated TypeScript into three apps. A month later one copy
 is stale, a live order page leaks a stream every time someone closes the tab, and users see

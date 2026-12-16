@@ -1,0 +1,8 @@
+# Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
+- id: ev-zone-routes-1
+  card: zone-routes
+  claim: "The reference edge routes Orders pages to the current zone and keeps requests for a previous release's static assets on that release."
+  badge: reproduced
+  test: acceptance/portal::TestZoneRouting
+  result: "The Orders page reaches the new server even with the old deployment ID. The matching static script reaches the old server. The session endpoint reaches the portal."
+  limitations: "The test runs the local edge against HTTP test servers. It does not roll out Next.js containers."

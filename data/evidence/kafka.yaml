@@ -1,2 +1,8 @@
 # Tested claims of this guide. See CONTRIBUTING.md, "Evidence".
-[]
+- id: ev-kafka-why-outbox-1
+  card: kafka-why-outbox
+  claim: "Writing the order and its outbox row in the same PostgreSQL transaction keeps both changes on commit and neither on rollback."
+  badge: reproduced
+  test: gradle/single-hexagonal::TransactionBoundariesTest
+  result: "After rolling back order 1 and committing order 2, both tables contain only the entry for order 2."
+  limitations: "The test covers the database write. It does not publish to Kafka or run Debezium."

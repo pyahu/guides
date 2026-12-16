@@ -67,3 +67,15 @@ requiredTests:
   - acceptance/observability::TestSignalsArrive
   - acceptance/observability::TestLogCarriesTraceID
   - acceptance/observability::TestExemplarLinksTrace
+  - gradle/single-hexagonal::DirtyCheckingTest
+  - gradle/single-hexagonal::TransactionBoundariesTest
+  - acceptance/kubernetes::TestProductionImageByDigest
+  - acceptance/kubernetes::TestNamespaceDoesNotIsolateClusterRole
+  - acceptance/kubernetes::TestRouteStatus
+  - acceptance/kubernetes::TestAutoscalerOwnsReplicas
+  - acceptance/portal::TestNextHeaders
+  - acceptance/portal::TestBillingCodeGeneration
+  - acceptance/portal::TestSharedTheme
+  - acceptance/portal::TestZoneRouting
+  - acceptance/portal::TestLoginReturnPath
+  - acceptance/portal::TestRoleRevocation

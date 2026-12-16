@@ -124,7 +124,9 @@ The preview generator is implemented in `services/start/` with its page in `fron
 hexagonal and DDD layered services that serve gRPC, REST or both, gRPC by default, optional PostgreSQL, OIDC and
 Next.js, local dependencies started by the Pyahu CLI or Docker Compose, manifests rendered by Kustomize or a Helm
 chart, CI on GitHub Actions or Azure Pipelines, and a monorepo of verticals in one Gradle build, each with its own
-style, database and APIs. Its workflow generates all 16 combinations with gRPC, three with REST, two with Docker
+style, database and APIs. With OIDC, each vertical can add a Next.js app behind one shared portal.
+The Start workflow tests a generated portal with two web apps and one backend-only service.
+It also generates all 16 combinations with gRPC, three with REST, two with Docker
 Compose and five that pair Helm and Azure Pipelines with every other option, compares every chart with its
 overlays, runs the local stack and the inner loop of one with `pyahu up` and
 `mise run dev`, and runs each

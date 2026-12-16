@@ -8,3 +8,12 @@ build/
 # What pyahu up writes for this checkout: the trust files of the local CA.
 .pyahu/
 [[/pyahu]]
+[[#portalEnabled]]
+.env*
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+[[/portalEnabled]]

@@ -35,6 +35,43 @@ production.[[/postgres]][[#oidc]] ZITADEL runs on https://zitadel.localhost with
 `Developer1!`); its project `[[name]]` is the audience every vertical accepts. In each environment set
 `OIDC_ISSUER_URI` and `OIDC_AUDIENCE` (security guide).[[/oidc]]
 
+[[#portalEnabled]]
+## Run the web apps
+
+Keep the stack running after `pyahu up`. Start the Spring services with `mise run dev` in one terminal.
+In another, use Node.js from `.node-version` at the repository root.
+
+```sh
+npm ci
+npm run setup
+npm run dev
+```
+
+Open [the portal](https://localhost:3443/) and sign in with the local user above. Choose an application
+and select **Test service**. The portal calls its Spring service using gRPC when available and REST
+otherwise. The browser never receives an access token.
+
+[[#verticals]]
+[[#web]]
+- [`[[name]]`](https://localhost:3443/[[name]]) uses [its own Next.js build](verticals/[[name]]/web/).
+[[/web]]
+[[/verticals]]
+
+The [Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal) provides the components.
+Edit shared navigation and appearance in `packages/platform-ui`. The app switcher discovers
+`verticals/*/web/package.json`. Run `npm run api` after changing a contract or adding a web package.
+
+Setup creates a private local secret and migrates the dedicated `portal_sessions` database.
+Keep `.env.oidc.local`, `.env.portal.local` and `.pyahu/` private. Only the portal needs OIDC credentials.
+For deployment, register the exact HTTPS callback at `/api/auth/callback/oidc`, use a secret manager,
+set the portal database and service addresses and route each path as in `scripts/edge.mjs`.
+The local credentials and proxy are for development only.
+
+Check with `npm run api:check`, `npm run verify` and `npm run build`. To test the full sign-in flow,
+stop the web dev server, leave the stack and services running, install Chromium with
+`npx playwright install chromium` and run `npm run test:e2e`.
+
+[[/portalEnabled]]
 ## Work on it
 
 `mise.toml` holds the tasks of the inner loop (local development guide, step 9). The tools come from the

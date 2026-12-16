@@ -120,7 +120,9 @@ function listen(update: () => void) {
 export default function Portal({
   path,
   children,
+  sample = false,
 }: {
+  sample?: boolean;
   path: Path;
   children?: (pt: boolean, check: () => void) => ReactNode;
 }) {
@@ -252,7 +254,7 @@ export default function Portal({
             <PageHeader
               title={path === '/' ? t.title : title}
               description={path === '/' ? t.subtitle : state.displayName}
-              actions={current ? <Badge>{t.sample}</Badge> : <Badge tone="positive">{t.session}</Badge>}
+              actions={sample ? <Badge>{t.sample}</Badge> : <Badge tone="positive">{t.session}</Badge>}
             />
             {children ? (
               <div key={state.userId}>{children(pt, check)}</div>

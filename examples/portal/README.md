@@ -4,7 +4,7 @@ Sign in once with ZITADEL. Move between Orders, Billing and the portal with the 
 and theme. Each app has its own Next.js build and uses the [Pyahu Design System](https://design.pyahu.io/docs/#build-a-portal).
 
 This is a local example of [ADR 0011](../../docs/adr/0011-portal-and-web-verticals.md).
-The Starter still generates backend-only monorepos. The example uses synthetic purchases and local
+For Spring services, [generate a monorepo](https://start.pyahu.io/?layout=monorepo&verticals=orders,billing,inventory&auth=oidc&webVerticals=orders,billing). This example uses synthetic purchases and local
 Node.js resource servers. It does not access real orders, process payments or require a cloud account.
 
 ## Run locally

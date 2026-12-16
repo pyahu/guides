@@ -141,9 +141,10 @@ recommend flat names mapped to their folders instead: `:orders` lives in `vertic
 
 ### When this is not for you
 
-- A web app that serves the whole platform rather than one vertical, such as the home page and the login: give it a
-  root folder of its own. A vertical's web app stays in its `web/` folder, outside the Gradle build, with its own
-  toolchain (see [Next.js](nextjs.md)), and generates its client from the vertical's contract file.
+- For a shared home page and login, select Next.js on the verticals that need a UI in the
+  [Starter](https://start.pyahu.io/?layout=monorepo&verticals=orders,billing,inventory&auth=oidc&webVerticals=orders,billing).
+  In this example, `webVerticals=orders,billing` creates a shared `portal/` and a `web/` folder in
+  each selected vertical. Inventory stays backend-only. Follow the generated README to sign in with OIDC.
 - Configuring the build stays slow even with the configuration cache (step 7), or several organisations share the
   repository: split it into one build per product, joined with `includeBuild`.
 

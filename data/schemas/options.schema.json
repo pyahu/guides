@@ -190,6 +190,29 @@
             "$ref": "#/$defs/vertical"
           }
         }
+      },
+      "if": {
+        "properties": {
+          "verticals": {
+            "contains": {
+              "properties": {
+                "frontend": {
+                  "const": "nextjs"
+                }
+              },
+              "required": [
+                "frontend"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "auth": {
+            "const": true
+          }
+        }
       }
     },
     "vertical": {
@@ -266,7 +289,40 @@
             "persistence"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "frontend": {
+                "const": "nextjs"
+              }
+            },
+            "required": [
+              "frontend"
+            ]
+          },
+          "then": {
+            "properties": {
+              "name": {
+                "not": {
+                  "enum": [
+                    "portal",
+                    "login",
+                    "logout",
+                    "account",
+                    "public",
+                    "assets",
+                    "auth",
+                    "favicon",
+                    "static"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

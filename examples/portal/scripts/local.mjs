@@ -3,6 +3,7 @@ import { createServer } from 'node:https';
 import { spawn } from 'node:child_process';
 import { parseEnv } from 'node:util';
 import { apps } from './registry.mjs';
+import { demoServices } from './settings.mjs';
 import { mount } from './edge.mjs';
 
 const replica = process.argv.includes('--replica');
@@ -48,7 +49,7 @@ function launch(id, args, env) {
 for (const event of ['SIGINT', 'SIGTERM']) process.on(event, stop);
 mount(server, targets, 'localhost:' + port, dev);
 server.listen(port, '127.0.0.1', () => {
-  if (!replica) {
+  if (!replica && demoServices) {
     const { OIDC_ISSUER_URI, OIDC_CLIENT_ID, OIDC_AUDIENCE, SSL_CERT_FILE, NODE_OPTIONS } = settings;
     launch('resources', ['scripts/resources.ts'], {
       OIDC_ISSUER_URI,

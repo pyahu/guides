@@ -1,22 +1,23 @@
 /* The identity of initializer.pyahu.io: same tokens, fonts and buttons. */
 :root {
+  --py-sans: 'Space Grotesk Variable', system-ui, sans-serif;
   color-scheme: dark;
-  --bg: #070b16;
-  --surface: #0d1424;
+  --bg: var(--py-page);
+  --surface: var(--py-panel);
   --surface-strong: #121d33;
   --code-bg: #09111f;
-  --ink: #f8fafc;
-  --muted: #a9b5c8;
+  --ink: var(--py-text);
+  --muted: var(--py-muted);
   --dim: #7f91ab;
-  --line: #273550;
+  --line: var(--py-line);
   --line-strong: #344a68;
-  --blue: #7cb4ff;
+  --blue: var(--py-highlight);
   --accent: #51d6cc;
-  --warm: #ffc387;
+  --warm: var(--py-warning);
   --violet: #c9b6ff;
-  --danger: #ff8f8f;
-  --font: 'Space Grotesk Variable', 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', Consolas, monospace;
+  --danger: var(--py-danger);
+  --font: var(--py-sans);
+  --mono: var(--py-mono);
   --header: 64px;
   --ease: 140ms ease-out;
   font-family: var(--font);
@@ -108,8 +109,10 @@ details summary::-webkit-details-marker { display: none; }
 .choice-row { display: grid; gap: .4rem; }
 .verticals { display: grid; gap: 12px; }
 .vertical-row { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
-.vertical-row .icon-button { justify-self: start; }
-.verticals > .button { justify-self: start; }
+.vertical-actions { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.verticals > .py-button { justify-self: start; }
+.verticals > small { line-height: 1.55; }
+.verticals > small a { color: var(--blue); }
 .choice-label { font-size: .85rem; }
 .segments { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); width: fit-content; max-width: 100%; }
 .segment { position: relative; display: flex; align-items: center; height: 32px; border: 1px solid transparent; border-radius: 6px; padding: 0 .85rem; color: var(--muted); cursor: pointer; font-size: .85rem; transition: background var(--ease), color var(--ease), border-color var(--ease); }
@@ -126,12 +129,8 @@ details summary::-webkit-details-marker { display: none; }
 .dock { grid-area: dock; display: grid; gap: .5rem; border-top: 1px solid var(--line); padding: 12px 8px 0 2px; }
 .dock-buttons { display: flex; gap: .6rem; }
 .notice { color: var(--danger); font-size: .85rem; }
-.button { display: inline-flex; gap: .7rem; min-height: 44px; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 7px; padding: 0 1.2rem; font-size: .95rem; cursor: pointer; transition: background var(--ease), border-color var(--ease); }
-.button:disabled { opacity: .6; cursor: progress; }
-.button.primary { flex: 1; background: #2563eb; color: white; box-shadow: inset 0 1px #ffffff25; }
-.button.primary:hover:not(:disabled) { background: #3479ee; }
-.button.quiet { border-color: var(--line-strong); color: #cad5e5; background: transparent; }
-.button.quiet:hover:not(:disabled) { background: var(--surface-strong); }
+.dock-buttons .py-button { min-height: 44px; }
+.dock-buttons .generate { flex: 1; }
 kbd { border: 1px solid #ffffff38; border-radius: 4px; padding: 0 .3rem; color: #dbe8ff; font-size: .7rem; line-height: 1.5; }
 .icon-button { height: 28px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 .6rem; color: #cad5e5; background: transparent; font-size: .75rem; cursor: pointer; white-space: nowrap; transition: background var(--ease); }
 .icon-button:hover { background: var(--surface-strong); }

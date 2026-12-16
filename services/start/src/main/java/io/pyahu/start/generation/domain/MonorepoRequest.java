@@ -15,7 +15,8 @@ import java.util.Set;
  * description, one identity provider for all, and each vertical with its own architecture and database. Its local
  * dependencies always start with the Pyahu CLI.
  */
-public record MonorepoRequest(String name, String group, String description, Auth auth, List<Vertical> verticals)
+public record MonorepoRequest(
+        String name, String group, String description, Auth auth, List<Vertical> verticals, Set<String> webVerticals)
         implements GenerationRequest {
 
     /** More would make one zip a platform nobody reviews; add the rest as folders later. */
@@ -33,6 +34,7 @@ public record MonorepoRequest(String name, String group, String description, Aut
         requireNonNull(description, "description");
         requireNonNull(auth, "auth");
         verticals = List.copyOf(verticals);
+        webVerticals = Set.copyOf(webVerticals);
     }
 
     /**
@@ -56,7 +58,11 @@ public record MonorepoRequest(String name, String group, String description, Aut
                 ProjectField.API)) {
             String value = fields.get(single.id());
             if (value != null && !value.isBlank()) {
-                errors.add(new FieldError(single.id(), "set per vertical in verticals when layout=monorepo"));
+                errors.add(new FieldError(
+                        single.id(),
+                        single.equals(ProjectField.FRONTEND)
+                                ? "use webVerticals with auth=oidc when layout=monorepo"
+                                : "set per vertical in verticals when layout=monorepo"));
             }
         }
         // The delivery options are for a project of one service until a monorepo team needs them (ADR 0010).
@@ -88,10 +94,45 @@ public record MonorepoRequest(String name, String group, String description, Aut
                 verticals = verticals(checked, errors);
             }
         }
+        Set<String> web = webVerticals(fields, verticals, auth, errors);
         if (!errors.isEmpty()) {
             throw new InvalidProjectRequest(errors);
         }
-        return new MonorepoRequest(n, g, d, Choice.of(Auth.class, auth).orElseThrow(), verticals);
+        return new MonorepoRequest(n, g, d, Choice.of(Auth.class, auth).orElseThrow(), verticals, web);
+    }
+
+    private static Set<String> webVerticals(
+            Map<String, String> fields, List<Vertical> verticals, String auth, List<FieldError> errors) {
+        String field = ProjectField.WEB_VERTICALS.id();
+        String value = fields.getOrDefault(field, "").strip();
+        if (value.isEmpty()) {
+            return Set.of();
+        }
+        if (!Auth.OIDC.id().equals(auth)) {
+            errors.add(new FieldError(field, "select OpenID Connect (auth=oidc) to enable the portal"));
+        }
+        if (verticals.stream().anyMatch(v -> v.name().equals("portal-sessions") && v.database() == Database.POSTGRES)) {
+            errors.add(new FieldError(field, "portal-sessions conflicts with the portal database"));
+        }
+        var names = verticals.stream().map(Vertical::name).toList();
+        var reserved =
+                Set.of("portal", "api", "login", "logout", "account", "public", "assets", "auth", "favicon", "static");
+        Set<String> selected = new HashSet<>();
+        if (value.length() > ProjectField.WEB_VERTICALS.maxLength()
+                || !ProjectField.WEB_VERTICALS.pattern().matcher(value).matches()) {
+            errors.add(new FieldError(field, "list vertical names separated by commas"));
+            return selected;
+        }
+        for (String name : value.split(",", -1)) {
+            if (!names.contains(name)) {
+                errors.add(new FieldError(field, name + " is not a declared vertical"));
+            } else if (reserved.contains(name)) {
+                errors.add(new FieldError(field, name + " is reserved by the portal"));
+            } else if (!selected.add(name)) {
+                errors.add(new FieldError(field, name + " is listed twice"));
+            }
+        }
+        return selected;
     }
 
     private static List<Vertical> verticals(String list, List<FieldError> errors) {
@@ -187,7 +228,7 @@ public record MonorepoRequest(String name, String group, String description, Aut
         options.put("rabbitmq", false);
         options.put("cache", false);
         options.put("auth", auth == Auth.OIDC);
-        options.put("frontend", Frontend.NONE.id());
+        options.put("frontend", webVerticals.isEmpty() ? Frontend.NONE.id() : Frontend.NEXTJS.id());
         options.put("pyahuCli", true);
         options.put("deploy", Deploy.DEFAULT.id());
         options.put("ci", Ci.DEFAULT.id());

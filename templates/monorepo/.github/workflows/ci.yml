@@ -128,10 +128,31 @@ jobs:
     with:
       vertical: ${{ matrix.vertical }}
 
+[[#portalEnabled]]
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm run api:check
+      - run: npm run verify
+      - run: npm run build
+      - name: Build each standalone app
+        run: |
+          for app in portal verticals/*/web; do
+            docker build --build-arg "APP=$app" --build-arg "DEPLOYMENT_ID=$GITHUB_SHA" .
+          done
+
+[[/portalEnabled]]
   # The only required check: it always reports, and fails unless every job it needs passed (monorepo guide, step 9).
   gate:
     if: always()
-    needs: [build, vertical]
+    needs: [build, vertical[[#portalEnabled]], web[[/portalEnabled]]]
     runs-on: ubuntu-24.04
     steps:
       - env:

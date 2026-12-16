@@ -198,3 +198,31 @@ test.describe('without JavaScript', () => {
     expect(download.suggestedFilename()).toBe('shop.zip');
   });
 });
+
+test('Next.js follows a vertical across renames, sharing and removal', async ({ page }) => {
+  await page.goto('/?layout=monorepo&verticals=orders,billing,stock');
+  const app = page.getByRole('group', { name: 'Vertical 1', exact: true });
+  await app.getByRole('checkbox', { name: 'Next.js' }).check();
+  await expect(page.getByRole('radio', { name: 'OpenID Connect' })).toBeChecked();
+  await expect(page).toHaveURL(/webVerticals=orders/);
+  await app.getByRole('textbox').fill('sales');
+  await expect(page).toHaveURL(/webVerticals=sales/);
+  await page.reload();
+  await expect(app.getByRole('checkbox', { name: 'Next.js' })).toBeChecked();
+  await expect(page.getByRole('treeitem', { name: 'portal', exact: true })).toBeVisible();
+  await app.getByRole('button', { name: 'Remove' }).click();
+  await expect(page).not.toHaveURL(/webVerticals=/);
+  await expect(page.getByRole('treeitem', { name: 'portal', exact: true })).toHaveCount(0);
+});
+
+test('the web selection reaches the archive, including only the requested apps', async ({ request }) => {
+  const form = { layout:'monorepo', auth:'oidc', name:'store', verticals:'shop,billing,stock', webVerticals:'shop,billing' };
+  const response = await request.post('/starter.zip', { form });
+  expect(response.status()).toBe(200);
+  const zip = await response.body();
+  for (const file of ['portal/src/server/auth.ts','packages/platform-ui/portal.tsx','verticals/shop/web/package.json','verticals/billing/web/package.json']) {
+    expect(zip.includes(Buffer.from('store/'+file))).toBe(true);
+  }
+  expect(zip.includes(Buffer.from('store/verticals/stock/web/'))).toBe(false);
+  expect((await request.post('/starter.zip', { form: { ...form, auth:'none' } })).status()).toBe(400);
+});

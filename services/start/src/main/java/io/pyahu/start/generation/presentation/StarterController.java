@@ -106,7 +106,8 @@ class StarterController implements StarterApi {
             @Nullable String deploy,
             @Nullable String ci,
             @Nullable String layout,
-            @Nullable String verticals) {
+            @Nullable String verticals,
+            @Nullable String webVerticals) {
         return starter();
     }
 
@@ -125,7 +126,8 @@ class StarterController implements StarterApi {
             @Nullable String deploy,
             @Nullable String ci,
             @Nullable String layout,
-            @Nullable String verticals) {
+            @Nullable String verticals,
+            @Nullable String webVerticals) {
         return starter();
     }
 
@@ -144,7 +146,8 @@ class StarterController implements StarterApi {
             @Nullable String deploy,
             @Nullable String ci,
             @Nullable String layout,
-            @Nullable String verticals) {
+            @Nullable String verticals,
+            @Nullable String webVerticals) {
         GenerationRequest request = GenerationRequest.of(fields(http.getParameterMap()));
         PreviewProject.Preview preview = limit.run(() -> previewProject.preview(request));
         count("initializer.projects.previewed", request);

@@ -75,6 +75,8 @@ export interface components {
             ci?: string;
             layout?: string;
             verticals?: string;
+            /** @description Comma-separated web verticals for a monorepo with OIDC. Omit for backend only. */
+            webVerticals?: string;
         };
         Preview: {
             /**
@@ -191,6 +193,8 @@ export interface components {
         Layout: string;
         /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */
         Verticals: string;
+        /** @description With layout=monorepo and auth=oidc, select declared verticals to get a Next.js app and a shared portal. List each name once, separated by commas. Omit for a backend-only monorepo. */
+        WebVerticals: string;
     };
     requestBodies: never;
     headers: never;
@@ -249,6 +253,8 @@ export interface operations {
                 layout?: components["parameters"]["Layout"];
                 /** @description With `layout=monorepo`: each vertical as `name:architecture:database:api`, separated by commas, such as `orders:hexagonal:postgres:grpc+rest,billing:ddd-layered:none:grpc`. Architecture, database and api default to `hexagonal`, `none` and `grpc`; api is `grpc`, `rest` or `grpc+rest`. */
                 verticals?: components["parameters"]["Verticals"];
+                /** @description With layout=monorepo and auth=oidc, select declared verticals to get a Next.js app and a shared portal. List each name once, separated by commas. Omit for a backend-only monorepo. */
+                webVerticals?: components["parameters"]["WebVerticals"];
             };
             header?: never;
             path?: never;

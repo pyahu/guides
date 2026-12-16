@@ -59,6 +59,25 @@ val engineResources = tasks.register<Sync>("engineResources") {
     into(layout.buildDirectory.dir("generated/engine"))
     from(rootProject.file("data/versions.yaml")) { into("baseline") }
     from(rootProject.file("templates")) { into("templates") }
+    // Publish only the source shared with the tested portal. Never include a local stack or environment.
+    from(rootProject.file("examples/portal")) {
+        include(
+            "portal/public/*.svg", "portal/src/server/*.ts", "portal/src/app/*.tsx",
+            "portal/src/app/account/page.tsx", "portal/src/app/api/auth/callback/oidc/route.ts",
+            "portal/src/app/api/platform/login/route.ts", "portal/src/app/api/platform/logout/route.ts",
+            "portal/src/app/api/platform/session/route.ts", "portal/tsconfig.json", "portal/next.config.mjs",
+            "portal/AGENTS.md", "portal/package.json", "packages/platform-ui/*.tsx",
+            "packages/platform-ui/globals.css", "packages/platform-ui/package.json",
+            "packages/session-client/*.ts", "packages/session-client/package.json",
+            "scripts/build.mjs", "scripts/edge.mjs", "scripts/local.mjs", "scripts/migrate.mjs",
+            "scripts/setup.mjs", "scripts/zones.mjs", "scripts/registry.mjs", "scripts/next.mjs",
+            "package.json", "package-lock.json", "tsconfig.json", "eslint.config.mjs", "prettier.config.mjs",
+            "tests/provider.test.ts", "e2e/login.ts", ".node-version", "Dockerfile", ".dockerignore", "playwright.config.ts",
+        )
+        exclude("portal/src/server/operation.ts", "packages/platform-ui/records.tsx", "packages/session-client/records.d.ts")
+        into("templates/portal-kit")
+    }
+    from(rootProject.file("docs/contracts/portal-session.openapi.yaml")) { into("templates/portal/docs") }
     from(rootProject.file("gradlew")) { into("templates/base") }
     from(rootProject.file("gradlew.bat")) { into("templates/base") }
     from(rootProject.file("gradle/wrapper/gradle-wrapper.jar")) { into("templates/base/gradle/wrapper") }

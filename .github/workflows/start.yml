@@ -7,6 +7,9 @@ on:
       - services/start/**
       - frontends/start-web/**
       - templates/**
+      - examples/portal/**
+      - .github/scripts/portal-tools.sh
+      - docs/contracts/portal-session.openapi.yaml
       # MonorepoFixtureTest compares the monorepo fixture with what the engine generates.
       - fixtures/monorepo/**
       - build-logic/**
@@ -28,6 +31,9 @@ on:
       - services/start/**
       - frontends/start-web/**
       - templates/**
+      - examples/portal/**
+      - .github/scripts/portal-tools.sh
+      - docs/contracts/portal-session.openapi.yaml
       # MonorepoFixtureTest compares the monorepo fixture with what the engine generates.
       - fixtures/monorepo/**
       - build-logic/**
@@ -633,3 +639,74 @@ jobs:
             docker buildx build --load --build-context "build=$context" -f "verticals/$vertical/service/Dockerfile" -t "$vertical:ci" .
             IMAGE="$vertical:ci" bash "verticals/$vertical/service/ci/smoke.sh"
           done
+
+  web-monorepo:
+    needs: [start]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      PYAHU_NO_GLOBAL_CONFIG: "1"
+      PYAHU_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: start-image
+      - name: Start the service
+        run: |
+          gunzip -c start-image.tar.gz | docker load
+          test "$(docker image inspect --format '{{.Id}}' start:ci)" = "$(cat start-image.id)"
+          docker run -d --name start -p 18080:8080 -p 18081:8081 -e MANAGEMENT_OTLP_METRICS_EXPORT_ENABLED=false start:ci
+          for _ in $(seq 1 60); do
+            if curl -sf localhost:18081/actuator/health/readiness; then exit 0; fi
+            sleep 1
+          done
+          docker logs start
+          exit 1
+      - name: Generate the portal, two web apps and one backend-only service
+        run: |
+          mkdir -p out
+          curl -fsS localhost:18080/starter.zip -d layout=monorepo -d name=store -d auth=oidc \
+            -d verticals=orders:hexagonal:none:rest,billing:ddd-layered:none:grpc,inventory \
+            -d webVerticals=orders,billing -o out/store.zip
+          cd out && unzip -q store.zip
+          test ! -d store/verticals/inventory/web
+          test -f store/verticals/inventory/service/build.gradle.kts
+          test -f store/portal/src/server/auth.ts
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: out/store/.node-version
+          cache: npm
+          cache-dependency-path: out/store/package-lock.json
+      - name: Check contracts and build the generated apps
+        working-directory: out/store
+        run: |
+          npm ci --no-fund --no-audit
+          npm run api:check
+          npm run verify
+          npm run build
+          npx playwright install --with-deps chromium
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: bash .github/scripts/portal-tools.sh
+      - name: Run the generated Spring services and sign in through the portal
+        working-directory: out/store
+        run: |
+          docker run --rm -v "$PWD:/w" -w /w "$JDK_IMAGE" ./gradlew --no-daemon :orders:bootJar :billing:bootJar :inventory:bootJar
+          pyahu up --no-global-config --no-input
+          npm run setup
+          for pair in orders:8110 billing:8120; do
+            name=${pair%:*}
+            port=${pair#*:}
+            docker run -d --name "$name" --network host --add-host zitadel.localhost:127.0.0.1 \
+              -v "$PWD/verticals/$name/service/build/libs/$name-0.1.0.jar:/app.jar:ro" \
+              -v "$PWD/.pyahu/local/certs/truststore.p12:/local-ca.p12:ro" "$JDK_IMAGE" \
+              java -Djavax.net.ssl.trustStore=/local-ca.p12 -Djavax.net.ssl.trustStorePassword=pyahu-local \
+              -jar /app.jar --server.port="$port" \
+              --management.server.port="$((port+1))" --spring.grpc.server.port="$((port+2))"
+            curl -fsS --retry 30 --retry-connrefused --retry-delay 2 "http://localhost:$port/readyz"
+          done
+          npm run test:e2e

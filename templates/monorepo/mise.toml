@@ -4,6 +4,16 @@
 # directory, so mise reads this file. Add the two tasks of a new vertical with it.
 min_version = "[[miseVersion]]"
 
+[[#portalEnabled]]
+[tasks."web:setup"]
+description = "Install the workspace and migrate portal sessions after pyahu up"
+run = "npm ci && npm run setup"
+
+[tasks.web]
+description = "Start the portal and all web verticals"
+run = "npm run dev"
+
+[[/portalEnabled]]
 [tasks."deps:up"]
 description = "Start the stack of pyahu.yaml and wait until it is ready"
 run = "pyahu up"

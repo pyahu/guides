@@ -7,6 +7,14 @@ baseline [[baseline]]: Java [[javaFeature]] and Spring Boot [[springBoot]]. Each
 database, image and deployment. The build keeps them apart; this page says how. Each vertical's own `AGENTS.md`
 says what is particular to it: read it before you change that vertical.
 
+[[#portalEnabled]]
+## Web applications
+
+Read [Run the web apps](README.md#run-the-web-apps). Keep credentials and service calls in the portal.
+Use `@example/platform-ui` for the shared layout and [Pyahu components](https://design.pyahu.io/docs/).
+Use regular links between apps and Next.js links inside one app. Generate contract types with `npm run api`.
+
+[[/portalEnabled]]
 ## Pyahu in this project
 
 The platform already uses [Pyahu Community](https://pyahu.io/llms.txt) for the work around the code. Keep using it

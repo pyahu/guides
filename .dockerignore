@@ -9,3 +9,12 @@ fixtures
 skills/README.md
 frontends
 out
+
+**/.env*
+**/.next
+**/.pyahu
+**/*.tsbuildinfo
+**/playwright-report
+**/test-results
+**/next-env.d.ts
+examples/portal/cache

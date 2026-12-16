@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
-import { localDatabase } from './settings.mjs';
+import { audience, localDatabase } from './settings.mjs';
 
 try {
   await writeFile(
@@ -9,7 +9,7 @@ try {
       'BETTER_AUTH_URL=https://localhost:3443',
       'BETTER_AUTH_SECRET=' + randomBytes(48).toString('base64url'),
       'DATABASE_URL=' + localDatabase,
-      'OIDC_AUDIENCE=portal',
+      'OIDC_AUDIENCE=' + audience,
       '',
     ].join('\n'),
     { flag: 'wx', mode: 0o600 },

@@ -16,6 +16,8 @@ releases:
       The Next.js 16.5.2 starter distinguishes access, timeout and contract errors, scopes demo styles to the
       home page and includes lint, type, unit, formatting and browser checks. GitHub Actions and Azure Pipelines
       run the browser checks and enforce a 250 KiB budget for JavaScript transferred on first load.
+      In an OIDC monorepo, select Next.js per vertical with `webVerticals`. The selected apps share a portal,
+      sign-in and the Pyahu Design System. Omit the option to keep a backend-only monorepo.
     actions:
       - id: frontend-agents
         kind: optional

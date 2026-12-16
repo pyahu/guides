@@ -44,6 +44,7 @@ paths:
         - $ref: "#/components/parameters/Ci"
         - $ref: "#/components/parameters/Layout"
         - $ref: "#/components/parameters/Verticals"
+        - $ref: "#/components/parameters/WebVerticals"
       responses:
         "200":
           $ref: "#/components/responses/Starter"
@@ -214,6 +215,17 @@ components:
       schema:
         type: string
         maxLength: 500
+    WebVerticals:
+      name: webVerticals
+      in: query
+      required: false
+      description: >-
+        With layout=monorepo and auth=oidc, select declared verticals to get a Next.js app and a shared portal.
+        List each name once, separated by commas. Omit for a backend-only monorepo.
+      schema:
+        type: string
+        maxLength: 407
+        examples: ["orders,billing"]
   responses:
     Starter:
       description: The project as a zip file.
@@ -279,6 +291,10 @@ components:
         verticals:
           type: string
           maxLength: 500
+        webVerticals:
+          type: string
+          maxLength: 407
+          description: Comma-separated web verticals for a monorepo with OIDC. Omit for backend only.
     Preview:
       type: object
       required: [root, files]

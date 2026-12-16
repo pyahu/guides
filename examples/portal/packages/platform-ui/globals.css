@@ -1,3 +1,6 @@
+:root {
+  --py-sans: 'Space Grotesk Variable', system-ui, sans-serif;
+}
 * {
   box-sizing: border-box;
 }

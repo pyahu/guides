@@ -1,9 +1,9 @@
 openapi: 3.1.0
 info:
   title: Pyahu monorepo portal session
-  version: 0.1.0-draft
+  version: 0.1.0
   description: |
-    Proposed browser contract for ADR 0011. The Starter does not serve these routes.
+    Browser contract for the generated portal and the reference workspace in ADR 0011.
     The portal owns the provider callback and refresh. Neither is a zone API.
     Use same-origin requests. Send Cache-Control private, no-store on every response.
     For mutations require the exact configured Origin and the custom header below.

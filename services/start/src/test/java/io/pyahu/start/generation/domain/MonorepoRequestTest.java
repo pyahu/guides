@@ -126,4 +126,26 @@ class MonorepoRequestTest {
                 .isInstanceOf(InvalidProjectRequest.class)
                 .hasMessageContaining("database");
     }
+
+    @Test
+    void webAppsRequireOidcAndUniqueDeclaredNonReservedVerticals() {
+        var request = MonorepoRequest.of(
+                Map.of("auth", "oidc", "verticals", "orders,billing,stock", "webVerticals", "orders,billing"));
+        assertThat(request.webVerticals()).containsExactlyInAnyOrder("orders", "billing");
+        assertThat(request.options()).containsEntry("frontend", "nextjs");
+        assertThat(of("account,orders").webVerticals()).isEmpty();
+        for (String selection :
+                List.of("stock", "orders,orders", "orders,", "../orders", "login", "account", "portal")) {
+            assertThatThrownBy(() -> MonorepoRequest.of(Map.of(
+                            "auth", "oidc", "verticals", "orders,login,account,portal", "webVerticals", selection)))
+                    .isInstanceOf(InvalidProjectRequest.class)
+                    .hasMessageContaining("webVerticals");
+        }
+        assertThatThrownBy(() -> MonorepoRequest.of(Map.of("verticals", "orders", "webVerticals", "orders")))
+                .isInstanceOf(InvalidProjectRequest.class)
+                .hasMessageContaining("oidc");
+        assertThatThrownBy(() -> ProjectRequest.of(Map.of("webVerticals", "orders")))
+                .isInstanceOf(InvalidProjectRequest.class)
+                .hasMessageContaining("monorepo");
+    }
 }

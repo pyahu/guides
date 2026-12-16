@@ -603,4 +603,49 @@ class GenerationTest {
         assertThat(parent).containsKey(key);
         return ((List<Map<String, Object>>) parent.get(key)).getFirst();
     }
+
+    @Test
+    void portalUsesOnlySelectedServicesAndRetainsTheirOriginalPorts() {
+        var fields = Map.of(
+                "name",
+                "shop",
+                "auth",
+                "oidc",
+                "verticals",
+                "stock,order-history:hexagonal:postgres:rest,billing:ddd-layered:none:grpc+rest",
+                "webVerticals",
+                "order-history,billing");
+        var description = recipe.describe(MonorepoRequest.of(fields), baseline);
+        Map<String, String> files = new TreeMap<>();
+        for (ProjectFile file : writer.files(description)) {
+            assertThat(files.put(file.path(), file.text().orElse("")))
+                    .as(file.path())
+                    .isNull();
+        }
+        assertThat(files)
+                .containsKeys(
+                        "packages/platform-ui/portal.tsx",
+                        "portal/src/server/auth.ts",
+                        "verticals/order-history/web/src/app/page.tsx",
+                        "verticals/billing/web/src/app/page.tsx",
+                        "portal/src/app/api/platform/services/order-history/route.ts",
+                        "verticals/stock/service/build.gradle.kts")
+                .doesNotContainKeys("verticals/stock/web/package.json", "scripts/resources.ts", ".env.oidc.local");
+        assertThat(files.get("package-lock.json"))
+                .contains("@example/web-order-history")
+                .doesNotContain("@example/orders");
+        assertThat(files.get("packages/session-client/zones.json"))
+                .containsSubsequence("/billing", "/order-history")
+                .doesNotContain("stock");
+        assertThat(files.get("verticals/order-history/api/client.ts"))
+                .contains("127.0.0.1:8120", "API_ORDER_HISTORY_REST_URL");
+        assertThat(files.get("verticals/billing/api/client.ts")).contains("127.0.0.1:8132", "createGrpcTransport");
+        assertThat(files.get("pyahu.yaml")).contains("portal_sessions", "shop-web", "shop-cli", "order_history");
+        assertThat(files.get("scripts/settings.mjs")).contains("audience = 'shop'");
+        assertThat(files.get(".github/workflows/ci.yml")).contains("needs: [build, vertical, web]");
+        var plain = recipe.describe(MonorepoRequest.of(Map.of("auth", "oidc", "verticals", "orders")), baseline);
+        var empty = recipe.describe(
+                MonorepoRequest.of(Map.of("auth", "oidc", "verticals", "orders", "webVerticals", "")), baseline);
+        assertThat(writer.write(plain).content()).isEqualTo(writer.write(empty).content());
+    }
 }

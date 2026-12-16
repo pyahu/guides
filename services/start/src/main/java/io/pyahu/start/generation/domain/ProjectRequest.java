@@ -204,9 +204,11 @@ public record ProjectRequest(
                                 + p));
             }
         }
-        String verticals = fields.get(ProjectField.VERTICALS.id());
-        if (verticals != null && !verticals.isBlank()) {
-            errors.add(new FieldError(ProjectField.VERTICALS.id(), "only with layout=monorepo"));
+        for (ProjectField field : List.of(ProjectField.VERTICALS, ProjectField.WEB_VERTICALS)) {
+            String value = fields.get(field.id());
+            if (value != null && !value.isBlank()) {
+                errors.add(new FieldError(field.id(), "only with layout=monorepo"));
+            }
         }
         if (!errors.isEmpty()) {
             throw new InvalidProjectRequest(errors);

@@ -158,6 +158,7 @@ public sealed interface Contribution {
             boolean postgres,
             boolean grpc,
             boolean rest,
+            boolean web,
             int port)
             implements Contribution {
         public PlatformVertical {

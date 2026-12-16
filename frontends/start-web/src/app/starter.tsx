@@ -1,5 +1,6 @@
 'use client';
 
+import { Button, Checkbox } from '@pyahu/react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import type { components } from '@/api/schema';
 import { preview, type PreviewResult } from './actions';
@@ -100,7 +101,7 @@ export function Starter({
 
   const monorepo = values.layout === 'monorepo';
   const request = requestOf(values);
-  const visible = fields.filter((f) => f.id in request && f.id !== 'verticals');
+  const visible = fields.filter((f) => f.id in request && f.id !== 'verticals' && f.id !== 'webVerticals');
   // The APIs are boxes among the options, not a text field.
   const text = visible.filter((f) => !f.choices?.length && f.id !== 'api');
   const apis = (values.api || 'grpc').split(/[+ ]/).filter((a) => a.length > 0);
@@ -117,6 +118,20 @@ export function Starter({
     return id in request && value && value !== defaultValue ? [{ id, value }] : [];
   });
   const rows = parseVerticals(values.verticals ?? '');
+  const webNames = (values.webVerticals ?? '').split(',').filter(Boolean);
+  const [webRows, setWebRows] = useState(() => rows.map((row) => webNames.includes(row.name)));
+
+  function updateRows(nextRows: VerticalRow[], selected: boolean[]) {
+    touched.current = true;
+    setWebRows(selected);
+    const webVerticals = nextRows.filter((_, i) => selected[i]).map((row) => row.name).join(',');
+    setValues((v) => ({
+      ...v,
+      verticals: joinVerticals(nextRows),
+      ...(byId('webVerticals') ? { webVerticals } : {}),
+      ...(selected.some(Boolean) ? { auth: 'oidc' } : {}),
+    }));
+  }
 
   // Every change asks for the files again once typing settles; an older answer that arrives late is dropped.
   useEffect(() => {
@@ -152,8 +167,11 @@ export function Starter({
 
   function change(id: string, value: string) {
     touched.current = true;
+    const clearWeb = id === 'auth' && value !== 'oidc';
+    if (clearWeb) setWebRows([]);
     setValues((v) => {
       const next = { ...v, [id]: value };
+      if (clearWeb && 'webVerticals' in next) next.webVerticals = '';
       // A monorepo needs a vertical to show anything; start from two.
       if (id === 'layout' && value === 'monorepo' && !next.verticals) {
         next.verticals = FIRST_VERTICALS;
@@ -163,7 +181,7 @@ export function Starter({
   }
 
   function changeVertical(index: number, part: Partial<VerticalRow>) {
-    change('verticals', joinVerticals(rows.map((row, i) => (i === index ? { ...row, ...part } : row))));
+    updateRows(rows.map((row, i) => (i === index ? { ...row, ...part } : row)), webRows);
   }
 
   function rejected(id: string) {
@@ -352,6 +370,22 @@ export function Starter({
             <legend>Verticals</legend>
             {/* Only the hidden list is sent; the row controls belong to no form, so a post without the script works. */}
             <input type="hidden" name="verticals" value={values.verticals ?? ''} />
+            {byId('webVerticals') && (
+              <>
+                <input type="hidden" name="webVerticals" value={values.webVerticals ?? ''} />
+                <small>
+                  Select Next.js to add a shared portal with the{' '}
+                  <a href="https://design.pyahu.io/docs/#build-a-portal">Pyahu Design System</a>.
+                  This enables OpenID Connect. Turning it off removes the web apps.
+                </small>
+                {rejected('webVerticals').length > 0 && (
+                  <div role="alert">
+                    {rejected('webVerticals').join('; ')}{' '}
+                    <button className="icon-button" type="button" onClick={() => updateRows(rows, [])}>Clear web apps</button>
+                  </div>
+                )}
+              </>
+            )}
             {rows.map((row, index) => (
               <div key={index} className="vertical-row" role="group" aria-label={`Vertical ${index + 1}`}>
                 <div className="text">
@@ -402,28 +436,35 @@ export function Starter({
                     </label>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  className="icon-button"
-                  disabled={rows.length === 1}
-                  onClick={() => change('verticals', joinVerticals(rows.filter((_, i) => i !== index)))}
-                >
-                  Remove
-                </button>
+                <div className="vertical-actions">
+                  {byId('webVerticals') && (
+                    <Checkbox
+                      label="Next.js"
+                      form={EDITOR}
+                      checked={!!webRows[index]}
+                      onChange={(e) => updateRows(rows, rows.map((_, i) => i === index ? e.target.checked : !!webRows[i]))}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    className="icon-button"
+                    disabled={rows.length === 1}
+                    onClick={() => updateRows(rows.filter((_, i) => i !== index), webRows.filter((_, i) => i !== index))}
+                  >
+                    Remove
+                  </button>
+                </div>
               </div>
             ))}
-            <button
+            <Button
               type="button"
-              className="button quiet"
+              variant="secondary"
               onClick={() =>
-                change(
-                  'verticals',
-                  joinVerticals([...rows, { name: `vertical${rows.length + 1}`, architecture: 'hexagonal', database: 'none', api: ['grpc'] }]),
-                )
+                updateRows([...rows, { name: `vertical${rows.length + 1}`, architecture: 'hexagonal', database: 'none', api: ['grpc'] }], webRows)
               }
             >
               Add a vertical
-            </button>
+            </Button>
             <small>{rejected('verticals').join('; ') || byId('verticals')?.description}</small>
           </fieldset>
         )}
@@ -452,13 +493,13 @@ export function Starter({
           </p>
         )}
         <div className="dock-buttons">
-          <button type="submit" form="starter" className="button primary" disabled={generating}>
+          <Button type="submit" form="starter" className="generate" disabled={generating}>
             {generating ? 'Generating…' : 'Generate'}
             <kbd aria-hidden="true">{mod} ↵</kbd>
-          </button>
-          <button type="button" className="button quiet" onClick={share}>
+          </Button>
+          <Button type="button" variant="secondary" onClick={share}>
             {shared ? 'Link copied' : 'Share'}
-          </button>
+          </Button>
         </div>
       </div>
 

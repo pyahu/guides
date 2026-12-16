@@ -1,5 +1,6 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource/ibm-plex-mono/400.css';
+import '@pyahu/css/styles.css';
 import './globals.css';
 import Script from 'next/script';
 import type { Metadata } from 'next';
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-py-theme="dark">
       <body>
         <header className="site-header">
           {/* The Pyahu mark goes to pyahu.io, the product's name to this page, as on every Pyahu Community site. */}

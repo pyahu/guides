@@ -4,7 +4,10 @@
 !tsconfig.json
 !packages/**
 !portal/**
-!verticals/**
+!verticals/*/web/**
+!verticals/*/api/**
+**/build
+**/.gradle
 !scripts/**
 **/.env*
 **/.next

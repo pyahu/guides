@@ -19,6 +19,9 @@ services:
   postgres:
     image: [[postgresImage]]
     databases:
+[[#portalEnabled]]
+      - name: portal_sessions
+[[/portalEnabled]]
 [[#verticals]]
 [[#postgres]]
       - name: [[dbName]]
@@ -31,9 +34,15 @@ services:
 [[/postgres]]
 [[^postgres]]
 [[#oidc]]
+[[^portalEnabled]]
   # Only for ZITADEL, which keeps its data in PostgreSQL.
+[[/portalEnabled]]
   postgres:
     image: [[postgresImage]]
+[[#portalEnabled]]
+    databases:
+      - name: portal_sessions
+[[/portalEnabled]]
 [[/oidc]]
 [[/postgres]]
 [[#oidc]]
@@ -45,6 +54,12 @@ services:
     projects:
       - id: [[name]]
         apps:
+[[#portalEnabled]]
+          - name: [[name]]-web
+            redirectURIs:
+              - https://localhost:3443/api/auth/callback/oidc
+            envFile: .env.oidc.local
+[[/portalEnabled]]
           # For `pyahu token`, which signs the user in without a browser and prints an access token.
           - name: [[name]]-cli
             redirectURIs:

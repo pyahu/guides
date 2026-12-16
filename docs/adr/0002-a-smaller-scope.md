@@ -1,6 +1,6 @@
 # 2. Prove what protects readers, freeze the generator, learn from real teams
 
-Date: 2026-11-20. Status: accepted; ADR 0004 lifts the generator freeze for the monorepo option. Owner: Pyahu
+Date: 2026-11-20. Status: accepted; ADRs 0004, 0010 and 0011 extend the generator. Owner: Pyahu
 (Terson Rigaud).
 
 ## Context

@@ -7,6 +7,9 @@ const SINGLE_ONLY = ['package', 'architecture', 'database', 'frontend', 'api', '
 export function requestOf(values: Record<string, string>) {
   const monorepo = values.layout === 'monorepo';
   return Object.fromEntries(
-    Object.entries(values).filter(([id]) => (monorepo ? !SINGLE_ONLY.includes(id) : id !== 'verticals')),
+    Object.entries(values).filter(([id, value]) => {
+      if (id === 'webVerticals') return monorepo && !!value;
+      return monorepo ? !SINGLE_ONLY.includes(id) : id !== 'verticals';
+    }),
   );
 }

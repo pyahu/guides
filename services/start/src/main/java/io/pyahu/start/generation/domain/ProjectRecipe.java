@@ -191,6 +191,27 @@ public final class ProjectRecipe {
             // The vertical's own guide and its contract sit beside the service, not in it.
             return path.equals("AGENTS.md") || path.startsWith("api/") ? path : inService(path);
         });
+        if (platform.webVerticals().contains(vertical.name())) {
+            d.add(new Value("serviceEnv", vertical.name().replace('-', '_').toUpperCase(java.util.Locale.ROOT)));
+            files(d, "web-vertical", prefix, file -> file);
+            String endpoint = "portal/src/app/api/platform/services/" + vertical.name() + "/";
+            files(d, "web-operation", endpoint, file -> file);
+            if (r.grpc()) {
+                files(
+                        d,
+                        "nextjs-grpc",
+                        prefix + "api/",
+                        file -> file.startsWith("frontends/web/src/gen/")
+                                ? file.substring("frontends/web/src/".length())
+                                : null);
+            } else {
+                files(
+                        d,
+                        "nextjs-rest",
+                        prefix + "api/",
+                        file -> file.endsWith("/schema.d.ts") ? "gen/schema.d.ts" : null);
+            }
+        }
         runtimeLauncher(d);
         d.add(new Value("verticalDependencies", verticalDependencies(d)));
         return d;
@@ -314,6 +335,9 @@ public final class ProjectRecipe {
                 Frontend.NONE);
         ProjectDescription d = new ProjectDescription(r, baseline);
         files(d, "monorepo", "", file -> file);
+        if (!request.webVerticals().isEmpty()) {
+            files(d, "portal");
+        }
         files(d, AGENTS);
         files(d, BASE, "", ProjectRecipe::atPlatformRoot);
         base(d);
@@ -362,6 +386,7 @@ public final class ProjectRecipe {
                     v.database() == Database.POSTGRES,
                     v.api().contains(Api.GRPC),
                     v.api().contains(Api.REST),
+                    request.webVerticals().contains(v.name()),
                     v.port()));
         }
         checklist(d, request.options());

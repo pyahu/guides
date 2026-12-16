@@ -74,6 +74,9 @@ class MustacheProjectWriter implements ProjectWriter {
         for (ProjectDescription vertical : description.verticals()) {
             files.addAll(files(vertical));
         }
+        if (!description.request().webVerticals().isEmpty()) {
+            files.addAll(new PortalWorkspace(templates).files(description.request()));
+        }
         files.sort(Comparator.comparing(ProjectFile::path));
         return files;
     }
@@ -133,6 +136,7 @@ class MustacheProjectWriter implements ProjectWriter {
         model.put("vertical", vertical);
         model.put("monorepo", vertical || !verticals.isEmpty());
         model.put("verticals", verticals);
+        model.put("portalEnabled", verticals.stream().anyMatch(PlatformVertical::web));
         for (Value v : d.all(Value.class)) {
             model.put(v.name(), v.value());
         }

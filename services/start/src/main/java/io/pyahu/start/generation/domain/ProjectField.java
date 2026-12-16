@@ -123,6 +123,13 @@ public record ProjectField(
             "[a-z][a-z0-9]*(-[a-z0-9]+)*(:[a-z+ -]+){0,3}(,[a-z][a-z0-9]*(-[a-z0-9]+)*(:[a-z+ -]+){0,3})*",
             500);
 
+    public static final ProjectField WEB_VERTICALS = text(
+            "webVerticals",
+            "Comma-separated vertical names for Next.js apps with a shared portal. Requires monorepo and OIDC.",
+            null,
+            "[a-z][a-z0-9-]*(,[a-z][a-z0-9-]*)*",
+            407);
+
     public static final List<ProjectField> ALL = List.of(
             NAME,
             GROUP,
@@ -137,7 +144,8 @@ public record ProjectField(
             DEPLOY,
             CI,
             LAYOUT,
-            VERTICALS);
+            VERTICALS,
+            WEB_VERTICALS);
 
     private static ProjectField text(
             String id, String description, @Nullable String defaultValue, String pattern, int maxLength) {

@@ -315,7 +315,7 @@ default API, and the Pyahu CLI, three more with REST or both, two with Docker Co
 Pipelines with every value of every other option through the API, and runs each generated workflow or pipeline with
 `cmd/runworkflow`; its `local-stack` job runs `pyahu up`, `bootRun` and the frontend of one generated project, once
 with the Kustomize overlay and once with the chart in the local cluster, and its `monorepo` job generates a platform of three verticals and builds, scans and starts
-each one.
+each one. The web-monorepo job generates a fresh ZIP for the browser test in ADR 0011.
 
 A monorepo (`layout=monorepo`, ADR 0004) is composed in `ProjectRecipe`: each vertical like one service, from
 `base/` (only its code, manifests and Dockerfile), its architecture and option sets and `vertical/`, under
@@ -327,6 +327,12 @@ and the `monorepo` flag set. `fixtures/monorepo` is
 what the engine generates for its `fixture.yaml`: `MonorepoFixtureTest` fails when they differ, and
 `./gradlew :start:regenerateFixture` rewrites it. After changing a template a monorepo uses, regenerate it and read
 the diff.
+
+For an OIDC monorepo, `webVerticals` selects the verticals with a Next.js app. The Gradle allowlist in
+`services/start/build.gradle.kts` shares the portal, packages and lockfile with `examples/portal/`.
+`PortalWorkspace` adapts the npm workspaces. Keep generator-specific code in `templates/portal/`,
+`templates/web-vertical/` and `templates/web-operation/`. Run the [reference tests](examples/portal/)
+when changing shared code. Only selected verticals get a browser route and a service adapter.
 
 ## The Initializer's own files
 

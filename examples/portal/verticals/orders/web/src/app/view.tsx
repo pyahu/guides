@@ -4,7 +4,7 @@ import { Records } from '@example/platform-ui/records';
 
 export default function Orders({ open }: { open: boolean }) {
   return (
-    <Portal path={open ? '/orders/open' : '/orders'}>
+    <Portal sample path={open ? '/orders/open' : '/orders'}>
       {(pt, check) => (
         <Records
           pt={pt}

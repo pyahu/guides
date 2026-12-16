@@ -49,13 +49,22 @@ async function signIn(page: Page, path = '/account') {
   expect(new URL(page.url()).origin).toBe('https://zitadel.localhost');
   const loginCookie = (await context.cookies(origin)).find((c) => c.name === '__Host-Http-pyahu-login');
   expect(loginCookie?.sameSite).toBe('Lax');
-  await user.fill('developer');
-  await user.press('Enter');
+  // ZITADEL renders the inputs before its client-side validation is ready.
+  // Wait for that validation before submitting each step exactly once.
+  const submit = page.locator('form button[type=submit]');
+  const enter = async (field: typeof user, value: string) => {
+    await expect(async () => {
+      await field.clear();
+      await field.fill(value);
+      await expect(submit).toBeEnabled({ timeout: 800 });
+    }).toPass({ timeout: 10000 });
+    await submit.click();
+  };
+  await enter(user, 'developer');
   const password = page.locator('input[type=password]');
   await password.waitFor();
   expect(new URL(page.url()).origin).toBe('https://zitadel.localhost');
-  await password.fill('Developer1!');
-  await password.press('Enter');
+  await enter(password, 'Developer1!');
   await page.waitForURL(origin + path);
   if (path === '/account') await expect(page.getByText('Local user ID')).toBeVisible();
   const cookies = await context.cookies(origin);
